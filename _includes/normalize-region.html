@@ -1,0 +1,61 @@
+{%- comment -%}
+  Turns field_region into field_regions, a list of display labels, and
+  resets field_region to those labels joined with a comma. Aliases come
+  from _data/regions.yml. Official labels are listed in site order.
+  Unknown labels are kept and shown after the official ones.
+{%- endcomment -%}
+{%- assign raw_regions = "" | split: "," | shift -%}
+{%- assign region_join = field_region | join: ", " -%}
+{%- if region_join != "" -%}
+  {%- assign region_source = region_join -%}
+{%- else -%}
+  {%- assign region_source = field_region | default: "" | strip -%}
+{%- endif -%}
+{%- assign region_parts = region_source | split: "," -%}
+{%- for part in region_parts -%}
+  {%- assign raw_region = part | strip -%}
+  {%- if raw_region != "" -%}
+    {%- assign already = false -%}
+    {%- for existing in raw_regions -%}
+      {%- if existing == raw_region -%}{% assign already = true %}{%- endif -%}
+    {%- endfor -%}
+    {%- unless already -%}
+      {%- assign raw_regions = raw_regions | push: raw_region -%}
+    {%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign mapped_regions = "" | split: "," | shift -%}
+{%- for raw_region in raw_regions -%}
+  {%- assign region_key = raw_region | downcase -%}
+  {%- assign mapped_region = site.data.regions.aliases[region_key] -%}
+  {%- if mapped_region and mapped_region != "" -%}
+    {%- assign one_region = mapped_region -%}
+  {%- else -%}
+    {%- assign one_region = raw_region -%}
+  {%- endif -%}
+  {%- assign already = false -%}
+  {%- for existing in mapped_regions -%}
+    {%- if existing == one_region -%}{% assign already = true %}{%- endif -%}
+  {%- endfor -%}
+  {%- unless already -%}
+    {%- assign mapped_regions = mapped_regions | push: one_region -%}
+  {%- endunless -%}
+{%- endfor -%}
+{%- assign field_regions = "" | split: "," | shift -%}
+{%- for official in site.data.regions.official -%}
+  {%- for existing in mapped_regions -%}
+    {%- if existing == official -%}
+      {%- assign field_regions = field_regions | push: official -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- for existing in mapped_regions -%}
+  {%- assign is_official = false -%}
+  {%- for official in site.data.regions.official -%}
+    {%- if existing == official -%}{% assign is_official = true %}{%- endif -%}
+  {%- endfor -%}
+  {%- unless is_official -%}
+    {%- assign field_regions = field_regions | push: existing -%}
+  {%- endunless -%}
+{%- endfor -%}
+{%- assign field_region = field_regions | join: ", " -%}

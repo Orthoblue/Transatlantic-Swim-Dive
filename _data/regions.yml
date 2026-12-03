@@ -1,0 +1,69 @@
+# Filter labels, in the order they appear on the site.
+# Article front matter can use these names, or an alias below.
+# Writers' files are not edited; mapping happens at build time.
+official:
+  - UK
+  - USA
+  - Ireland
+  - Northern Ireland
+  - England
+  - Scotland
+  - Wales
+
+# Keys are matched case-insensitively after trimming.
+# Unmapped values (for example International) stay on the article
+# but are not offered as standard filter options.
+aliases:
+  "uk": UK
+  "u.k.": UK
+  "u.k": UK
+  "united kingdom": UK
+  "britain": UK
+  "great britain": UK
+  "gb": UK
+  "gbr": UK
+  "usa": USA
+  "us": USA
+  "u.s.": USA
+  "u.s": USA
+  "u.s.a.": USA
+  "u.s.a": USA
+  "united states": USA
+  "united states of america": USA
+  "america": USA
+  "ireland": Ireland
+  "republic of ireland": Ireland
+  "roi": Ireland
+  "eire": Ireland
+  "éire": Ireland
+  "northern ireland": Northern Ireland
+  "north ireland": Northern Ireland
+  "n. ireland": Northern Ireland
+  "n ireland": Northern Ireland
+  "ni": Northern Ireland
+  "england": England
+  "south west england": England
+  "southwest england": England
+  "south-west england": England
+  "south west": England
+  "southwest": England
+  "south-west": England
+  "sw england": England
+  "se england": England
+  "south east england": England
+  "southeast england": England
+  "south-east england": England
+  "east england": England
+  "east of england": England
+  "east midlands": England
+  "west midlands": England
+  "north west england": England
+  "northwest england": England
+  "north-west england": England
+  "north east england": England
+  "northeast england": England
+  "north-east england": England
+  "yorkshire": England
+  "london": England
+  "scotland": Scotland
+  "wales": Wales
