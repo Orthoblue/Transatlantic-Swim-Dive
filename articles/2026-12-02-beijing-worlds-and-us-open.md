@@ -5,6 +5,7 @@ meet: "World Aquatics Swimming Championships (25m) and Toyota U.S. Open"
 location: "Beijing and Austin, Texas"
 summary: "Daniel Wiffen won Ireland's first medal of the short-course World Championships in Beijing, silver in the 1500 free, as twelve world records fell over two days. In Austin, Katie Ledecky opened the Toyota U.S. Open with a 1500 free meet record."
 region: "Ireland, UK, USA"
+world_record: true
 ---
 
 # Wiffen Takes World Short-Course 1500 Silver as Twelve Records Fall in Beijing; Ledecky Opens U.S. Open With a Meet Record

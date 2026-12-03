@@ -339,6 +339,14 @@ main {
   text-decoration: none;
 }
 
+.section-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin: 0;
+}
+
+
 .section-link:hover {
   text-decoration: underline;
   text-underline-offset: 0.15em;
@@ -1071,4 +1079,229 @@ body.results main {
 .comments noscript {
   color: var(--ink-soft);
   font-size: 0.95rem;
+}
+
+/* News ticker and compact headlines */
+.ticker {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin: 0 -1.25rem;
+  width: calc(100% + 2.5rem);
+  max-width: none;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-deep);
+  min-height: 2.85rem;
+}
+
+body.home .ticker {
+  margin-top: 0;
+}
+
+.layout-ticker {
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-deep);
+}
+
+.layout-ticker .ticker {
+  width: min(70rem, 100%);
+  margin: 0 auto;
+  border-bottom: 0;
+  background: transparent;
+}
+
+.ticker-label {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0 0.85rem 0 1.25rem;
+  flex: none;
+  color: var(--teal-dark);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-right: 1px solid var(--line);
+}
+
+.ticker-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 1.25rem, #000 calc(100% - 1.25rem), transparent);
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll var(--ticker-seconds, 42s) linear infinite;
+}
+
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track,
+.ticker:active .ticker-track {
+  animation-play-state: paused;
+}
+
+.ticker-group {
+  display: flex;
+  align-items: stretch;
+}
+
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.15rem;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  border-right: 1px solid var(--line);
+}
+
+.ticker-item:hover,
+.ticker-item:focus-visible {
+  background: var(--card);
+  color: inherit;
+}
+
+.ticker-sport {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ticker-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.ticker-item-wr .ticker-title {
+  font-weight: 700;
+}
+
+.wr-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.7rem;
+  height: 1.25rem;
+  padding: 0 0.3rem;
+  border-radius: 4px;
+  background: var(--record);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.headline-list {
+  margin-top: 0.2rem;
+}
+
+.story-headline {
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.story-headline .story-title {
+  font-size: 1.28rem;
+  margin-bottom: 0.3rem;
+}
+
+.story-headline .story-summary {
+  margin: 0.5rem 0 0;
+  font-size: 0.98rem;
+}
+
+.headline-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.55rem;
+  margin: 0 0 0.4rem;
+}
+
+.sport-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  padding: 0.05rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sport-swimming {
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+}
+
+.sport-diving {
+  background: var(--blue-soft, var(--paper-deep));
+  color: var(--blue, var(--ink));
+}
+
+.kicker-meet {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 760px) {
+  .ticker {
+    margin-inline: -1.25rem;
+    width: calc(100% + 2.5rem);
+  }
+
+  .ticker-label {
+    padding-inline: 0.85rem 0.65rem;
+    font-size: 0.62rem;
+  }
+
+  .ticker-item {
+    padding-inline: 0.85rem;
+  }
+
+  .ticker-title {
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ticker-viewport {
+    mask-image: none;
+    overflow-x: auto;
+  }
+
+  .ticker-group-clone {
+    display: none;
+  }
+}
+
+@media print {
+  .ticker,
+  .layout-ticker {
+    display: none !important;
+  }
 }

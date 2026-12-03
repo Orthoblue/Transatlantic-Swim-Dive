@@ -6,6 +6,10 @@
 <body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
   <a class="skip-link" href="#content">Skip to content</a>
   {% include header.html %}
+  {% if page.body_class == "home" %}
+    {% include select-news.html %}
+    {% include ticker.html %}
+  {% endif %}
   <main id="content">
     {{ content }}
   </main>

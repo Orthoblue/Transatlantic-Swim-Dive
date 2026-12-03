@@ -1,0 +1,21 @@
+{%- assign article = include.article -%}
+{%- assign sport = include.sport | default: "Swimming" -%}
+{%- include article-fields.html item=article -%}
+{%- assign is_wr = include.world_record -%}
+<article class="story story-headline" data-slug="{{ field_slug | escape }}" data-sport="{{ sport | downcase | escape }}">
+  <p class="headline-kicker">
+    <span class="sport-label sport-{{ sport | downcase | escape }}">{{ sport | escape }}</span>
+    {%- if is_wr -%}
+    <span class="wr-badge">WR</span>
+    {%- endif -%}
+    {%- if article.meet and article.meet != "" -%}
+    <span class="kicker-meet">{{ article.meet | escape }}</span>
+    {%- endif -%}
+  </p>
+  <h3 class="story-title"><a href="{{ article.url | relative_url }}">{% include article-title.html item=article %}</a></h3>
+  {% include article-meta.html item=article %}
+  {% include article-tags.html %}
+  {%- if article.summary and article.summary != "" -%}
+  <p class="story-summary">{{ article.summary | escape }}</p>
+  {%- endif -%}
+</article>

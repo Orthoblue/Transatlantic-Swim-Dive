@@ -1,0 +1,64 @@
+<header class="page-head">
+  <p class="eyebrow">Swimming</p>
+  <h1>Swimming</h1>
+  <p class="lede">Every swimming recap on the site, newest first.</p>
+</header>
+
+{% include select-articles.html %}
+<form class="filters" id="article-filters" action="{{ page.url | relative_url }}" method="get" role="search">
+  <label class="filter-field filter-search">Search
+    <input id="filter-q" type="search" name="q" placeholder="Swimmer, club, meet, or title" autocomplete="off">
+  </label>
+  <label class="filter-field">Region
+    <select id="filter-region" name="region"><option value="">All regions</option></select>
+  </label>
+  <label class="filter-field">Club
+    <select id="filter-club" name="club"><option value="">All clubs</option></select>
+  </label>
+  <label class="filter-field">Swimmer
+    <select id="filter-swimmer" name="swimmer"><option value="">All swimmers</option></select>
+  </label>
+  <label class="filter-field">Meet
+    <select id="filter-meet" name="meet"><option value="">All meets</option></select>
+  </label>
+</form>
+<div class="filter-bar">
+  <p class="filter-status" id="filter-status" aria-live="polite"></p>
+  <button type="button" class="filter-clear" id="filter-clear" hidden>Clear filters</button>
+</div>
+<script type="application/json" id="article-index">{% include articles-json.html %}</script>
+<div id="article-list">
+{% assign shown = 0 %}
+{% assign current_year = "" %}
+{% assign opened = false %}
+{% for article in articles %}
+  {% assign top = article.path | split: "/" | first %}
+  {% assign ext = article.name | split: "." | last %}
+  {% if top == "articles" and ext == "md" and article.name != "index.md" %}
+    {% assign shown = shown | plus: 1 %}
+    {% if article.date %}
+      {% assign year = article.date | date: "%Y" %}
+    {% else %}
+      {% assign year = article.name | split: "-" | first %}
+    {% endif %}
+    {% assign year_num = year | plus: 0 %}
+    {% if year.size != 4 or year_num < 1900 %}
+      {% assign year = "Other" %}
+    {% endif %}
+    {% if year != current_year %}
+      {% if opened %}</div></section>{% endif %}
+      <section class="year-group">
+        <h2 class="year-heading">{{ year }}</h2>
+        <div class="story-list">
+      {% assign current_year = year %}
+      {% assign opened = true %}
+    {% endif %}
+    {% include article-card.html article=article %}
+  {% endif %}
+{% endfor %}
+{% if opened %}</div></section>{% endif %}
+</div>
+<p class="empty" id="filter-empty" hidden>No recaps match these filters.</p>
+{% if shown == 0 %}
+<p class="empty">No meet recaps yet.</p>
+{% endif %}

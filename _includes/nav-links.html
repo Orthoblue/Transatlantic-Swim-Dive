@@ -1,18 +1,25 @@
 {%- assign here = page.url | default: "/" -%}
-{%- assign on_swim_articles = false -%}
+{%- assign on_news = false -%}
+{%- if here == "/" or here == "/index.html" -%}
+  {%- assign on_news = true -%}
+{%- endif -%}
+{%- assign on_swimming = false -%}
+{%- if here == "/swimming/" or here == "/swimming/index.html" -%}
+  {%- assign on_swimming = true -%}
+{%- endif -%}
 {%- if here contains "/articles" -%}
   {%- unless here contains "/diving/" -%}
-    {%- assign on_swim_articles = true -%}
+    {%- assign on_swimming = true -%}
   {%- endunless -%}
 {%- endif -%}
-{%- assign on_diving_weekly = false -%}
+{%- assign on_diving = false -%}
 {%- if here == "/diving/" or here == "/diving/index.html" or here contains "/diving/articles" -%}
-  {%- assign on_diving_weekly = true -%}
+  {%- assign on_diving = true -%}
 {%- endif -%}
 <ul class="nav-list">
-  <li><a href="{{ '/' | relative_url }}"{% if here == "/" or here == "/index.html" %} aria-current="page"{% endif %}>Swimming</a></li>
-  <li><a href="{{ '/articles/' | relative_url }}"{% if on_swim_articles %} aria-current="page"{% endif %}>Articles</a></li>
-  <li><a href="{{ '/diving/' | relative_url }}"{% if on_diving_weekly %} aria-current="page"{% endif %}>Diving Weekly</a></li>
+  <li><a href="{{ '/' | relative_url }}"{% if on_news %} aria-current="page"{% endif %}>News</a></li>
+  <li><a href="{{ '/swimming/' | relative_url }}"{% if on_swimming %} aria-current="page"{% endif %}>Swimming</a></li>
+  <li><a href="{{ '/diving/' | relative_url }}"{% if on_diving %} aria-current="page"{% endif %}>Diving</a></li>
   <li><a href="{{ '/links/' | relative_url }}"{% if here contains "/links" %} aria-current="page"{% endif %}>Links</a></li>
   <li><a href="{{ '/about/' | relative_url }}"{% if here contains "/about" %} aria-current="page"{% endif %}>About</a></li>
 </ul>

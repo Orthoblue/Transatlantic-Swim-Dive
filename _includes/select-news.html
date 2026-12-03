@@ -1,0 +1,129 @@
+{%- comment -%}
+  Combined swimming and diving articles, newest first, plus ticker
+  headlines with world-record items pinned at the front.
+{%- endcomment -%}
+{%- include select-articles.html -%}
+{%- include select-diving.html -%}
+{%- assign news_keys = "" | split: "," | shift -%}
+{%- for article in articles -%}
+  {%- if article.date -%}
+    {%- assign ymd = article.date | date: "%Y%m%d" -%}
+  {%- else -%}
+    {%- assign ymd = article.name | slice: 0, 10 | remove: "-" -%}
+  {%- endif -%}
+  {%- assign inv = 99999999 | minus: ymd -%}
+  {%- if article.title and article.title != "" -%}
+    {%- assign title_key = article.title | downcase | strip | replace: "~", " " -%}
+  {%- else -%}
+    {%- assign title_key = article.name | downcase | replace: "~", " " -%}
+  {%- endif -%}
+  {%- assign key = inv | append: "~" | append: title_key | append: "~S~" | append: forloop.index0 -%}
+  {%- assign news_keys = news_keys | push: key -%}
+{%- endfor -%}
+{%- for article in diving_articles -%}
+  {%- if article.date -%}
+    {%- assign ymd = article.date | date: "%Y%m%d" -%}
+  {%- else -%}
+    {%- assign ymd = article.name | slice: 0, 10 | remove: "-" -%}
+  {%- endif -%}
+  {%- assign inv = 99999999 | minus: ymd -%}
+  {%- if article.title and article.title != "" -%}
+    {%- assign title_key = article.title | downcase | strip | replace: "~", " " -%}
+  {%- else -%}
+    {%- assign title_key = article.name | downcase | replace: "~", " " -%}
+  {%- endif -%}
+  {%- assign key = inv | append: "~" | append: title_key | append: "~D~" | append: forloop.index0 -%}
+  {%- assign news_keys = news_keys | push: key -%}
+{%- endfor -%}
+{%- assign news_keys = news_keys | sort -%}
+{%- assign news_articles = "" | split: "," | shift -%}
+{%- assign news_sports = "" | split: "," | shift -%}
+{%- assign news_wr = "" | split: "," | shift -%}
+{%- for key in news_keys -%}
+  {%- assign parts = key | split: "~" -%}
+  {%- assign kind = parts[2] -%}
+  {%- assign idx = parts[3] | plus: 0 -%}
+  {%- if kind == "S" -%}
+    {%- assign article = articles[idx] -%}
+    {%- assign sport = "Swimming" -%}
+  {%- else -%}
+    {%- assign article = diving_articles[idx] -%}
+    {%- assign sport = "Diving" -%}
+  {%- endif -%}
+  {%- assign wr_hay = article.title | default: "" | append: " " | append: article.summary | default: "" | append: " " | append: article.kicker | default: "" | downcase -%}
+  {%- if article.tags -%}
+    {%- assign wr_hay = wr_hay | append: " " | append: article.tags | join: " " | downcase -%}
+  {%- endif -%}
+  {%- assign is_wr = false -%}
+  {%- if article.world_record -%}
+    {%- assign is_wr = true -%}
+  {%- endif -%}
+  {%- if wr_hay contains "world record" -%}
+    {%- assign is_wr = true -%}
+  {%- endif -%}
+  {%- assign news_articles = news_articles | push: article -%}
+  {%- assign news_sports = news_sports | push: sport -%}
+  {%- if is_wr -%}
+    {%- assign news_wr = news_wr | push: "1" -%}
+  {%- else -%}
+    {%- assign news_wr = news_wr | push: "0" -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- comment -%}
+  Ticker keys sort world-record items first (flag 0), then by date.
+  Optional _data/ticker.yml items can add or retitle a line. Paths in
+  that file should match page.url, without the site baseurl.
+{%- endcomment -%}
+{%- assign ticker_seen = "" | split: "," | shift -%}
+{%- assign ticker_keys = "" | split: "," | shift -%}
+{%- if site.data.ticker and site.data.ticker.items -%}
+  {%- for item in site.data.ticker.items -%}
+    {%- if item.title and item.title != "" and item.url and item.url != "" -%}
+      {%- assign raw_url = item.url | strip | split: "/" | join: "/" -%}
+      {%- if item.date -%}
+        {%- assign ymd = item.date | date: "%Y%m%d" -%}
+      {%- else -%}
+        {%- assign ymd = "00000000" -%}
+      {%- endif -%}
+      {%- assign inv = 99999999 | minus: ymd -%}
+      {%- assign wr_flag = "1" -%}
+      {%- if item.world_record -%}
+        {%- assign wr_flag = "0" -%}
+      {%- endif -%}
+      {%- assign title_key = item.title | downcase | strip | replace: "~", " " -%}
+      {%- assign key = wr_flag | append: "~" | append: inv | append: "~" | append: title_key | append: "~T~" | append: forloop.index0 -%}
+      {%- assign ticker_keys = ticker_keys | push: key -%}
+      {%- assign ticker_seen = ticker_seen | push: raw_url -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- for article in news_articles -%}
+  {%- assign page_n = article.url | split: "/" | join: "/" -%}
+  {%- assign already = false -%}
+  {%- for seen in ticker_seen -%}
+    {%- if seen == page_n -%}
+      {%- assign already = true -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- unless already -%}
+    {%- assign wr_flag = "1" -%}
+    {%- if news_wr[forloop.index0] == "1" -%}
+      {%- assign wr_flag = "0" -%}
+    {%- endif -%}
+    {%- if article.date -%}
+      {%- assign ymd = article.date | date: "%Y%m%d" -%}
+    {%- else -%}
+      {%- assign ymd = article.name | slice: 0, 10 | remove: "-" -%}
+    {%- endif -%}
+    {%- assign inv = 99999999 | minus: ymd -%}
+    {%- if article.title and article.title != "" -%}
+      {%- assign title_key = article.title | downcase | strip | replace: "~", " " -%}
+    {%- else -%}
+      {%- assign title_key = article.name | downcase | replace: "~", " " -%}
+    {%- endif -%}
+    {%- assign key = wr_flag | append: "~" | append: inv | append: "~" | append: title_key | append: "~N~" | append: forloop.index0 -%}
+    {%- assign ticker_keys = ticker_keys | push: key -%}
+    {%- assign ticker_seen = ticker_seen | push: page_n -%}
+  {%- endunless -%}
+{%- endfor -%}
+{%- assign ticker_keys = ticker_keys | sort -%}

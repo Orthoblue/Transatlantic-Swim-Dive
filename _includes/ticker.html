@@ -1,0 +1,61 @@
+{%- if ticker_keys.size > 0 -%}
+{%- assign ticker_limit = 12 -%}
+{%- assign ticker_n = ticker_keys.size -%}
+{%- if ticker_n > ticker_limit -%}
+  {%- assign ticker_n = ticker_limit -%}
+{%- endif -%}
+{%- assign ticker_seconds = ticker_n | times: 7 -%}
+{%- if ticker_seconds < 28 -%}
+  {%- assign ticker_seconds = 28 -%}
+{%- endif -%}
+<div class="layout-ticker">
+  <div class="ticker" role="region" aria-label="Latest headlines" style="--ticker-seconds: {{ ticker_seconds }}s">
+    <p class="ticker-label"><span>Headlines</span></p>
+    <div class="ticker-viewport">
+      <div class="ticker-track">
+        {%- for copy in (1..2) -%}
+        <div class="ticker-group{% if copy == 2 %} ticker-group-clone{% endif %}"{% if copy == 2 %} aria-hidden="true"{% endif %}>
+          {%- assign ticker_shown = 0 -%}
+          {%- for key in ticker_keys -%}
+            {%- if ticker_shown < ticker_limit -%}
+              {%- assign parts = key | split: "~" -%}
+              {%- assign wr_flag = parts[0] -%}
+              {%- assign source = parts[3] -%}
+              {%- assign idx = parts[4] | plus: 0 -%}
+              {%- assign t_title = "" -%}
+              {%- assign t_url = "" -%}
+              {%- assign t_sport = "Swimming" -%}
+              {%- if source == "T" and site.data.ticker and site.data.ticker.items -%}
+                {%- assign item = site.data.ticker.items[idx] -%}
+                {%- assign t_title = item.title -%}
+                {%- if item.url contains "://" -%}
+                  {%- assign t_url = item.url -%}
+                {%- else -%}
+                  {%- assign t_url = item.url | relative_url -%}
+                {%- endif -%}
+                {%- if item.sport and item.sport != "" -%}
+                  {%- assign t_sport = item.sport -%}
+                {%- endif -%}
+              {%- elsif source == "N" -%}
+                {%- assign article = news_articles[idx] -%}
+                {%- assign t_title = article.title | default: article.name -%}
+                {%- assign t_url = article.url | relative_url -%}
+                {%- assign t_sport = news_sports[idx] -%}
+              {%- endif -%}
+              {%- if t_title != "" and t_url != "" -%}
+                {%- assign ticker_shown = ticker_shown | plus: 1 -%}
+                <a class="ticker-item{% if wr_flag == "0" %} ticker-item-wr{% endif %}" href="{{ t_url }}">
+                  {%- if wr_flag == "0" -%}<span class="wr-badge">WR</span>{%- endif -%}
+                  <span class="ticker-sport">{{ t_sport | escape }}</span>
+                  <span class="ticker-title">{{ t_title | escape }}</span>
+                </a>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</div>
+{%- endif -%}

@@ -1,0 +1,21 @@
+# Optional extra headlines for the News ticker.
+# The ticker is built automatically from published swimming and diving
+# articles. Items listed here can add a line or replace the title of an
+# existing article, matched by url (a site path such as
+# /articles/2026-12-02-slug/, without the repository baseurl).
+#
+#   title: Headline text (required)
+#   url: /articles/or-diving-path/
+#   date: 2026-12-02
+#   world_record: true
+#   sport: Swimming
+#
+# World-record items are also picked up automatically when an article
+# has world_record: true in its front matter, or when its title, summary
+# or tags mention "world record". Those lines appear first, with a WR badge.
+items:
+  - title: "Twelve world records fall at short-course Worlds in Beijing"
+    url: /articles/2026-12-02-beijing-worlds-and-us-open/
+    date: 2026-12-02
+    world_record: true
+    sport: Swimming
