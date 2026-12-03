@@ -1,0 +1,44 @@
+# One-shot: decode the logo PNGs (the GitHub file API here cannot push binaries)
+# and remove this workflow afterwards.
+name: Commit logo PNGs
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+    paths:
+      - "assets/img/*.b64"
+      - ".github/workflows/commit-logos.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  commit-pngs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode PNGs and commit
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import base64
+          img = Path("assets/img")
+          wrote = 0
+          for p in sorted(img.glob("*.b64")):
+              dest = p.with_name(p.name[: -4])
+              dest.write_bytes(base64.b64decode(p.read_text()))
+              p.unlink()
+              wrote += 1
+              print("wrote", dest, dest.stat().st_size)
+          if wrote == 0:
+              raise SystemExit("no .b64 files to decode")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets/img
+          git rm -f .github/workflows/commit-logos.yml
+          git status
+          git commit -m "Add site logo PNGs"
+          git push
