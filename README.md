@@ -1,2 +1,69 @@
-# Transatlantic-Swim-Dive
-Transatlantic Swim Dive: unofficial fan site for senior (18+) swimming and diving on both sides of the Atlantic.
+# Transatlantic Swim Dive
+
+Swimming and diving news from both sides of the Atlantic, covering **senior (18+) athletes only**.
+
+This is an unofficial fan site, independent of any university, club or national swimming federation.
+
+The public site is [https://orthoblue.github.io/Transatlantic-Swim-Dive/](https://orthoblue.github.io/Transatlantic-Swim-Dive/).
+
+## Adults-only rule
+
+Only publish an article if every athlete it names is 18 or over: college swimmers and divers, senior internationals, senior national meets, para seniors and masters. Do not publish age-group, junior, youth, development or novice meets, or any article that names someone who is, or plausibly is, under 18. When unsure, leave it out. Do not edit a minor out of an article to make it fit; leave the whole article out.
+
+The results dashboards are not on this site because they include junior and age-group athletes.
+
+Nothing syncs to this site automatically. Articles are added by hand after the age check above.
+
+## Add an article
+
+Commit a Markdown file to `articles/` (or `diving/articles/` for diving) on `main`. The home page and the archive list it automatically.
+
+**Path:** `articles/YYYY-MM-DD-meet-slug.md`
+
+```markdown
+---
+title: "Headline"
+date: 2026-11-21
+meet: "Meet name"
+location: "City"
+region: "USA"
+clubs:
+  - Auburn University
+swimmers:
+  - Zoey Zeller
+summary: "One or two sentences for the home page."
+---
+
+# Headline
+
+The story, then results tables, then a Sources list of URLs.
+```
+
+- `date` is an unquoted `YYYY-MM-DD`, the meet's final day. It orders the lists, newest first.
+- `region`, `clubs` and `swimmers` feed the filters on the Articles page. List only adults.
+- An article in `articles/` with no region is treated as region `USA` and club `Auburn University`.
+- Tags for an existing file can also go in [`_data/article_tags.yml`](_data/article_tags.yml), keyed by filename without `.md`.
+- Keep the opening `#` headline. Quote any value that contains a colon.
+
+## Pages
+
+| Page | URL |
+| --- | --- |
+| Home | `/` |
+| Articles | `/articles/` |
+| Diving Weekly | `/diving/` |
+| Links | `/links/` |
+| About | `/about/` |
+
+## GitHub Pages
+
+Deploys are built by [`.github/workflows/pages.yml`](.github/workflows/pages.yml) on every push to `main`. In the repository settings, **Pages → Build and deployment → Source** must be **GitHub Actions**.
+
+## Preview locally
+
+```bash
+gem install jekyll -v 3.10.0
+jekyll serve --baseurl ""
+```
+
+The live site uses the base path `/Transatlantic-Swim-Dive`.
