@@ -40,7 +40,7 @@ The story, then results tables, then a Sources list of URLs.
 ```
 
 - `date` is an unquoted `YYYY-MM-DD`, the meet's final day. It orders the lists, newest first.
-- `region`, `clubs` and `swimmers` feed the filters on the Articles page. List only adults.
+- `region`, `clubs` and `swimmers` feed the filters on the Articles page. List only adults. The region filter uses, in this order, `UK`, `USA`, `Ireland`, `Northern Ireland`, `England`, `Scotland`, and `Wales`. Aliases such as `US` or `South West England` are mapped at build time; see [`_data/regions.yml`](_data/regions.yml). Comma-separated values are allowed when a story covers more than one region.
 - An article in `articles/` with no region is treated as region `USA` and club `Auburn University`.
 - Tags for an existing file can also go in [`_data/article_tags.yml`](_data/article_tags.yml), keyed by filename without `.md`.
 - Keep the opening `#` headline. Quote any value that contains a colon.

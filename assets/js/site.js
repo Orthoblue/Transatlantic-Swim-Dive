@@ -86,14 +86,25 @@
   var empty = document.getElementById("filter-empty");
   var cards = document.querySelectorAll("#article-list .story");
 
-  if (regionSelect) fillSelect(regionSelect, unique(index, "region"));
+  var officialRegions = ["UK", "USA", "Ireland", "Northern Ireland", "England", "Scotland", "Wales"];
+  var regionAliases = {};
+  var configNode = document.getElementById("region-config");
+  if (configNode) {
+    try {
+      var config = JSON.parse(configNode.textContent);
+      if (config && config.official && config.official.length) officialRegions = config.official;
+      if (config && config.aliases) regionAliases = config.aliases;
+    } catch (error) {}
+  }
+
+  if (regionSelect) fillSelect(regionSelect, regionOptions(index));
   if (clubSelect) fillSelect(clubSelect, uniqueList(index, "clubs"));
   if (swimmerSelect) fillSelect(swimmerSelect, uniqueList(index, "swimmers"));
   if (meetSelect) fillSelect(meetSelect, unique(index, "meet"));
 
   var params = new URLSearchParams(window.location.search);
   if (qInput) qInput.value = params.get("q") || "";
-  setSelect(regionSelect, params.get("region") || "");
+  setSelect(regionSelect, canonicalRegion(params.get("region") || ""));
   setSelect(clubSelect, params.get("club") || "");
   setSelect(swimmerSelect, params.get("swimmer") || "");
   setSelect(meetSelect, params.get("meet") || "");
@@ -180,7 +191,7 @@
         cleared = true;
       }
       if (cleared) continue;
-      var regionVals = optionValues(regionPool(), "region");
+      var regionVals = regionOptions(regionPool());
       if (regionSelect && selected(regionSelect) && !valueIn(regionVals, selected(regionSelect))) {
         regionSelect.value = "";
         continue;
@@ -257,7 +268,7 @@
   }
 
   function matches(item, q, region, club, swimmer, meet) {
-    if (region && !same(item.region, region)) return false;
+    if (region && !has(regionList(item), canonicalRegion(region))) return false;
     if (meet && !same(item.meet, meet)) return false;
     if (club && !has(item.clubs, club)) return false;
     if (swimmer && !has(item.swimmers, swimmer)) return false;
@@ -266,11 +277,62 @@
   }
 
   function haystack(item) {
-    return [item.title, item.summary, item.meet, item.location, item.region]
+    return [item.title, item.summary, item.meet, item.location]
+      .concat(regionList(item))
       .concat(item.clubs || [])
       .concat(item.swimmers || [])
       .join(" ")
       .toLowerCase();
+  }
+
+  function canonicalRegion(value) {
+    var raw = String(value || "").trim();
+    if (!raw) return "";
+    var mapped = regionAliases[raw.toLowerCase()];
+    return mapped || raw;
+  }
+
+  function regionList(item) {
+    var r = item && item.region;
+    var parts = [];
+    if (Object.prototype.toString.call(r) === "[object Array]") {
+      parts = r;
+    } else if (r) {
+      parts = String(r).split(",");
+    }
+    var out = [];
+    var seen = {};
+    for (var i = 0; i < parts.length; i++) {
+      var name = canonicalRegion(parts[i]);
+      if (!name || seen[name.toLowerCase()]) continue;
+      seen[name.toLowerCase()] = true;
+      out.push(name);
+    }
+    return out;
+  }
+
+  function isOfficialRegion(value) {
+    var needle = String(value || "").toLowerCase();
+    for (var i = 0; i < officialRegions.length; i++) {
+      if (officialRegions[i].toLowerCase() === needle) return true;
+    }
+    return false;
+  }
+
+  function regionOptions(items) {
+    var present = {};
+    for (var i = 0; i < items.length; i++) {
+      var list = regionList(items[i]);
+      for (var j = 0; j < list.length; j++) present[list[j]] = true;
+    }
+    var values = officialRegions.slice();
+    var extras = [];
+    for (var key in present) {
+      if (!Object.prototype.hasOwnProperty.call(present, key)) continue;
+      if (!isOfficialRegion(key)) extras.push(key);
+    }
+    extras.sort(function (a, b) { return a.localeCompare(b); });
+    return values.concat(extras);
   }
 
   function has(list, value) {
