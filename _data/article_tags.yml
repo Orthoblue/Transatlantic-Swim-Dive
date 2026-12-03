@@ -1,0 +1,132 @@
+# Tags merged with article front matter. The key is the filename without .md.
+# Lists here are combined with optional front-matter `clubs:` and `swimmers:`.
+# `region` is used only when the article does not set one.
+# Swimmers are the people the story is about, not every row of a results table.
+
+"2026-10-24-ulster-masters-sc-gala":
+  clubs:
+    - Lisburn City Swimming Club
+  swimmers:
+    - Alexis Jacquemin
+    - Jerome Jacquemin
+
+"2026-10-02-csl-match-3-stanford":
+  region: USA
+  clubs:
+    - Auburn University
+  swimmers:
+    - Gabriel Machuco
+    - Warner Russ
+    - Mike Rice
+    - Nicolas Gama
+    - Matthew Hamilton
+    - Sammie Hamilton
+    - Lora Komoroczy
+    - Zoey Zeller
+    - Daniel Krichevsky
+
+"2026-10-17-georgia-tech-dual-meet-tournament":
+  region: USA
+  clubs:
+    - Auburn University
+  swimmers:
+    - Zoey Zeller
+    - Zetta Grace Bartee
+    - Lora Komoroczy
+    - Sammie Hamilton
+    - Gabriel Machuco
+    - Warner Russ
+    - Mike Rice
+    - Matthew Hamilton
+    - Alexey Glivinsky
+
+"2026-10-23-csl-match-6-athens":
+  region: USA
+  clubs:
+    - Auburn University
+  swimmers:
+    - Zetta Grace Bartee
+    - Gabriel Machuco
+    - Zoey Zeller
+    - Kaua Carvalho
+    - Warner Russ
+    - Mike Rice
+    - Matthew Hamilton
+    - Nicolas Gama
+    - Alexey Glivinsky
+
+"2026-11-05-at-lsu":
+  region: USA
+  clubs:
+    - Auburn University
+  swimmers:
+    - Gabriel Machuco
+    - Chloe Brothers
+    - Ethan Swart
+    - Lora Komoroczy
+    - Bradford Johnson
+    - Zetta Grace Bartee
+    - Alexey Glivinsky
+    - Warner Russ
+    - Mike Rice
+    - Matthew Hamilton
+
+"2026-11-20-tennessee-diving-invitational":
+  region: USA
+  clubs:
+    - Auburn University
+  swimmers:
+    - Peder Hubred
+    - Juliette Landi
+    - Emily Hallifax
+    - Ethan Swart
+    - Chloe Brothers
+
+"2026-11-21-wolfpack-elite-invitational":
+  region: USA
+  clubs:
+    - Auburn University
+  swimmers:
+    - Zoey Zeller
+    - Zetta Grace Bartee
+    - Lora Komoroczy
+    - Daniel Krichevsky
+    - Bradford Johnson
+    - Mike Rice
+    - Matthew Hamilton
+
+"2026-11-22-bucs-short-course-championships":
+  clubs:
+    - Lisburn City Swimming Club
+  swimmers:
+    - Dylan Registe
+    - Adam Colgan
+    - Alfie Shawe
+    - Alan Vaughan
+    - Christopher Mason
+    - Daniel Edgar
+
+"2026-10-03-ireland-world-cup-baku":
+  clubs:
+    - Templeogue SC
+    - University of Tennessee
+  swimmers:
+    - Mona McSharry
+    - Ellen Walshe
+
+"2026-10-10-ireland-world-cup-tashkent":
+  clubs:
+    - Templeogue SC
+    - University of Tennessee
+  swimmers:
+    - Mona McSharry
+    - Ellen Walshe
+
+"2026-10-17-ireland-world-cup-astana":
+  clubs:
+    - Templeogue SC
+    - University of Tennessee
+  swimmers:
+    - Mona McSharry
+    - Ellen Walshe
+
