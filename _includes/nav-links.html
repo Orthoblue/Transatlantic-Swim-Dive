@@ -10,7 +10,7 @@
   {%- assign on_diving_weekly = true -%}
 {%- endif -%}
 <ul class="nav-list">
-  <li><a href="{{ '/' | relative_url }}"{% if here == "/" or here == "/index.html" %} aria-current="page"{% endif %}>Home</a></li>
+  <li><a href="{{ '/' | relative_url }}"{% if here == "/" or here == "/index.html" %} aria-current="page"{% endif %}>Swimming</a></li>
   <li><a href="{{ '/articles/' | relative_url }}"{% if on_swim_articles %} aria-current="page"{% endif %}>Articles</a></li>
   <li><a href="{{ '/diving/' | relative_url }}"{% if on_diving_weekly %} aria-current="page"{% endif %}>Diving Weekly</a></li>
   <li><a href="{{ '/links/' | relative_url }}"{% if here contains "/links" %} aria-current="page"{% endif %}>Links</a></li>
