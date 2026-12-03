@@ -147,10 +147,19 @@ a:hover {
   color: inherit;
 }
 
-.brand-mark {
-  width: 2.4rem;
-  height: 2.4rem;
+.brand-logo {
+  width: 3.5rem;
+  height: 3.5rem;
   flex: none;
+  display: block;
+  object-fit: contain;
+}
+
+.about-logo {
+  display: block;
+  width: min(13.75rem, 70vw);
+  height: auto;
+  margin: 0 0 1.2rem;
 }
 
 .brand-name {
