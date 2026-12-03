@@ -1,0 +1,14 @@
+{%- assign tag_root = "/articles/" -%}
+{%- if item.path contains "diving/articles" -%}
+  {%- assign tag_root = "/diving/" -%}
+{%- endif -%}
+{%- if field_region != "" or field_clubs.size > 0 -%}
+<p class="story-tags">
+  {%- if field_region != "" -%}
+  <a class="tag" href="{{ tag_root | relative_url }}?region={{ field_region | url_encode }}">{{ field_region | escape }}</a>
+  {%- endif -%}
+  {%- for club in field_clubs -%}
+  <a class="tag" href="{{ tag_root | relative_url }}?club={{ club | url_encode }}">{{ club | escape }}</a>
+  {%- endfor -%}
+</p>
+{%- endif -%}
