@@ -4,7 +4,7 @@ Swimming and diving news from both sides of the Atlantic, covering **senior (18+
 
 This is an unofficial fan site, independent of any university, club or national swimming federation.
 
-The public site is [https://orthoblue.github.io/Transatlantic-Swim-Dive/](https://orthoblue.github.io/Transatlantic-Swim-Dive/).
+The public site is [https://transatlanticswimdive.co.uk/](https://transatlanticswimdive.co.uk/).
 
 ## Adults-only rule
 
@@ -66,4 +66,4 @@ gem install jekyll -v 3.10.0
 jekyll serve --baseurl ""
 ```
 
-The live site uses the base path `/Transatlantic-Swim-Dive`.
+The live site is served at the domain root (baseurl is empty).

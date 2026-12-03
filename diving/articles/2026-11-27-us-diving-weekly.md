@@ -57,4 +57,4 @@ USA Diving's Winter National Championships run Dec. 11–15 at COM Aquatics in M
 - Terrier Invitational, official results: https://bceagles.com/documents/download/2026/11/23/results_full_meet.pdf
 - World Aquatics High Diving World Cup 2026, official results: https://www.worldaquatics.com/competitions/5692 (API: https://api.worldaquatics.com/fina/competitions/5692/events)
 - USA Diving Winter Nationals: https://www.usadiving.org/2026-winter-national-championships
-- Aubie's Auburn recap: https://orthoblue.github.io/Transatlantic-Swim-Dive/articles/2026-11-20-tennessee-diving-invitational/
+- Aubie's Auburn recap: https://transatlanticswimdive.co.uk/articles/2026-11-20-tennessee-diving-invitational/

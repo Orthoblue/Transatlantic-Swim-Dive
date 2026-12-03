@@ -2,8 +2,8 @@ title: Transatlantic Swim Dive
 description: >-
   Swimming and diving news from both sides of the Atlantic, covering
   senior (18+) athletes only.
-url: "https://orthoblue.github.io"
-baseurl: "/Transatlantic-Swim-Dive"
+url: "https://transatlanticswimdive.co.uk"
+baseurl: ""
 timezone: UTC
 markdown: kramdown
 permalink: pretty
