@@ -4,9 +4,9 @@
 {%- if ticker_n > ticker_limit -%}
   {%- assign ticker_n = ticker_limit -%}
 {%- endif -%}
-{%- assign ticker_seconds = ticker_n | times: 7 -%}
-{%- if ticker_seconds < 28 -%}
-  {%- assign ticker_seconds = 28 -%}
+{%- assign ticker_seconds = ticker_n | times: 14 -%}
+{%- if ticker_seconds < 56 -%}
+  {%- assign ticker_seconds = 56 -%}
 {%- endif -%}
 <div class="layout-ticker">
   <div class="ticker" role="region" aria-label="Latest headlines" style="--ticker-seconds: {{ ticker_seconds }}s">
