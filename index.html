@@ -1,0 +1,51 @@
+---
+layout: default
+body_class: home
+---
+<section class="hero">
+  <p class="eyebrow">Senior (18+) meet recaps</p>
+  <h1>Swimming and diving across Ireland, the UK and the US.</h1>
+  <p class="hero-lede">A site for fans of swimming and diving on both sides of the Atlantic.</p>
+</section>
+
+<section class="latest" aria-labelledby="latest-heading">
+  <div class="section-label">
+    <h2 id="latest-heading">Latest</h2>
+    <a class="section-link" href="{{ '/articles/' | relative_url }}">All articles</a>
+  </div>
+  {% include select-articles.html %}
+  {% assign shown = 0 %}
+  {% for article in articles %}
+    {% assign top = article.path | split: "/" | first %}
+    {% assign ext = article.name | split: "." | last %}
+    {% if top == "articles" and ext == "md" and article.name != "index.md" %}
+      {% assign shown = shown | plus: 1 %}
+      {% if shown == 1 %}
+        {% include article-card.html article=article lead=true %}
+      {% else %}
+        {% if shown == 2 %}<div class="story-list">{% endif %}
+        {% include article-card.html article=article %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+  {% if shown > 1 %}</div>{% endif %}
+  {% if shown == 0 %}
+  <p class="empty">No meet recaps yet. New ones appear here when a Markdown file is added to the articles folder.</p>
+  {% endif %}
+</section>
+
+{% include select-diving.html %}
+{% if diving_articles.size > 0 %}
+<section class="latest" aria-labelledby="diving-heading">
+  <div class="section-label">
+    <h2 id="diving-heading">Latest from Diving Weekly</h2>
+    <a class="section-link" href="{{ '/diving/' | relative_url }}">All diving</a>
+  </div>
+  <div class="story-list">
+    {% for article in diving_articles limit:3 %}
+      {% include article-card.html article=article %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
