@@ -1033,7 +1033,8 @@ body.results main {
   .toc,
   .promo,
   .story-more,
-  .nav-button {
+  .nav-button,
+  .comments {
     display: none !important;
   }
 
@@ -1049,4 +1050,25 @@ body.results main {
   a {
     color: inherit;
   }
+}
+
+.comments {
+  max-width: var(--measure);
+  margin: 2.4rem 0 0;
+  padding: 1.4rem 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.comments h2 {
+  margin: 0 0 1rem;
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.comments noscript {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
 }

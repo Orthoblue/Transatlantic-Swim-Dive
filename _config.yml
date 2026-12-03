@@ -9,6 +9,7 @@ permalink: pretty
 future: true
 # GitHub Pages would otherwise apply the Primer theme.
 theme: null
+disqus_shortname: transatlantic-swim-dive
 kramdown:
   input: GFM
   hard_wrap: false
