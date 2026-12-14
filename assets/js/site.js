@@ -401,3 +401,111 @@
     }
   }
 })();
+
+(function () {
+  // Temporary home-page podcast promo (see _includes/podcast-promo.html).
+  var root = document.getElementById("podcast-promo");
+  if (!root) return;
+
+  var key = root.getAttribute("data-storage-key") || "tsd-podcast-promo-dismissed";
+  var until = root.getAttribute("data-until") || "2026-12-31";
+  var card = root.querySelector(".podcast-promo-card");
+  var previousFocus = null;
+  var timer = null;
+
+  function dismissed() {
+    try { return window.localStorage.getItem(key) === "1"; } catch (e) { return false; }
+  }
+
+  function remember() {
+    try { window.localStorage.setItem(key, "1"); } catch (e) { /* storage unavailable */ }
+  }
+
+  // UK date and time now, as "YYYY-MM-DD HH:MM".
+  function ukNow() {
+    try {
+      var parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+      }).formatToParts(new Date());
+      var p = {};
+      for (var i = 0; i < parts.length; i++) p[parts[i].type] = parts[i].value;
+      return p.year + "-" + p.month + "-" + p.day + " " + (p.hour === "24" ? "00" : p.hour) + ":" + p.minute;
+    } catch (e) {
+      // Fallback: UK is on GMT from late October to late March, so UTC equals UK time in late December.
+      return new Date().toISOString().slice(0, 16).replace("T", " ");
+    }
+  }
+
+  function expired() {
+    return ukNow() > until + " 23:59";
+  }
+
+  function focusables() {
+    return card.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+  }
+
+  function close() {
+    if (root.hidden) return;
+    root.hidden = true;
+    root.classList.remove("is-open");
+    document.removeEventListener("keydown", onKeydown, true);
+    remember();
+    var target = previousFocus;
+    if (!target || target === document.body || target === document.documentElement || !document.contains(target) || root.contains(target)) {
+      target = document.getElementById("content");
+      if (target && !target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    }
+    if (target && typeof target.focus === "function") target.focus();
+    if (root.contains(document.activeElement) && document.activeElement.blur) document.activeElement.blur();
+  }
+
+  function onKeydown(event) {
+    if (root.hidden) return;
+    if (event.key === "Escape" || event.key === "Esc") {
+      event.preventDefault();
+      close();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    var items = focusables();
+    if (!items.length) { event.preventDefault(); card.focus(); return; }
+    var first = items[0];
+    var last = items[items.length - 1];
+    var active = document.activeElement;
+    if (!card.contains(active)) {
+      event.preventDefault();
+      first.focus();
+    } else if (event.shiftKey && (active === first || active === card)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  function open() {
+    if (dismissed() || expired()) return;
+    previousFocus = document.activeElement;
+    root.hidden = false;
+    root.classList.add("is-open");
+    document.addEventListener("keydown", onKeydown, true);
+    card.focus();
+  }
+
+  root.addEventListener("click", function (event) {
+    var target = event.target;
+    while (target && target !== root) {
+      if (target.hasAttribute && target.hasAttribute("data-promo-dismiss")) { close(); return; }
+      target = target.parentNode;
+    }
+  });
+
+  // Following a link counts as having seen the promo.
+  var links = card.querySelectorAll("a[href]");
+  for (var j = 0; j < links.length; j++) links[j].addEventListener("click", remember);
+
+  if (dismissed() || expired()) return;
+  timer = window.setTimeout(open, 1200);
+})();
