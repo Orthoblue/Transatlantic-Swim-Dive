@@ -52,10 +52,17 @@ layout: default
   {%- if page.summary and page.summary != "" -%},
   "description": {{ page.summary | jsonify }}
   {%- endif -%},
+  {% if page.author and page.author != "" -%}
+  "author": {
+    "@type": "Person",
+    "name": {{ page.author | jsonify }}
+  },
+  {% else -%}
   "author": {
     "@type": "Organization",
     "name": {{ site.title | jsonify }}
   },
+  {%- endif %}
   "publisher": {
     "@type": "Organization",
     "name": {{ site.title | jsonify }}

@@ -1,14 +1,24 @@
 {%- assign item = include.item -%}
 {%- capture date_html -%}{% include article-date.html item=item %}{%- endcapture -%}
 {%- assign date_html = date_html | strip -%}
-{%- if date_html != "" or item.location and item.location != "" -%}
+{%- assign has_location = false -%}
+{%- if item.location and item.location != "" -%}{%- assign has_location = true -%}{%- endif -%}
+{%- assign has_author = false -%}
+{%- if item.author and item.author != "" -%}{%- assign has_author = true -%}{%- endif -%}
+{%- if date_html != "" or has_location or has_author -%}
 <p class="story-meta">
   {%- if date_html != "" -%}{{ date_html }}{%- endif -%}
-  {%- if date_html != "" and item.location and item.location != "" -%}
+  {%- if date_html != "" and has_location -%}
   <span class="meta-dot" aria-hidden="true">·</span>
   {%- endif -%}
-  {%- if item.location and item.location != "" -%}
+  {%- if has_location -%}
   <span class="meta-location">{{ item.location | escape }}</span>
+  {%- endif -%}
+  {%- if has_author -%}
+  {%- if date_html != "" or has_location -%}
+  <span class="meta-dot" aria-hidden="true">·</span>
+  {%- endif -%}
+  <span class="meta-author">By {{ item.author | escape }}</span>
   {%- endif -%}
 </p>
 {%- endif -%}

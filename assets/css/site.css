@@ -399,6 +399,12 @@ main {
   color: var(--muted);
 }
 
+.meta-author {
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
 .story-summary {
   max-width: 62ch;
   margin: 0.7rem 0 0.85rem;
@@ -1350,6 +1356,13 @@ body.home .ticker {
 .audio-summary {
   margin: 0.2rem 0 0.9rem;
   color: var(--ink-soft);
+}
+
+.audio-credits {
+  margin: -0.5rem 0 0.9rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
 }
 
 .audio-play-button {
