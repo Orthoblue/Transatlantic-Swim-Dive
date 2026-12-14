@@ -17,5 +17,5 @@
   <p class="audio-status" data-audio-status role="status" aria-live="polite"></p>
   <p class="audio-more"><a href="{{ '/audio/' | relative_url }}">All audio reports</a>{% if latest.transcript %} · <a href="{{ '/audio/' | relative_url }}#report-{{ latest.date | date: '%Y-%m-%d' }}">Read the transcript</a>{% endif %}</p>
 </section>
-<script src="{{ '/assets/js/audio-player.js' | relative_url }}" defer><\/script>
+<script src="{{ '/assets/js/audio-player.js' | relative_url }}" defer></script>
 {%- endif -%}
