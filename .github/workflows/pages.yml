@@ -38,6 +38,17 @@ jobs:
             cat audio-src/"$name".* | base64 -d > "audio/$name.mp3"
             echo "decoded audio/$name.mp3 ($(wc -c < "audio/$name.mp3") bytes)"
           done
+      - name: Decode podcast media
+        # Same trick as above for the podcast: podcast-src/<path>.NN chunks are joined
+        # into podcast/<path> (episode MP3s and cover art).
+        run: |
+          find podcast-src -name '*.00' | sort | while read -r first; do
+            base="${first%.00}"
+            target="podcast/${base#podcast-src/}"
+            mkdir -p "$(dirname "$target")"
+            cat "$base".[0-9][0-9] | base64 -d > "$target"
+            echo "decoded $target ($(wc -c < "$target") bytes)"
+          done
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1
         with:

@@ -26,6 +26,7 @@ exclude:
   - Gemfile.lock
   - LICENSE
   - audio-src
+  - podcast-src
 defaults:
   - scope:
       path: "articles"

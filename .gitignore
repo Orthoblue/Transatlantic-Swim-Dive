@@ -4,3 +4,7 @@ _site/
 .bundle/
 vendor/
 .DS_Store
+
+# Podcast media is rebuilt from podcast-src/ chunks at deploy (see pages.yml)
+/podcast/cover.jpg
+/podcast/episodes/
