@@ -14,6 +14,9 @@
     {{ content }}
   </main>
   {% include footer.html %}
+  {% if page.body_class == "home" and site.data.podcast.podcast_promo %}
+    {% include podcast-promo.html %}
+  {% endif %}
   {% include region-config.html %}
   <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
   <script data-goatcounter="https://transatlantic-swim-dive.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

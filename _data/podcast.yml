@@ -13,3 +13,8 @@ latest:
   summary: "Auburn's men rise to eleventh in the December CSCAA poll and the women debut at seventeenth, Matthew Hamilton makes the 100 fly A-final at the U.S. Open, and Beijing counts 32 world records."
   file: "tsd-podcast-004-2026-12-14.mp3"
   duration: "0:54"
+
+# Temporary podcast promo pop-up on the home page. Set podcast_promo to false to switch it off early.
+# It also stops showing by itself after podcast_promo_until, 23:59 UK time.
+podcast_promo: true
+podcast_promo_until: 2026-12-31

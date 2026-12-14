@@ -1,0 +1,35 @@
+{%- comment -%}
+  Temporary home-page promo for the podcast. Included from _layouts/default.html on the
+  home page only, and only when _data/podcast.yml has podcast_promo: true.
+  Hidden by default; assets/js/site.js shows it a moment after load, unless the visitor
+  closed it before or the UK date is after podcast_promo_until (23:59 UK time that day).
+  To switch it off early, set podcast_promo: false in _data/podcast.yml.
+{%- endcomment -%}
+{%- assign promo = site.data.podcast -%}
+{%- assign promo_show = promo.show -%}
+<div class="podcast-promo" id="podcast-promo" hidden
+     data-until="{{ promo.podcast_promo_until | default: '2026-12-31' | date: '%Y-%m-%d' }}"
+     data-storage-key="tsd-podcast-promo-dismissed">
+  <div class="podcast-promo-backdrop" data-promo-dismiss></div>
+  <div class="podcast-promo-card" role="dialog" aria-modal="true" aria-labelledby="podcast-promo-title" aria-describedby="podcast-promo-text" tabindex="-1">
+    <button type="button" class="podcast-promo-close" data-promo-dismiss aria-label="Close podcast announcement">
+      <span aria-hidden="true">&times;</span>
+    </button>
+    {%- if promo_show.cover %}
+    <img class="podcast-promo-cover" src="{{ promo_show.cover | relative_url }}" width="96" height="96" alt="" decoding="async">
+    {%- endif %}
+    <div class="podcast-promo-body">
+      <p class="eyebrow podcast-promo-kicker">New podcast</p>
+      <h2 class="podcast-promo-title" id="podcast-promo-title">New: the Transatlantic Swim Dive Podcast</h2>
+      <p class="podcast-promo-text" id="podcast-promo-text">Weekly swimming and diving news from Ireland, the UK and the US.</p>
+      <div class="podcast-promo-actions">
+        <a class="button" href="{{ '/podcast/' | relative_url }}">Listen to the latest episode</a>
+        {%- if promo_show.host_url and promo_show.host_url != "" -%}
+        {%- unless promo_show.host_url contains "PLACEHOLDER" %}
+        <a class="button button-quiet" href="{{ promo_show.host_url }}" target="_blank" rel="noopener">Follow on Spotify<span class="sr-only"> (opens in a new tab)</span></a>
+        {%- endunless -%}
+        {%- endif %}
+      </div>
+    </div>
+  </div>
+</div>
