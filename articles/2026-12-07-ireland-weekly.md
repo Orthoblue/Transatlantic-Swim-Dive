@@ -22,6 +22,7 @@ swimmers:
   - Jack Kelly
   - Jack Cassin
   - Matthew Hamilton
+author: "Paddy Keane"
 ---
 
 # Wiffen Takes Two World Silvers as Walshe and McSharry Break Irish Records in Beijing; Mary McMorrow Named Swim Ireland CEO

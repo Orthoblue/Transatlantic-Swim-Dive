@@ -4,6 +4,7 @@ date: 2026-09-30
 location: "Dublin, Ireland"
 summary: "Swim Ireland named 68 swimmers to its 2026–27 National Programme, with 15 from National Centre Limerick and five from National Centre Dublin, as the new season opened with the Liffey Swim and European para medals for both centres."
 region: "Ireland"
+author: "Paddy Keane"
 ---
 
 # National Centre Limerick Supplies 15 of 68 as Walshe, McSharry and Wiffen Head Swim Ireland’s 2026–27 National Programme

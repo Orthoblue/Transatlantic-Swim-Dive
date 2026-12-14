@@ -43,6 +43,7 @@ swimmers:
   - Meadbh Burke
   - Ciara Mooney
   - Siofra Mac Namara
+author: "Paddy Keane"
 ---
 
 # Walshe, Wiffen and Debutant McMillan Lead Ireland Into Beijing as Galway Win Connacht Shield and Longford Sweep the Relays

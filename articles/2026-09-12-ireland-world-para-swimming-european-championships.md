@@ -5,6 +5,7 @@ meet: "World Para Swimming European Championships 2026"
 location: "Kocaeli, Turkey"
 summary: "Róisín Ní Riain retained her European S13 100m backstroke title and added two silvers, and Dearbhaile Brady won three silvers and a bronze, as Ireland left the World Para Swimming European Championships with seven medals."
 region: "Ireland"
+author: "Paddy Keane"
 ---
 
 # Ní Riain Defends European 100 Back Title as Brady Wins Four Medals and Ireland Takes Seven in Kocaeli
