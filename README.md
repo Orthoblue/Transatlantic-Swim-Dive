@@ -12,7 +12,7 @@ Only publish an article if every athlete it names is 18 or over, with one except
 
 The results dashboards are not on this site because they include junior and age-group athletes.
 
-Nothing syncs to this site automatically. Articles are added by hand after the age check above.
+A daily sync at 9 AM US Central now publishes eligible articles from the family site to this site, after the age check above (set up at Sean Hamilton's request, 14 Dec 2026).
 
 ## Add an article
 
