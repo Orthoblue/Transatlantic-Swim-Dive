@@ -1,14 +1,14 @@
 # Transatlantic Swim Dive
 
-Swimming and diving news from both sides of the Atlantic, covering **senior (18+) athletes only**.
+Swimming and diving news from both sides of the Atlantic, covering **senior athletes (18+), plus swimmers 16 and over at national championships**.
 
 This is an unofficial fan site, independent of any university, club or national swimming federation.
 
 The public site is [https://transatlanticswimdive.co.uk/](https://transatlanticswimdive.co.uk/).
 
-## Adults-only rule
+## Age rule
 
-Only publish an article if every athlete it names is 18 or over: college swimmers and divers, senior internationals, senior national meets, para seniors and masters. Do not publish age-group, junior, youth, development or novice meets, or any article that names someone who is, or plausibly is, under 18. When unsure, leave it out. Do not edit a minor out of an article to make it fit; leave the whole article out.
+Only publish an article if every athlete it names is 18 or over, with one exception: an article reporting a **national championship** may also name swimmers aged **16 and over**, because they already appear in the published national results (rule set by Sean Hamilton, 14 Dec 2026). Nobody under 16 is ever named. Otherwise, every athlete named must be 18 or over: college swimmers and divers, senior internationals, senior national meets, para seniors and masters. Outside national championships, do not publish age-group, junior, youth, development or novice meets, or any article that names someone who is, or plausibly is, under 18. At national championships, leave out anyone who is, or plausibly is, under 16. When unsure, leave it out. Do not edit a minor out of an article to make it fit; leave the whole article out.
 
 The results dashboards are not on this site because they include junior and age-group athletes.
 
@@ -40,7 +40,7 @@ The story, then results tables, then a Sources list of URLs.
 ```
 
 - `date` is an unquoted `YYYY-MM-DD`, the meet's final day. It orders the lists, newest first.
-- `region`, `clubs` and `swimmers` feed the filters on the Swimming page. List only adults. The region filter uses, in this order, `UK`, `USA`, `Ireland`, `Northern Ireland`, `England`, `Scotland`, and `Wales`. Aliases such as `US` or `South West England` are mapped at build time; see [`_data/regions.yml`](_data/regions.yml). Comma-separated values are allowed when a story covers more than one region.
+- `region`, `clubs` and `swimmers` feed the filters on the Swimming page. List only athletes who meet the age rule above. The region filter uses, in this order, `UK`, `USA`, `Ireland`, `Northern Ireland`, `England`, `Scotland`, and `Wales`. Aliases such as `US` or `South West England` are mapped at build time; see [`_data/regions.yml`](_data/regions.yml). Comma-separated values are allowed when a story covers more than one region.
 - An article in `articles/` with no region is treated as region `USA` and club `Auburn University`.
 - Tags for an existing file can also go in [`_data/article_tags.yml`](_data/article_tags.yml), keyed by filename without `.md`.
 - Keep the opening `#` headline. Quote any value that contains a colon.
