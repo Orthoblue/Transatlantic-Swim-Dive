@@ -1495,3 +1495,70 @@ body.home .ticker {
     justify-content: center;
   }
 }
+
+/* Podcast */
+.podcast-head {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 1.5rem 2rem;
+  align-items: center;
+}
+
+.podcast-cover {
+  width: 240px;
+  height: 240px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.podcast-host {
+  margin: 1rem 0 0;
+}
+
+.podcast-sub-link {
+  display: inline-block;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+a.podcast-sub-link:hover,
+a.podcast-sub-link:focus-visible {
+  background: var(--green-dark);
+}
+
+.podcast-sub-soon {
+  background: var(--paper-deep);
+  color: var(--muted);
+}
+
+.podcast-latest {
+  border-top-color: var(--green);
+}
+
+.podcast-note {
+  margin: 1.6rem 0 0;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .podcast-head {
+    grid-template-columns: 1fr;
+  }
+
+  .podcast-cover {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+.podcast-credit {
+  margin: 0.7rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}

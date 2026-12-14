@@ -1,0 +1,15 @@
+# Podcast settings for the /podcast/ page. The page shows only the latest episode; the full archive lives on the podcast host.
+show:
+  title: "Transatlantic Swim Dive Podcast"
+  description: "A short weekly audio roundup of swimming and diving from Ireland, the UK and the United States: world records, NCAA and national championships, and Auburn's swimmers and divers."
+  cover: "/podcast/cover.jpg"
+  host_name: "Spotify for Creators"
+  host_url: "https://open.spotify.com/show/0dtvyvzFZY1MMKyCSx67wP"
+
+latest:
+  number: 4
+  date: "2026-12-14"
+  title: "Auburn men climb to eleventh in the December CSCAA poll"
+  summary: "Auburn's men rise to eleventh in the December CSCAA poll and the women debut at seventeenth, Matthew Hamilton makes the 100 fly A-final at the U.S. Open, and Beijing counts 32 world records."
+  file: "tsd-podcast-004-2026-12-14.mp3"
+  duration: "0:54"

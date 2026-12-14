@@ -55,10 +55,18 @@ The story, then results tables, then a Sources list of URLs.
 | Swimming | `/swimming/` |
 | Articles (same list as Swimming) | `/articles/` |
 | Diving | `/diving/` |
+| Audio reports | `/audio/` |
+| Podcast | `/podcast/` |
 | Links | `/links/` |
 | About | `/about/` |
 
 The News page mixes swimming and diving headlines, newest first. A ticker at the top of that page scrolls the latest lines, with world records first (a WR badge). Set `world_record: true` in an article’s front matter, or mention “world record” in the title, summary or tags. Extra ticker lines can go in [`_data/ticker.yml`](_data/ticker.yml).
+
+## Podcast
+
+The Transatlantic Swim Dive Podcast is hosted on an external podcast host (Spotify for Creators, which distributes to Spotify and the other apps). The [Podcast page](podcast.html) at `/podcast/` sits alongside Audio reports and shows only the latest episode: one audio player, its title and date, the cover art, and a button to the show's home on the host. There is no archive and no feed on this site.
+
+Settings and the latest episode are in [`_data/podcast.yml`](_data/podcast.yml). Until the show exists, `show.host_url` holds a `PLACEHOLDER` value and the page says "coming soon" instead of showing a link; set the real URL to switch the button on. Each week, replace `latest:` and swap the MP3: add `podcast-src/episodes/<file>.mp3.NN` (base64 chunks of 600000 characters, `.00`, `.01`, ...) and delete the previous episode's chunks; the "Decode podcast media" step in the Pages workflow joins them into `podcast/episodes/<file>.mp3`, like the audio reports. Every episode must follow the age rule above.
 
 ## GitHub Pages
 
