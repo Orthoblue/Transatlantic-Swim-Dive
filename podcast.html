@@ -1,0 +1,38 @@
+---
+layout: default
+title: Podcast
+permalink: /podcast/
+description: The Transatlantic Swim Dive Podcast, a short weekly audio roundup of swimming and diving. Listen to the latest episode here.
+---
+{%- assign show = site.data.podcast.show -%}
+{%- assign ep = site.data.podcast.latest -%}
+{%- assign audio_src = ep.file | prepend: '/podcast/episodes/' | relative_url -%}
+<header class="page-head podcast-head">
+  <img class="podcast-cover" src="{{ show.cover | relative_url }}" width="240" height="240" alt="Transatlantic Swim Dive Podcast cover art">
+  <div class="podcast-intro">
+    <p class="eyebrow">Listen</p>
+    <h1>{{ show.title }}</h1>
+    <p class="lede">{{ show.description | escape }}</p>
+    {%- if show.host_url contains "PLACEHOLDER" %}
+    <p class="podcast-host podcast-host-soon"><span class="podcast-sub-link podcast-sub-soon">Follow the podcast: coming soon</span></p>
+    {%- else %}
+    <p class="podcast-host"><a class="podcast-sub-link" href="{{ show.host_url }}" rel="noopener">Follow the podcast and hear every episode</a></p>
+    {%- endif %}
+  </div>
+</header>
+
+<section class="audio-report podcast-latest" aria-labelledby="podcast-latest-title">
+  <div class="audio-report-meta">
+    <span>Episode {{ ep.number }} · <time datetime="{{ ep.date | date: '%Y-%m-%d' }}">{{ ep.date | date: '%-d %B %Y' }}</time></span>
+    <span class="audio-duration">{{ ep.duration }}</span>
+    <span class="audio-badge">Latest</span>
+  </div>
+  <h2 class="audio-report-title" id="podcast-latest-title">{{ ep.title | escape }}</h2>
+  <p class="audio-summary">{{ ep.summary | escape }}</p>
+  <audio class="audio-player" controls preload="none" src="{{ audio_src }}">
+    Your browser does not support audio playback. <a href="{{ audio_src }}">Download the episode</a>.
+  </audio>
+  <p class="podcast-credit">Produced by Niall Beckett</p>
+</section>
+
+<p class="podcast-note">Earlier episodes are on the podcast host. Every audio meet report is also on the <a href="{{ '/audio/' | relative_url }}">Audio reports</a> page.</p>
