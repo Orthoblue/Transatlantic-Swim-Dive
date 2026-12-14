@@ -8,6 +8,7 @@
   </div>
   <h2 id="audio-latest-heading">{{ latest.title | escape }}</h2>
   <p class="audio-summary">{{ latest.summary | escape }}</p>
+  {% include audio-credits.html report=latest %}
   <button type="button" class="audio-play-button" data-audio-play hidden>
     <span class="audio-play-icon" aria-hidden="true">&#9654;</span> Play latest report
   </button>

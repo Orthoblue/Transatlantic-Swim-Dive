@@ -23,6 +23,7 @@ description: Audio meet reports from Transatlantic Swim Dive, newest first, with
     </div>
     <h2 class="audio-report-title">{{ report.title | escape }}</h2>
     <p class="audio-summary">{{ report.summary | escape }}</p>
+    {% include audio-credits.html report=report %}
     <audio class="audio-player" controls preload="metadata" src="{{ report.file | relative_url }}">
       Your browser does not support audio playback. <a href="{{ report.file | relative_url }}">Download the report</a>.
     </audio>

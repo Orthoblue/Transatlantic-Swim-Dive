@@ -1,0 +1,8 @@
+{%- assign credits = include.report -%}
+{%- assign has_presenter = false -%}
+{%- if credits.presenter and credits.presenter != "" -%}{%- assign has_presenter = true -%}{%- endif -%}
+{%- assign has_producer = false -%}
+{%- if credits.producer and credits.producer != "" -%}{%- assign has_producer = true -%}{%- endif -%}
+{%- if has_presenter or has_producer -%}
+<p class="audio-credits">{%- if has_presenter -%}Presented by {{ credits.presenter | escape }}{%- endif -%}{%- if has_presenter and has_producer %} · {% endif -%}{%- if has_producer -%}Produced by {{ credits.producer | escape }}{%- endif -%}</p>
+{%- endif -%}
