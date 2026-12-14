@@ -3,6 +3,7 @@ title: "Kevin Anderson Named Swim Ireland National Performance Systems Lead; Wif
 date: 2026-12-14
 location: "Dublin, Ireland"
 summary: "Swim Ireland appointed Kevin Anderson as National Performance Systems Lead, combining the national head coach and pathway roles, while Daniel Wiffen looked ahead to Budapest 2027 and the Irish Winter Championships on Dec. 18–20."
+author: "Paddy Keane"
 region: "Ireland"
 clubs:
   - National Centre Dublin

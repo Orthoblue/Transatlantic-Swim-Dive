@@ -4,6 +4,7 @@ date: 2026-10-10
 meet: "World Aquatics Swimming World Cup 2026 – Stop 2"
 location: "Tashkent, Uzbekistan"
 summary: "Mona McSharry won the 100m breaststroke for the second straight week and added silver in the 50 and bronze in the 200 in Tashkent, while Ellen Walshe swam five finals with a best of fourth in the 200 and 400 IM."
+author: "Paddy Keane"
 region: "Ireland"
 ---
 
@@ -36,7 +37,7 @@ McSharry opened the meet on Thursday with bronze in the 200 breast in 2:20.41. C
 
 Walshe’s best results came in the medleys. She qualified sixth for the 200 IM final in 2:19.23, then went 2:07.74 for fourth, 0.88 off the podium. China’s Yiting Yu won in 2:03.34, ahead of Great Britain’s Abbie Wood (2:06.53), with Rebecca Meder third in 2:06.86. In the 400 IM, Walshe was fourth in 4:32.71; Yu won in 4:27.09, with Wood second in 4:28.90 and Japan’s Waka Kobori third in 4:29.02.
 
-Walshe was fifth in the 200 butterfly in 2:08.69, the event in which she took silver in Baku. Yu won in 2:02.75, ahead of Finland’s Laura Lahtinen (2:05.20) and China’s Mohan Chang (2:05.61).
+Walshe was fifth in the 200 butterfly in 2:08.69, the event in which she took silver in Baku. Yu won in 2:02.75, ahead of Finland’s Laura Lahtinen (2:05.20) and a Chinese swimmer (2:05.61).
 
 Walshe also raced both sprint butterfly events. She qualified eighth for the 50 fly final in 25.94 and was eighth in 26.00, then qualified seventh for the 100 fly in 58.19 and placed eighth in the final in 58.22. Belgium’s Roos Vanotterdijk won both, in 24.75 and 55.20.
 

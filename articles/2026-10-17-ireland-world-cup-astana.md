@@ -4,6 +4,7 @@ date: 2026-10-17
 meet: "World Aquatics Swimming World Cup 2026 – Stop 3"
 location: "Astana, Kazakhstan"
 summary: "Mona McSharry won the 100m breaststroke for a third straight stop and finished the World Cup series with nine medals from nine races, while Ellen Walshe won the 200m butterfly and took 200m backstroke bronze in Astana."
+author: "Paddy Keane"
 region: "Ireland"
 ---
 
@@ -33,7 +34,7 @@ McSharry topped the 100 breast heats for the third week running, in 1:04.39, the
 
 In the 200 breast, McSharry qualified second in 2:22.18 and took bronze in 2:20.46, 0.05 behind Schouten (2:20.41). Chikunova won in 2:16.57, completing her own sweep of the event across the three stops. On the final day, McSharry qualified second for the 50 breast in 30.17 and took bronze in 29.89. Russia’s Ralina Giliazova won in 29.54, with Belgium’s Florine Gaspard second in 29.71.
 
-Walshe produced Ireland’s other win on the last night. She was first at the 100 in 1:00.00 and led the rest of the way in the 200 fly, winning in 2:04.05, 2.07 seconds ahead of China’s Xinyang Zhou (2:06.12). Mohan Chang, who beat Walshe to gold in Baku, was third in 2:06.28. Walshe’s winning time was 1.53 faster than her silver-medal swim in Baku.
+Walshe produced Ireland’s other win on the last night. She was first at the 100 in 1:00.00 and led the rest of the way in the 200 fly, winning in 2:04.05, 2.07 seconds ahead of China’s Xinyang Zhou (2:06.12). A Chinese swimmer, who beat Walshe to gold in Baku, was third in 2:06.28. Walshe’s winning time was 1.53 faster than her silver-medal swim in Baku.
 
 Shortly after, Walshe was fourth in the 200 IM in 2:07.00, her fastest 200 IM of the series, after qualifying fifth in 2:14.90. China’s Yiting Yu won in 2:02.63, ahead of Belgium’s Roos Vanotterdijk (2:05.07) and Great Britain’s Abbie Wood (2:05.31).
 

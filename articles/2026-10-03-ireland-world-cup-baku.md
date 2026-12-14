@@ -4,6 +4,7 @@ date: 2026-10-03
 meet: "World Aquatics Swimming World Cup 2026 – Stop 1"
 location: "Baku, Azerbaijan"
 summary: "Mona McSharry won the 100m breaststroke, took silver in the 200 and bronze in the 50, and Ellen Walshe won 200m butterfly silver at the opening stop of the 2026 World Aquatics Swimming World Cup in Baku."
+author: "Paddy Keane"
 region: "Ireland"
 ---
 
@@ -32,9 +33,9 @@ The meet opened on Thursday with silver for McSharry in the 200 breast in 2:18.4
 
 On the final day, McSharry qualified third for the 50 breast in 30.05, then took bronze in 29.83, 0.08 behind Belgium’s Florine Gaspard (29.75) and 0.02 behind Russia’s Ralina Giliazova (29.81).
 
-Walshe also opened with a medal, taking silver in the 200 fly in 2:05.58. China’s Mohan Chang won in 2:04.15, and Xinyang Zhou took bronze in 2:05.65, 0.07 behind Walshe. Walshe went into the meet with an entry time of 2:02.36.
+Walshe also opened with a medal, taking silver in the 200 fly in 2:05.58. A Chinese swimmer won in 2:04.15, and Xinyang Zhou took bronze in 2:05.65, 0.07 behind Walshe. Walshe went into the meet with an entry time of 2:02.36.
 
-Walshe was fifth in the 400 IM in 4:29.13, 0.37 off bronze and 0.16 behind Japan’s Waka Kobori (4:28.97). China’s Yiting Yu won in 4:24.09 ahead of Great Britain’s Abbie Wood (4:27.95) and Chang (4:28.76). Walshe closed her meet with fifth in the 200 IM in 2:08.07; Yu won that race in 2:02.80, ahead of the Netherlands’ Marrit Steenbergen (2:05.09) and Wood (2:05.69).
+Walshe was fifth in the 400 IM in 4:29.13, 0.37 off bronze and 0.16 behind Japan’s Waka Kobori (4:28.97). China’s Yiting Yu won in 4:24.09 ahead of Great Britain’s Abbie Wood (4:27.95) and another Chinese swimmer (4:28.76). Walshe closed her meet with fifth in the 200 IM in 2:08.07; Yu won that race in 2:02.80, ahead of the Netherlands’ Marrit Steenbergen (2:05.09) and Wood (2:05.69).
 
 Both swimmers stay on the circuit for the second stop in Tashkent, Uzbekistan, Oct. 8–10, before the series ends in Astana, Kazakhstan, Oct. 15–17.
 
