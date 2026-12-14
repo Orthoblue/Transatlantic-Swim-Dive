@@ -1,0 +1,45 @@
+---
+layout: default
+title: Audio reports
+permalink: /audio/
+description: Audio meet reports from Transatlantic Swim Dive, newest first, with transcripts.
+---
+<header class="page-head">
+  <p class="eyebrow">Listen</p>
+  <h1>Audio reports</h1>
+  <p class="lede">Every audio meet report, newest first. The latest report is also at the top of the <a href="{{ '/' | relative_url }}">News</a> page.</p>
+</header>
+
+{%- assign audio_reports = site.data.audio_reports | sort: "date" | reverse -%}
+{%- if audio_reports.size > 0 -%}
+<ol class="audio-list">
+  {%- for report in audio_reports -%}
+  {%- assign rdate = report.date | date: '%Y-%m-%d' -%}
+  <li class="audio-report" id="report-{{ rdate }}">
+    <div class="audio-report-meta">
+      <time datetime="{{ rdate }}">{{ report.date | date: '%-d %B %Y' }}</time>
+      <span class="audio-duration">{{ report.duration }}</span>
+      {%- if forloop.first %} <span class="audio-badge">Latest</span>{% endif -%}
+    </div>
+    <h2 class="audio-report-title">{{ report.title | escape }}</h2>
+    <p class="audio-summary">{{ report.summary | escape }}</p>
+    <audio class="audio-player" controls preload="metadata" src="{{ report.file | relative_url }}">
+      Your browser does not support audio playback. <a href="{{ report.file | relative_url }}">Download the report</a>.
+    </audio>
+    {%- if report.transcript -%}
+    <details class="audio-transcript"{% if forloop.first %} open{% endif %}>
+      <summary>Transcript</summary>
+      <div class="audio-transcript-text">
+        {%- for para in report.transcript %}
+        <p>{{ para | escape }}</p>
+        {%- endfor %}
+      </div>
+    </details>
+    {%- endif -%}
+    <p class="audio-download"><a href="{{ report.file | relative_url }}" download>Download MP3</a></p>
+  </li>
+  {%- endfor -%}
+</ol>
+{%- else -%}
+<p class="empty">No audio reports yet.</p>
+{%- endif -%}

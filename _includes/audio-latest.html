@@ -1,0 +1,21 @@
+{%- assign audio_reports = site.data.audio_reports | sort: "date" | reverse -%}
+{%- assign latest = audio_reports | first -%}
+{%- if latest -%}
+<section class="audio-latest" aria-labelledby="audio-latest-heading" data-audio-latest>
+  <div class="audio-latest-head">
+    <p class="eyebrow">Latest audio report</p>
+    <span class="audio-date"><time datetime="{{ latest.date | date: '%Y-%m-%d' }}">{{ latest.date | date: '%-d %B %Y' }}</time> · {{ latest.duration }}</span>
+  </div>
+  <h2 id="audio-latest-heading">{{ latest.title | escape }}</h2>
+  <p class="audio-summary">{{ latest.summary | escape }}</p>
+  <button type="button" class="audio-play-button" data-audio-play hidden>
+    <span class="audio-play-icon" aria-hidden="true">&#9654;</span> Play latest report
+  </button>
+  <audio class="audio-player" data-audio-player controls autoplay preload="auto" src="{{ latest.file | relative_url }}">
+    Your browser does not support audio playback. <a href="{{ latest.file | relative_url }}">Download the report</a>.
+  </audio>
+  <p class="audio-status" data-audio-status role="status" aria-live="polite"></p>
+  <p class="audio-more"><a href="{{ '/audio/' | relative_url }}">All audio reports</a>{% if latest.transcript %} · <a href="{{ '/audio/' | relative_url }}#report-{{ latest.date | date: '%Y-%m-%d' }}">Read the transcript</a>{% endif %}</p>
+</section>
+<script src="{{ '/assets/js/audio-player.js' | relative_url }}" defer><\/script>
+{%- endif -%}

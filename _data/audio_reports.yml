@@ -1,0 +1,34 @@
+# Audio meet reports (Anchor Writer Bot broadcasts), newest first.
+# Files live in audio/<date>.mp3. Transcripts are the broadcast scripts with the
+# text-to-speech cues ([pause], <emphasis> and similar) removed.
+
+- date: "2026-12-14"
+  title: "Auburn men climb to eleventh in the December CSCAA poll"
+  summary: "Auburn's men rise three places to eleventh in the December CSCAA poll, the women debut at seventeenth with new school records, and a look back at Beijing's 32 world records."
+  file: "/audio/2026-12-14.mp3"
+  duration: "0:54"
+  duration_seconds: 54
+  transcript:
+    - "Auburn is climbing. Eleventh in the nation! The December CSCAA poll moves the Auburn men up three spots, from fourteenth to eleventh, past Louisville and Georgia. That's their best ranking since March of 2024. And the Auburn women make their debut at seventeenth. Midseason also brought new women's school records: Lora Komoroczy in the two hundred back, Zoey Zeller in the two hundred breast, and Zetta Grace Bartee in the two hundred fly. Now, one more look back at Beijing, where World Aquatics counted thirty-two world records in six days, topping the thirty set in Budapest. Léon Marchand took down both IM marks, the two hundred and the four hundred. Kate Douglass set three individual world records and anchored a world-record relay. And Claire Curzan swept the backstroke world records: fifty, hundred, and two hundred. Next up for the Tigers, it's Texas A and M, January eighth and ninth. Stay locked in."
+
+- date: "2026-12-07"
+  title: "Thirty-two world records as Short Course Worlds wraps in Beijing"
+  summary: "Beijing's Short Course Worlds ends with 32 world records, Katie Ledecky and Carson Foster star as the U.S. Open wraps in Austin, and Matthew Hamilton makes the 100 fly A-final."
+  file: "/audio/2026-12-07.mp3"
+  duration: "1:05"
+  duration_seconds: 65
+  transcript:
+    - "Thirty-two world records. Thirty-two! Short Course Worlds in Beijing just wrapped as the most record-breaking short course championship in history, topping the thirty set in Budapest in 2024. Team USA ran the table with twenty-two gold medals, and Kate Douglass was the headliner: three world records in the fifty free alone, capped by twenty-two fifty-seven in the final. Léon Marchand added three world records of his own, and Australia's Lani Pallister swept the two hundred, four hundred, eight hundred and fifteen hundred free. In Austin, the Toyota U.S. Open wrapped with Katie Ledecky winning the eight hundred and the fifteen hundred, and Carson Foster taking three events. Now, Auburn freshman Matthew Hamilton. He made the A-final of the hundred fly and touched seventh in fifty-two seventy-one. He also won the hundred free C-final in forty-nine eighty-three, and went twenty-two thirty-two in the fifty free. Teammate Ivan Tarasov picked up two backstroke bronzes, in the fifty and the hundred. Next up for the Tigers, the divers head to Midland, Texas, for Winter Nationals starting December eleventh. Stay locked in."
+
+- date: "2026-12-02"
+  title: "Thirteen world records early at Beijing Worlds, and the U.S. Open opens in Austin"
+  summary: "Records fall at the short course World Championships in Beijing, Katie Ledecky opens the U.S. Open with a 1500 free meet record, and Matthew Hamilton is set to race in Austin."
+  file: "/audio/2026-12-02.mp3"
+  duration: "1:19"
+  duration_seconds: 79
+  transcript:
+    - "Thirteen world records. And we're not even halfway through. Welcome to Beijing!"
+    - "The short course World Championships have been a record factory. South Africa's Pieter Coetze went forty-seven point eight nine in the hundred back, the first man ever under forty-eight. American Van Mathias lowered his own hundred breast mark in the semis, fifty-four point seven eight, the first man under fifty-five. Australia's Lani Pallister already owns two world records, in the four hundred and the eight hundred free. And for the Irish fans, Daniel Wiffen grabbed silver in the fifteen hundred free. And Team USA? World records in the men's and women's four by one hundred free relays, and the mixed four by fifty medley."
+    - "Meanwhile in Austin, the Toyota U.S. Open is underway. Katie Ledecky opened with a meet record in the fifteen hundred free, fifteen thirty-one point five oh. And Auburn freshman Matthew Hamilton hits the water Thursday. He's in the final heat of the fifty free prelims, lane eight, seeded twenty-third at twenty-two point five seven. He's also entered in the hundred fly, the fifty fly, and the hundred free."
+    - "The sport also lost a champion this week. Olympian Doug Gjertsen, a nineteen eighty-eight relay gold medalist and an N C A A champion at Texas, died on November twenty-eighth. He was fifty-nine."
+    - "After Austin, Auburn heads to Texas A and M, January eighth and ninth. Stay locked in."
