@@ -27,6 +27,17 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Decode audio reports
+        # The GitHub connector can only commit text, so the MP3s are stored as
+        # base64 chunks in audio-src/<date>.NN and rebuilt here before the build.
+        run: |
+          mkdir -p audio
+          for first in audio-src/*.00; do
+            [ -e "$first" ] || continue
+            name=$(basename "$first" .00)
+            cat audio-src/"$name".* | base64 -d > "audio/$name.mp3"
+            echo "decoded audio/$name.mp3 ($(wc -c < "audio/$name.mp3") bytes)"
+          done
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1
         with:
