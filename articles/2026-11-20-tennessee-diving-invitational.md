@@ -4,6 +4,7 @@ date: 2026-11-20
 meet: "Tennessee Diving Invitational"
 location: "Knoxville, Tennessee"
 summary: "Peder Hubred, Juliette Landi and Emily Hallifax each reached the podium at the Tennessee Invitational, and Auburn’s diving-only squads placed fourth in the official team scores while the swimmers competed in Greensboro."
+author: "Aubie Plainsman"
 ---
 
 # Hubred, Landi and Hallifax Podium as Auburn Divers Finish Fourth at Tennessee Invitational

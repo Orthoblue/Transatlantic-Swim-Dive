@@ -4,6 +4,7 @@ date: 2026-11-21
 meet: "Wolfpack Elite Invitational"
 location: "Greensboro, N.C."
 summary: "Auburn set three school records at the Wolfpack Elite Invitational, the women finished second and the men third, and Daniel Krichevsky won the men's 200 free."
+author: "Aubie Plainsman"
 ---
 
 # Zeller, Bartee and Komoroczy Break Auburn Records as Tigers Finish 2nd and 3rd at Wolfpack Elite Invitational

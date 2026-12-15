@@ -23,6 +23,7 @@ swimmers:
   - Wilfred Leigh
   - Ernest Darkin
 summary: "Devonport Royal's Aiden Symons-Brown won the men's 16 and over 50m freestyle and 50m backstroke at the Swim England South West Winter Championships at Millfield, with clubmate Reid Jones second in the 50m freestyle. Zoe Cawsey won two titles for Caradon, Toby Nakamura-Drew took the 100m backstroke for Plymouth College Aquatics, and Mount Kelly and Millfield dominated the wider medal list."
+author: "Richard Tamar"
 ---
 
 # Symons-Brown Wins Two 16-and-Over Titles, Cawsey Doubles Up and Nakamura-Drew Takes the 100 Back at South West Winter Championships

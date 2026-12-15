@@ -3,6 +3,7 @@ title: "Walshe, Wiffen and Debutant McMillan Lead Ireland Into Beijing as Galway
 date: 2026-11-30
 location: "Dublin, Ireland"
 summary: "Ireland's ten-strong team arrived in Beijing for the World Aquatics Swimming Championships (25m), with Ashley McMillan set for her Irish debut, while Swim Ireland named seven for the U.S. Open. Galway won the Connacht Championship Shield and Longford won all six relays at the Connacht Regional SC Championships."
+author: "Paddy Keane"
 region: "Ireland"
 clubs:
   - National Centre Limerick
