@@ -1,5 +1,6 @@
 ---
 title: "Lisburn Wins the 14-and-Under Medley Relay and Takes Silver in the Open Medley at the War Memorial Gala"
+author: "Stan Magee"
 date: 2026-11-07
 meet: "War Memorial Gala 2026"
 location: "Bangor, Northern Ireland"
