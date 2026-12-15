@@ -1,10 +1,20 @@
 ---
 title: "Registe Finishes Fourth in the 50 Free as Lisburn Swimmers Compete at BUCS Short Course Championships"
+author: "Stan Magee"
 date: 2026-11-22
 meet: "BUCS Short Course Championships 2026-27"
 location: "Sheffield, England"
 region: "Northern Ireland"
 summary: "Lisburn City's Dylan Registe, swimming for Ulster, placed fourth in the open 50 free at the BUCS Short Course Championships in Sheffield, with clubmates also racing for Ulster and Queen's."
+clubs:
+  - Lisburn City Swimming Club
+swimmers:
+  - Dylan Registe
+  - Adam Colgan
+  - Christopher Mason
+  - Daniel Edgar
+  - Alfie Shawe
+  - Alan Vaughan
 ---
 
 # Registe Finishes Fourth in the 50 Free as Lisburn Swimmers Compete at BUCS Short Course Championships
