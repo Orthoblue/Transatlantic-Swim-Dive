@@ -4,6 +4,7 @@ date: 2026-10-23
 meet: "College Swimming League Match #6"
 location: "Athens, Georgia"
 summary: "Freshman Zetta Grace Bartee broke Ava Ohlgren’s 18-year-old school record in the 200 butterfly, and Auburn finished fourth at College Swimming League Match 6 in Athens."
+author: "Aubie Plainsman"
 ---
 
 # Bartee Breaks 18-Year-Old Auburn 200 Fly Record as Tigers Finish Fourth at CSL Match 6

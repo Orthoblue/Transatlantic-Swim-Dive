@@ -4,6 +4,7 @@ date: 2026-10-17
 meet: "Georgia Tech Dual Meet Tournament"
 location: "Atlanta, Georgia"
 summary: "Auburn won all three combined duals at the Georgia Tech Dual Meet Tournament, beating George Washington, Kentucky and Georgia Tech, while Zoey Zeller, Zetta Grace Bartee and Lora Komoroczy landed on the program top-25 lists."
+author: "Aubie Plainsman"
 ---
 
 # Auburn Wins Georgia Tech Dual Meet Tournament as Zeller, Bartee and Komoroczy Post Top-25 Times

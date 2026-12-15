@@ -4,6 +4,7 @@ date: 2026-10-02
 meet: "College Swimming League Match #3"
 location: "Stanford, California"
 summary: "Gabriel Machuco won the 100 and 200 IM in his collegiate debut, Warner Russ took the 50 free in an NCAA cut, and Auburn finished third at College Swimming League Match 3 at Stanford."
+author: "Aubie Plainsman"
 ---
 
 # Machuco Sweeps the IM as Auburn Takes Third at CSL Match 3
