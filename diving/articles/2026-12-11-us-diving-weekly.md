@@ -1,5 +1,6 @@
 ---
 title: "Ball State's Shaddy Sweeps Zippy Boards as Minnesota's Divers Keep Posting NCAA Marks"
+author: "Tom Springer"
 date: 2026-12-11
 location: "United States"
 region: "US"

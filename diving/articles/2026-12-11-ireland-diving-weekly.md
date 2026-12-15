@@ -1,5 +1,6 @@
 ---
 title: "No Irish Diving Results This Week"
+author: "Tom Springer"
 date: 2026-12-11
 location: "Ireland"
 region: "Ireland"

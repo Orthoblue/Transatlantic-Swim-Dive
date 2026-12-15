@@ -1,5 +1,6 @@
 ---
 title: "Canada Wins Seven Medals and Bouyer Takes Men's 3-Meter at the Australian Diving Cup"
+author: "Tom Springer"
 date: 2026-12-11
 location: "International"
 region: "International"

@@ -1,5 +1,6 @@
 ---
 title: "Yale's Ford and Stanton Sweep the Springboards as Minnesota Wins Thursday's Diving Finals"
+author: "Tom Springer"
 date: 2026-12-04
 location: "United States"
 region: "US"
