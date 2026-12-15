@@ -25,6 +25,7 @@ swimmers:
   - Sabrina Rachjaibun
   - Faith Lamah
   - Viktor Hristov
+author: "Desmond Hale"
 ---
 
 # Daher and Marakovic Win Three Apiece, Wanner Swims 21.84 50 Free as Minnesota Sweeps Minnesota Invitational

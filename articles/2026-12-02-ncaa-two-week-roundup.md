@@ -41,6 +41,7 @@ swimmers:
   - Julie Brousseau
   - Baylor Stanton
   - Maddy Parker
+author: "Desmond Hale"
 ---
 
 # Wanezek's 1:46.78 200 Back, Bellard's 1:49.24 200 Fly and Dobson's 4:29.89 500 Free Headline Midseason Invites; Kharun, Germonprez Take NCAA Leads

@@ -34,6 +34,7 @@ swimmers:
   - Olivia Hine
   - Enzo Solitario
   - Volodymyr Lisovets
+author: "Desmond Hale"
 ---
 
 # Anna Moesch Sweeps 50, 100 and 200 Free With 52.85 Meet Record; Larsen, Lukminas Add College Wins at U.S. Open
