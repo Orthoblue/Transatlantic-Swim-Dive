@@ -1,5 +1,6 @@
 ---
 title: "No British Meets on the Calendar as Diving Looks Ahead to Sheffield in February"
+author: "Tom Springer"
 date: 2026-12-04
 location: "United Kingdom"
 region: "UK"

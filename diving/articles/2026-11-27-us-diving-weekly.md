@@ -1,5 +1,6 @@
 ---
 title: "Hedberg Hits 470 on Platform as Five College Divers Top 450 at Midseason Invitationals"
+author: "Tom Springer"
 date: 2026-11-27
 location: "United States"
 region: "US"

@@ -1,5 +1,6 @@
 ---
 title: "Noah Williams Wins Senior Platform as Dive London Leads Home Divers at London Legacy Open"
+author: "Tom Springer"
 date: 2026-11-27
 location: "United Kingdom"
 region: "UK"

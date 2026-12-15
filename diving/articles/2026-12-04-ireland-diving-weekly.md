@@ -1,5 +1,6 @@
 ---
 title: "A Quiet Week for Irish Diving as No Irish Meets or Results Surface"
+author: "Tom Springer"
 date: 2026-12-04
 location: "Ireland"
 region: "Ireland"
