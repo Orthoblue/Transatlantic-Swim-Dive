@@ -1,5 +1,6 @@
 ---
 title: "Emma Kelly Named Swim Ireland Pathway Athlete of the Year, Then Makes Two Finals in Knoxville"
+author: "Tom Springer"
 date: 2026-11-27
 location: "Ireland"
 region: "Ireland"

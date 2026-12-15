@@ -24,6 +24,7 @@ swimmers:
   - Gabe Nunziata
   - Emily De Amicis
   - Luke Brennan
+author: "Desmond Hale"
 ---
 
 # Tennessee sweeps Kentucky as Texas men, Virginia women stay unanimous No. 1 in final CSCAA poll of 2026

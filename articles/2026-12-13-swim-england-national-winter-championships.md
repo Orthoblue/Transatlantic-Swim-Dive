@@ -26,6 +26,7 @@ swimmers:
   - Colton Dorffeld
   - Max Sochovsky
 summary: "Plymouth College Aquatics' Toby Nakamura-Drew took junior 50m butterfly silver and Devonport Royal's Aiden Symons-Brown made three finals at the Swim England National Winter Championships. Mount Kelly and Millfield swimmers won several junior titles."
+author: "Richard Tamar"
 ---
 
 # Nakamura-Drew Takes Junior 50m Butterfly Silver and Symons-Brown Reaches Three Finals as Mount Kelly and Millfield Swimmers Win Junior Titles at National Winter Championships

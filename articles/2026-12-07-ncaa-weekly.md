@@ -48,6 +48,7 @@ swimmers:
   - Yonatan Ahdut
   - Kaeli White
   - Quincy Topping
+author: "Desmond Hale"
 ---
 
 # Virginia Sweeps Penn State, Purdue Edges Wisconsin 156-144; Akron, Cornell, Columbia, UMBC and Oakland Win Midseason Invites
