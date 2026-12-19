@@ -69,7 +69,7 @@ Alana Burns-Atkin of National Centre Ulster won the women's 50 butterfly in 26.6
 
 Rosalie Phelan of National Centre Ulster was the only swimmer under two minutes in the women's 200 free, winning in 1:59.94. Hughes was second in 2:00.06 and O'Brien third in 2:00.92, adding to her shared 50 fly silver.
 
-Leggett won the men's 200 free in 1:45.69. Lisburn City's Adam Colgan was second in 1:47.55, and Nathan Wiffen, listed for National Centre Dublin in the heats, was third in 1:48.04.
+Leggett won the men's 200 free in 1:45.69. National Centre Ulster/Lisburn City's Adam Colgan was second in 1:47.55, and Nathan Wiffen, listed for National Centre Dublin in the heats, was third in 1:48.04.
 
 ## Breaststroke
 
@@ -85,7 +85,7 @@ Templeogue's Allende won the men's 400 IM in 4:23.78, moving up from second in F
 
 ## National Centres
 
-National Centre Ulster had the biggest day of the three centres. Fry won the men's 50 fly and set the record, Burns-Atkin won the women's 50 fly, Phelan won the women's 200 free, Cullen won the women's 100 back, and Cillian Murphy took silver in the men's 200 breast.
+National Centre Ulster had the biggest day of the three centres. Fry won the men's 50 fly and set the record, Burns-Atkin won the women's 50 fly, Phelan won the women's 200 free, Cullen won the women's 100 back, Cillian Murphy took silver in the men's 200 breast, and Adam Colgan (NCU/Lisburn City) added silver in the men's 200 free.
 
 National Centre Limerick's titles came from Horgan in the men's 1500 free. It also took Nieuwoudt's 1500 free silver, the men's 100 back silver and bronze through Chobot and Cousins, O'Brien's shared 50 fly silver and 200 free bronze, and Cassin's 50 fly bronze.
 
