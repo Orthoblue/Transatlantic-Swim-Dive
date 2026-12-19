@@ -30,7 +30,7 @@ Lisburn City Swimming Club won gold in the open 200 freestyle relay and took sil
 
 Colgan added an eighth-place finish in the 100 free A-final, and the rest of the Lisburn squad raced through the heats and the mixed 800 freestyle timed final. According to Swim Ireland, almost 600 swimmers from 78 clubs are competing over the three days.
 
-**Lisburn Day 1 results** (live results, Day 1)
+**Lisburn Day 1 results** (official results, Day 1)
 
 | Place | Event | Swimmer / relay | Time |
 | --- | --- | --- | --- |
@@ -41,9 +41,9 @@ Colgan added an eighth-place finish in the 100 free A-final, and the rest of the
 | 26th | Open 50 backstroke prelims | Christopher Mason, 21 | 28.03 |
 | 13th (men) | Mixed 800 free timed final | Lisburn 14-year-old | 8:59.30 |
 
-## Relay gold from 15th seed
+## Relay gold from the top seed
 
-Lisburn went into the open 200 freestyle relay, a timed final swum in the morning session, seeded 15th in 1:31.00. Registe, 21, led off in 22.24, and Hamilton, 18, split 21.17 to bring the team through 100 metres in 43.41. Shawe, 19, added 22.23, and Colgan, 21, anchored in 23.36.
+Lisburn went into the open 200 freestyle relay, a timed final swum in the morning session, as the top seed of 14 entries in 1:31.00, ahead of Larne (1:33.02). Registe, 21, led off in 22.24, and Hamilton, 18, split 21.17 to bring the team through 100 metres in 43.41. Shawe, 19, added 22.23, and Colgan, 21, anchored in 23.36.
 
 Lisburn touched in 1:29.00, 0.49 ahead of Larne (1:29.49) and more than two seconds clear of NAC (1:31.17). Swim Ireland's Day 1 report noted that Larne's quartet included brothers Daniel and Nathan Wiffen. Trojan was fourth in 1:33.91.
 
@@ -55,7 +55,7 @@ Colgan qualified ninth in 49.52 and was eighth in the A-final in 49.46. Shawe wa
 
 ## Heats and the 800 free
 
-Deaten Registe, 23, was the next Lisburn swimmer to the qualifying places, finishing 22nd in the open 100 breaststroke prelims in 1:05.76, two places outside the top 20. A Lisburn 14-year-old was 53rd in 1:11.88, and Ross Gray, 16, was 56th in 1:12.50.
+Deaten Registe, 23, was the next Lisburn swimmer to the qualifying places, finishing 22nd in the open 100 breaststroke prelims in 1:05.76 to stand as second alternate for the finals. A Lisburn 14-year-old was 53rd in 1:11.88, and Ross Gray, 16, was 56th in 1:12.50.
 
 In the open 50 backstroke prelims, Mason was 26th in 28.03 and Ben McCrum, 16, 31st in 28.40. Aoife Mason, 17, was 44th in the women's 50 backstroke prelims in 31.90.
 
@@ -70,6 +70,7 @@ Day 2 is Saturday, Dec. 19. Lisburn entries include Aoife Mason and Nic Brádaig
 ## Sources
 
 - Swim Ireland Day 1 report and podium results: [https://swimireland.ie/2026/12/18/irish-winter-championships-get-underway-at-national-aquatic-centre/](https://swimireland.ie/2026/12/18/irish-winter-championships-get-underway-at-national-aquatic-centre/)
+- Official Swim Ireland Day 1 heat sheets and results PDFs (Session 1 & Session 2, Dec. 18, 2026)
 - Day 1 live results (Fastwave / Swim Results live): [https://www.swimresults.ai/live](https://www.swimresults.ai/live)
 - Psych sheet (entries, seeds, relay line-ups): [https://swimireland.ie/wp-content/uploads/sites/2/2026/12/psych_sheet_2026_irish_national_winter_championships_20261216.pdf](https://swimireland.ie/wp-content/uploads/sites/2/2026/12/psych_sheet_2026_irish_national_winter_championships_20261216.pdf)
 - Session report (schedule): [https://swimireland.ie/wp-content/uploads/sites/2/2026/12/Preliminary-Session-Report-2026_irish_national_winter_championships_20261216.pdf](https://swimireland.ie/wp-content/uploads/sites/2/2026/12/Preliminary-Session-Report-2026_irish_national_winter_championships_20261216.pdf)
