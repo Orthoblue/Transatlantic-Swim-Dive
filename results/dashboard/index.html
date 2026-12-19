@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swimming Results</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#222;--muted:#555;--line:#eee;--head:#e8f0fe;--acc:#1a73e8;--hi:#f0f7ff}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:20px}
+.card{background:var(--card);padding:22px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:16px}
+h1{margin:0 0 6px;font-size:1.6rem}
+.sub{color:var(--muted);margin:0 0 14px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+.stat{background:var(--head);border-radius:8px;padding:10px 14px;min-width:110px}
+.stat b{display:block;font-size:1.2rem;color:var(--acc)}
+.stat span{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.tabs button{border:1px solid #d0d7de;background:#fff;border-radius:8px;padding:8px 14px;font-size:14px;cursor:pointer}
+.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+input,select{width:100%;max-width:520px;padding:12px;font-size:16px;border:1px solid #ccc;border-radius:6px;margin:0 8px 8px 0}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--head);position:sticky;top:0}
+.row{cursor:pointer}.row:hover{background:var(--hi)}
+.time{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600;color:var(--acc);white-space:nowrap}
+.splits{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:#444}
+.muted{color:var(--muted);font-size:13px}
+.pill{display:inline-block;background:var(--head);border-radius:999px;padding:1px 8px;font-size:11px;margin-left:6px;color:#334}
+#status{color:var(--muted);font-size:13px;margin:6px 0 8px}
+h3{margin:16px 0 0}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:0}
+footer{text-align:center;color:#999;font-size:12px;padding:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="card">
+<h1>Swimming Results</h1>
+<p class="sub">Search athletes, view their races, personal bests and event rankings. Reaction times and splits are shown when the source file included them. Last weekly scan: 30 November 2026 – no new Hy-Tek/.hy3/.cl2 or official Omega PDF result files found for the prior week from World Aquatics, Swim Ireland/FastWave, BUCS, Aquatics GB / home nations, or major continental events. Recent completed meets (e.g. BUCS Short Course 20–22 Nov) are noted in news sources but full downloadable result files not yet available.</p>
+<div class="stats" id="stats"></div>
+<div class="tabs">
+<button class="on" id="tab-search" onclick="tab('search')">Athlete Search</button>
+<button id="tab-best" onclick="tab('best')">Best Times</button>
+<button id="tab-rank" onclick="tab('rank')">Rankings</button>
+</div>
+
+<div id="panel-search">
+<input id="q" placeholder="Type a name (Wiffen, Schlosshan, Bailey…)" oninput="go()">
+<div id="status"></div>
+<div id="list"></div>
+<div id="detail"></div>
+</div>
+
+<div id="panel-best" hidden>
+<div class="filters">
+<input id="bq" placeholder="Filter by athlete or event (e.g. 100 Free, Wiffen)" oninput="best()">
+</div>
+<div id="best-status" class="muted"></div>
+<div id="best-out"></div>
+</div>
+
+<div id="panel-rank" hidden>
+<div class="filters">
+<select id="re" onchange="rank()"></select>
+<select id="rc" onchange="rank()">
+<option value="">All courses</option>
+<option value="SCY">Short course yards (SCY)</option>
+<option value="SC">Short course meters (SC)</option>
+<option value="LC">Long course (LC)</option>
+</select>
+<select id="rg" onchange="rank()">
+<option value="">All genders</option>
+<option value="F">Female</option>
+<option value="M">Male / Open</option>
+</select>
+</div>
+<div id="rank-status" class="muted"></div>
+<div id="rank-out"></div>
+</div>
+</div>
+</div>
+<script>var A=[];</script>
+<script src="d0.js"></script>
+<script src="d1.js"></script>
+<script src="d2.js"></script>
+<script src="d3.js"></script>
+<script src="d4.js"></script>
+<script src="d5.js"></script>
+<script src="d6.js"></script>
+<script src="d7.js"></script>
+<script src="d8.js"></script>
+<script src="ncaa-d1-0.js"></script>
+<script src="ncaa-d1-1.js"></script>
+<script src="ncaa-d1-2.js"></script>
+<script src="ncaa-d1-3.js"></script>
+<script src="ncaa-d1-4.js"></script>
+<script src="ncaa-d1-5.js"></script>
+<script src="ncaa-d1-6.js"></script>
+<script src="ncaa-d1-7.js"></script>
+<script src="dwc.js"></script>
+<script src="dsw.js"></script>
+<script src="ncaa-d1-8.js"></script>
+<script src="ncaa-d1-9.js"></script>
+<script src="ncaa-d1-10.js"></script>
+<script src="ncaa-d1-11.js"></script>
+<script src="ncaa-d1-12.js"></script>
+<script src="ncaa-d1-13.js"></script>
+<script src="ncaa-d1-14.js"></script>
+<script src="ncaa-d1-15.js"></script>
+<script src="ncaa-d1-16.js"></script>
+<script src="ncaa-d1-17.js"></script>
+<script src="ncaa-d1-18.js"></script>
+<script src="ncaa-d1-19.js"></script>
+<script src="ncaa-d1-20.js"></script>
+<script src="ncaa-d1-21.js"></script>
+<script src="ncaa-d1-22.js"></script>
+<script src="ncaa-d1-23.js"></script>
+<script src="ncaa-d1-24.js"></script>
+<script src="ncaa-d1-25.js"></script>
+<script src="dcsl.js"></script>
+<script src="dcwg.js"></script>
+<script>
+(function(){
+/** Merge duplicate athlete records in A after all data scripts have loaded. */
+function foldName(s) {
+  s = String(s == null ? "" : s);
+  try { s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch (e) {}
+  s = s.replace(/[\u2018\u2019\u201A\u2032`´]/g, "'");
+  s = s.replace(/[\u201C\u201D]/g, "");
+  return s;
+}
+
+function nameKey(n) {
+  n = foldName(n).replace(/\s+/g, " ").trim();
+  if (!n) return "";
+  if (n.indexOf(",") >= 0) {
+    var parts = n.split(",");
+    var last = parts[0].trim();
+    var first = parts.slice(1).join(" ").trim();
+    if (first && last) n = first + " " + last;
+  }
+  n = n.toLowerCase();
+  n = n.replace(/'/g, "");
+  n = n.replace(/[^a-z0-9\s-]/g, " ");
+  n = n.replace(/\s+/g, " ").trim();
+  var toks = n.split(" ").filter(Boolean);
+  var joined = [];
+  for (var i = 0; i < toks.length; i++) {
+    if (i < toks.length - 1 && (toks[i] === "o" || toks[i] === "mc" || toks[i] === "mac" || toks[i] === "st")) {
+      joined.push(toks[i] + toks[i + 1]);
+      i++;
+    } else {
+      joined.push(toks[i]);
+    }
+  }
+  var kept = [];
+  for (var i = 0; i < joined.length; i++) {
+    var isInitial = joined[i].length === 1;
+    if (isInitial && i > 0 && i < joined.length - 1) continue;
+    kept.push(joined[i]);
+  }
+  return kept.join(" ");
+}
+
+function preferName(a, b) {
+  var an = String(a || ""), bn = String(b || "");
+  if (!an) return bn;
+  if (!bn) return an;
+  if (an.length !== bn.length) return an.length >= bn.length ? an : bn;
+  return an;
+}
+
+function preferScalar(a, b) {
+  if (a == null || a === "") return b;
+  if (b == null || b === "") return a;
+  return a;
+}
+
+function clubsList(s) {
+  if (!s) return [];
+  return String(s).split(/\s*·\s*|\s*\|\s*/).map(function(x){ return x.replace(/\s+/g, " ").trim(); }).filter(Boolean);
+}
+
+function mergeClubs(a, b) {
+  var seen = {}, out = [];
+  clubsList(a).concat(clubsList(b)).forEach(function(c) {
+    var k = c.toLowerCase();
+    if (!seen[k]) { seen[k] = 1; out.push(c); }
+  });
+  return out.join(" · ");
+}
+
+function raceSig(r) {
+  return [r.e || "", r.t || "", r.m || "", r.d || "", r.rnd || ""].join("\t");
+}
+
+function richerRace(a, b) {
+  function score(r) {
+    return (r.rt ? 1 : 0) + (r.s && r.s.length ? 1 : 0) + (r.p != null && r.p !== "" ? 1 : 0) + (r.cs ? 1 : 0);
+  }
+  return score(b) > score(a) ? b : a;
+}
+
+function mergeRaces(lists) {
+  var map = {};
+  var order = [];
+  lists.forEach(function(list) {
+    (list || []).forEach(function(r) {
+      var k = raceSig(r);
+      if (!map[k]) { map[k] = r; order.push(k); }
+      else map[k] = richerRace(map[k], r);
+    });
+  });
+  var out = order.map(function(k){ return map[k]; });
+  out.sort(function(x, y) {
+    return (x.d || "").localeCompare(y.d || "") || (x.e || "").localeCompare(y.e || "") || (x.rnd || "").localeCompare(y.rnd || "");
+  });
+  return out;
+}
+
+function genderOf(a) {
+  var g = a && a.g;
+  if (g == null || g === "") return null;
+  g = String(g).toUpperCase();
+  if (g === "F" || g === "W") return "F";
+  if (g === "M" || g === "O") return "M";
+  return g;
+}
+
+function yearOf(a) {
+  var y = a && a.y;
+  if (y == null || y === "") return null;
+  y = parseInt(y, 10);
+  return isNaN(y) ? null : y;
+}
+
+
+var COMMON_SURNAMES = {
+  smith:1, jones:1, williams:1, brown:1, taylor:1, davies:1, wilson:1, evan:1, evans:1,
+  thomas:1, roberts:1, johnson:1, lewis:1, walker:1, robinson:1, wood:1, thompson:1,
+  white:1, watson:1, jackson:1, wright:1, green:1, harris:1, cooper:1, king:1, hall:1,
+  clarke:1, clark:1, hill:1, scott:1, moore:1, anderson:1, miller:1, baker:1, harrison:1,
+  martin:1, davis:1, wright:1, morgan:1, allen:1, james:1, phillips:1, campbell:1,
+  bell:1, collins:1, kelly:1, price:1, hughes:1, murphy:1, murray:1, morris:1, cook:1,
+  adams:1, parker:1, richardson:1, bennett:1, lee:1, ward:1, watson:1, bailey:1,
+  graham:1, hamilton:1, reid:1, russell:1, stewart:1, young:1, mitchell:1, cox:1,
+  stevens:1, palmer:1, milne:1, miller:1, grant:1, hunter:1, patterson:1, mcdonald:1,
+  fraser:1, gordon:1, cameron:1, ross:1, miler:1, fox:1, west:1, brooks:1, reed:1,
+  gray:1, grey:1, kelley:1, oconnor:1, obrien:1, oneill:1, doyle:1, ryan:1, walsh:1,
+  kennedy:1, sullivan:1, carroll:1, collins:1, duffy:1, byrne:1, dunne:1, connor:1,
+  connors:1, fitzgerald:1, fitzpatrick:1, nolan:1, lynch:1, farrell:1, sexton:1,
+  davis:1, nelson:1, perez:1, roberts:1, turner:1, phillips:1, campbell:1, parker:1,
+  edwards:1, collins:1, stewart:1, morris:1, nguyen:1, chen:1, wang:1, li:1, kim:1,
+  patel:1, singh:1, kumar:1, ali:1, khan:1, ahmed:1, hassan:1, wright:1, moody:1
+};
+var COMMON_FIRST = {
+  james:1, john:1, robert:1, michael:1, william:1, david:1, richard:1, joseph:1,
+  thomas:1, charles:1, christopher:1, daniel:1, matthew:1, anthony:1, mark:1,
+  donald:1, steven:1, paul:1, andrew:1, joshua:1, kenneth:1, kevin:1, brian:1,
+  george:1, timothy:1, ronald:1, edward:1, jason:1, jeffrey:1, ryan:1, jacob:1,
+  gary:1, nicholas:1, eric:1, jonathan:1, stephen:1, larry:1, justin:1, scott:1,
+  brandon:1, benjamin:1, samuel:1, sam:1, gregory:1, alexander:1, alex:1, patrick:1,
+  jack:1, max:1, luke:1, harry:1, oliver:1, oscar:1, charlie:1, george:1, henry:1,
+  adam:1, tom:1, ben:1, joe:1, dan:1, chris:1, mike:1, matt:1, nathan:1, noah:1,
+  mary:1, patricia:1, jennifer:1, linda:1, elizabeth:1, barbara:1, susan:1,
+  jessica:1, sarah:1, karen:1, nancy:1, lisa:1, betty:1, margaret:1, sandra:1,
+  ashley:1, kimberly:1, emily:1, donna:1, michelle:1, dorothy:1, carol:1, amanda:1,
+  melissa:1, deborah:1, stephanie:1, rebecca:1, sharon:1, laura:1, cynthia:1,
+  amy:1, anna:1, kathleen:1, amelia:1, emma:1, olivia:1, isla:1, charlotte:1,
+  sophie:1, sophia:1, grace:1, chloe:1, mia:1, lucy:1, ella:1, evie:1, poppy:1,
+  lily:1, freya:1, ivy:1, willow:1, daisy:1, erin:1, katie:1, kate:1, catherine:1,
+  kate:1, alice:1, jessica:1, rachel:1, hannah:1, lauren:1, nicole:1, megan:1,
+  abigail:1, ella:1, leah:1, ruby:1, evie:1, holly:1, amber:1, molly:1, ella:1
+};
+
+function firstLast(n) {
+  var k = nameKey(n).split(" ").filter(Boolean);
+  if (!k.length) return { first: "", last: "" };
+  return { first: k[0], last: k[k.length - 1] };
+}
+
+function isCommonName(n) {
+  var fl = firstLast(n);
+  return !!(COMMON_FIRST[fl.first] && COMMON_SURNAMES[fl.last]);
+}
+
+function hasScy(a) {
+  return (a.r || []).some(function(r){ return r.cs === "SCY"; });
+}
+
+function hasWorldCup(a) {
+  return (a.r || []).some(function(r){ return /World Aquatics Swimming World Cup/i.test(r.m || ""); });
+}
+
+function hasUkIrish(a) {
+  return (a.r || []).some(function(r){
+    if (r.cs === "SCY") return false;
+    if (/World Aquatics Swimming World Cup/i.test(r.m || "")) return false;
+    return true;
+  });
+}
+
+function isJuniorProfile(a) {
+  var y = yearOf(a);
+  if (y && y >= 2011) return true;
+  return (a.r || []).some(function(r){
+    return /Future Challenger|Age Group|Youth|Junior/i.test(r.m || "");
+  });
+}
+
+function ncaaSchoolKey(a) {
+  if (!hasScy(a) && !/\bUniversity\b|\bState University\b|University-/i.test(a.club || "")) return null;
+  var c = foldName(a.club || "").toLowerCase();
+  if (!c) return null;
+  // Irish/UK schools that happen to contain College should not count as NCAA schools unless SCY
+  if (!hasScy(a)) return null;
+  c = c.replace(/\s*-\s*[a-z]{2}$/i, "");
+  c = c.replace(/\buniversity\b|\buniv\.?\b|\bstate\b|\bcollege\b/g, " ");
+  c = c.replace(/\s+/g, " ").trim();
+  return c || null;
+}
+
+function universityConflict(a, b) {
+  var sa = ncaaSchoolKey(a), sb = ncaaSchoolKey(b);
+  if (!sa || !sb) return false;
+  if (sa === sb) return false;
+  if (sa.indexOf(sb) >= 0 || sb.indexOf(sa) >= 0) return false;
+  return true;
+}
+
+function juniorCollegeConflict(a, b) {
+  var ju = isJuniorProfile(a) && hasScy(b);
+  var uj = isJuniorProfile(b) && hasScy(a);
+  return ju || uj;
+}
+
+function circuitOf(a) {
+  var bits = { UK: hasUkIrish(a), NCAA: hasScy(a), WC: hasWorldCup(a) };
+  return bits;
+}
+
+function sameOrCompatibleCircuit(a, b) {
+  var ca = circuitOf(a), cb = circuitOf(b);
+  // compatible: any overlap, or UK+WC, or NCAA+WC
+  if (ca.UK && cb.UK) return "UK";
+  if (ca.NCAA && cb.NCAA) return "NCAA";
+  if (ca.WC && cb.WC) return "WC";
+  if ((ca.UK && cb.WC) || (ca.WC && cb.UK)) return "UK+WC";
+  if ((ca.NCAA && cb.WC) || (ca.WC && cb.NCAA)) return "NCAA+WC";
+  if ((ca.UK && cb.NCAA) || (ca.NCAA && cb.UK)) return "UK+NCAA";
+  return "OTHER";
+}
+
+var CLUB_ALIASES = {
+  tavw:"Tavistock", tavistock:"Tavistock", tavistocksc:"Tavistock", tavistockswimmingclub:"Tavistock",
+  okew:"Okehampton", okehampton:"Okehampton", okehamptonotters:"Okehampton", okehamptonotterslsc:"Okehampton",
+  excw:"Exeter City", excwsw:"Exeter City", exetercity:"Exeter City",
+  exetercityswimmingclub:"Exeter City", exetercityswimmingclubsw:"Exeter City",
+  mtkelly:"Mount Kelly", mountkelly:"Mount Kelly", mountkellyswimming:"Mount Kelly",
+  plymouthlea:"Plymouth Leander", plymouthleander:"Plymouth Leander", plymouthleandersc:"Plymouth Leander",
+  plymouthcol:"Plymouth College Aquatics", plymouthcollege:"Plymouth College Aquatics", plymouthcollegeaquatics:"Plymouth College Aquatics",
+  caradon:"Caradon", caradonsc:"Caradon", caradonswimmingclub:"Caradon", caradonswimmingclubsw:"Caradon",
+  devonport:"Devonport Royal", devonportroyal:"Devonport Royal", devonportroyalsa:"Devonport Royal",
+  devonportroyalswimmingassoc:"Devonport Royal", devonportroyalswimmingassocsw:"Devonport Royal",
+  millfield:"Millfield", millfieldschool:"Millfield",
+  ncornwall:"North Cornwall Dragons", northcornwall:"North Cornwall Dragons", northcornwalldragons:"North Cornwall Dragons",
+  brxw:"Brixham", brxwsw:"Brixham", brixham:"Brixham",
+  crew:"Crediton", crewsw:"Crediton", crediton:"Crediton",
+  laun:"Launceston", launceston:"Launceston"
+};
+
+function normClubName(c) {
+  c = String(c == null ? "" : c).replace(/\s+/g, " ").trim().replace(/-SW$/i, "").trim();
+  if (!c) return "";
+  var k = c.toLowerCase().replace(/[^a-z0-9]/g, "");
+  return CLUB_ALIASES[k] || c;
+}
+
+function isNatCode(c) {
+  var s = String(c || "").trim();
+  return /^[A-Z]{3}$/i.test(s);
+}
+
+function ukClubConflict(a, b) {
+  // Same name but different UK clubs (after aliasing TAVW/Tavistock etc.)
+  // stay separate. Country codes like GBR/IRL are ignored so World Cup
+  // records still merge with a swimmer's home club.
+  var ca = clubsList(a.club).map(normClubName).filter(function(c){ return c && !isNatCode(c); });
+  var cb = clubsList(b.club).map(normClubName).filter(function(c){ return c && !isNatCode(c); });
+  if (!ca.length || !cb.length) return false;
+  var seen = {};
+  ca.forEach(function(c){ seen[c.toLowerCase()] = 1; });
+  for (var i = 0; i < cb.length; i++) {
+    if (seen[cb[i].toLowerCase()]) return false;
+  }
+  return true;
+}
+
+function shouldMerge(a, b) {
+  if (!compatible(a, b)) return false;
+  if (universityConflict(a, b)) return false;
+  if (juniorCollegeConflict(a, b)) return false;
+  if (ukClubConflict(a, b)) return false;
+  var circuit = sameOrCompatibleCircuit(a, b);
+  var bothYears = yearOf(a) != null && yearOf(b) != null;
+  var common = isCommonName(a.n) || isCommonName(b.n);
+  if (circuit === "UK+NCAA") {
+    // Cross-Atlantic club vs college: only distinctive names with years on both sides
+    if (common) return false;
+    if (!bothYears) return false;
+    return true;
+  }
+  if (bothYears) return true;
+  // Missing year on one or both sides: merge only in the same/compatible circuit
+  // and not for common names unless both records are clearly the same circuit (UK+UK, NCAA+NCAA same school, or WC involved with a distinctive name)
+  if (circuit === "UK+WC" || circuit === "NCAA+WC" || circuit === "WC") {
+    return !common || bothYears;
+  }
+  if (circuit === "UK" || circuit === "NCAA") {
+    if (common && !bothYears) return false;
+    return true;
+  }
+  return false;
+}
+
+function compatible(a, b) {
+  var ga = genderOf(a), gb = genderOf(b);
+  if (ga && gb && ga !== gb) return false;
+  var ya = yearOf(a), yb = yearOf(b);
+  if (ya && yb && ya !== yb) return false;
+  return true;
+}
+
+
+function clusterCompatible(group) {
+  // Union-find on pairs that pass shouldMerge. Conflicting years/genders/affiliations stay apart.
+  var n = group.length;
+  var parent = [];
+  for (var i = 0; i < n; i++) parent[i] = i;
+  function find(i){ return parent[i] === i ? i : (parent[i] = find(parent[i])); }
+  function union(i, j){ i = find(i); j = find(j); if (i !== j) parent[j] = i; }
+  for (var i = 0; i < n; i++) {
+    for (var j = i + 1; j < n; j++) {
+      if (shouldMerge(group[i], group[j])) union(i, j);
+    }
+  }
+  var buckets = {};
+  for (var i = 0; i < n; i++) {
+    var r = find(i);
+    if (!buckets[r]) buckets[r] = [];
+    buckets[r].push(group[i]);
+  }
+  return Object.keys(buckets).map(function(k){ return buckets[k]; });
+}
+
+function mergeCluster(members) {
+  if (members.length === 1) {
+    var only = members[0];
+    only.c = (only.r || []).length;
+    return only;
+  }
+  var n = "";
+  var g = null, y = null, club = "";
+  members.forEach(function(a) {
+    n = preferName(n, a.n);
+    if (!g) g = genderOf(a);
+    if (!y) y = yearOf(a);
+    club = mergeClubs(club, a.club);
+  });
+  var races = mergeRaces(members.map(function(a){ return a.r; }));
+  var out = { n: n, c: races.length, r: races };
+  if (g) out.g = g;
+  if (y) out.y = y;
+  if (club) out.club = club;
+  return out;
+}
+
+function mergeAthletes(list) {
+  var groups = {};
+  var empty = [];
+  (list || []).forEach(function(a, idx) {
+    var k = nameKey(a && a.n);
+    if (!k) { empty.push(a); return; }
+    if (!groups[k]) groups[k] = [];
+    groups[k].push(a);
+  });
+  var out = empty.slice();
+  var report = { groupsConsidered: 0, mergedGroups: 0, recordsMergedAway: 0, merges: [] };
+  Object.keys(groups).forEach(function(k) {
+    var g = groups[k];
+    if (g.length === 1) { out.push(g[0]); return; }
+    report.groupsConsidered++;
+    var clusters = clusterCompatible(g);
+    clusters.forEach(function(c) {
+      if (c.length > 1) {
+        report.mergedGroups++;
+        report.recordsMergedAway += (c.length - 1);
+        report.merges.push({
+          key: k,
+          from: c.map(function(a) {
+            return { n: a.n, g: a.g, y: a.y, club: a.club, c: a.c || (a.r || []).length, meets: uniqueMeets(a) };
+          })
+        });
+      }
+      out.push(mergeCluster(c));
+    });
+  });
+  out.sort(function(a, b){ return String(a.n || "").localeCompare(String(b.n || "")); });
+  report.before = list.length;
+  report.after = out.length;
+  return { athletes: out, report: report };
+}
+
+function uniqueMeets(a) {
+  var m = {};
+  (a.r || []).forEach(function(r){ if (r.m) m[r.m] = 1; });
+  return Object.keys(m);
+}
+
+  var _merged = mergeAthletes(A);
+  A = _merged.athletes;
+})();
+</script>
+<script>
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c];});}
+function timeKey(t){
+  if(!t) return 1e12;
+  var p=String(t).split(":");
+  if(p.length===3) return (+p[0])*3600+(+p[1])*60+(+p[2]);
+  if(p.length===2) return (+p[0])*60+(+p[1]);
+  return +p[0];
+}
+function stats(){
+  var meets={};
+  var nRes=0, nRt=0, nSp=0;
+  A.forEach(function(a){
+    (a.r||[]).forEach(function(r){
+      nRes++;
+      if(r.m) meets[r.m]=1;
+      if(r.rt) nRt++;
+      if(r.s&&r.s.length) nSp++;
+    });
+  });
+  var items=[["Athletes",A.length],["Meets",Object.keys(meets).length],["Results",nRes],["With RT",nRt],["With splits",nSp]];
+  document.getElementById("stats").innerHTML=items.map(function(x){return '<div class="stat"><b>'+x[1].toLocaleString()+'</b><span>'+x[0]+'</span></div>';}).join("");
+  var evs={};
+  A.forEach(function(a){(a.r||[]).forEach(function(r){if(r.e) evs[r.e]=(evs[r.e]||0)+1;});});
+  var names=Object.keys(evs).sort(function(a,b){
+    var oa=["50 Free","100 Free","200 Free","400 Free","500 Free","800 Free","1500 Free","1650 Free","50 Back","100 Back","200 Back","50 Breast","100 Breast","200 Breast","50 Fly","100 Fly","200 Fly","100 IM","200 IM","400 IM"].indexOf(a);
+    var ob=["50 Free","100 Free","200 Free","400 Free","500 Free","800 Free","1500 Free","1650 Free","50 Back","100 Back","200 Back","50 Breast","100 Breast","200 Breast","50 Fly","100 Fly","200 Fly","100 IM","200 IM","400 IM"].indexOf(b);
+    if(oa<0) oa=999; if(ob<0) ob=999;
+    if(oa!==ob) return oa-ob;
+    return evs[b]-evs[a]||a.localeCompare(b);
+  });
+  var sel=document.getElementById("re");
+  sel.innerHTML=names.map(function(n){return "<option value=\""+esc(n)+"\">"+esc(n)+" ("+evs[n]+")</option>";}).join("");
+  if(names.indexOf("100 Free")>=0) sel.value="100 Free";
+}
+function tab(id){
+  ["search","best","rank"].forEach(function(t){
+    document.getElementById("panel-"+t).hidden=(t!==id);
+    document.getElementById("tab-"+t).className=(t===id)?"on":"";
+  });
+  if(id==="best") best();
+  if(id==="rank") rank();
+}
+function go(){
+  var q=document.getElementById("q").value.toLowerCase().trim();
+  var list=document.getElementById("list");
+  var status=document.getElementById("status");
+  var detail=document.getElementById("detail");
+  detail.innerHTML="";
+  if(q.length<2){list.innerHTML="";status.textContent="Type at least 2 characters to search "+A.length.toLocaleString()+" athletes";return;}
+  var m=A.filter(function(a){return a.n.toLowerCase().indexOf(q)!==-1;});
+  status.textContent=m.length+" match"+(m.length===1?"":"es")+" of "+A.length.toLocaleString();
+  if(!m.length){list.innerHTML="<p>No matches</p>";return;}
+  var h="<table><tr><th>Name</th><th>Club</th><th>YOB</th><th>Results</th></tr>";
+  var showN=Math.min(m.length,25);
+  for(var i=0;i<showN;i++){
+    var a=m[i];
+    h+='<tr class="row" data-i="'+A.indexOf(a)+'"><td>'+esc(a.n)+(a.g?'<span class="pill">'+esc(a.g)+"</span>":"")+"</td><td>"+esc(a.club||"—")+"</td><td>"+(a.y||"—")+"</td><td>"+(a.c||(a.r||[]).length)+"</td></tr>";
+  }
+  h+="</table>";
+  if(m.length>showN) h+="<p class='muted'>Showing first "+showN+" of "+m.length+". Type more of the name to narrow the list.</p>";
+  list.innerHTML=h;
+  document.querySelectorAll("#list .row").forEach(function(r){
+    r.onclick=function(){show(parseInt(this.getAttribute("data-i"),10));};
+  });
+  if(m.length===1) show(A.indexOf(m[0]));
+  else detail.innerHTML='<p class="muted">Click an athlete to see their races</p>';
+}
+function show(i){
+  var a=A[i]; if(!a) return;
+  var races=(a.r||[]).slice().sort(function(x,y){return (y.d||"").localeCompare(x.d||"")||(x.e||"").localeCompare(y.e||"");});
+  var h="<h3>"+esc(a.n)+" — "+races.length+" results</h3>";
+  if(a.club||a.y||a.g){h+="<p class='muted'>"+[a.g,a.y?("YOB "+a.y):"",a.club].filter(Boolean).join(" · ")+"</p>";}
+  h+="<table><tr><th>Event</th><th>Time</th><th>RT</th><th>Splits</th><th>Place</th><th>Round</th><th>Meet</th><th>Date</th></tr>";
+  for(var i=0;i<races.length;i++){
+    var r=races[i];
+    var ev=esc(r.e)+(r.cs?'<span class="pill">'+esc(r.cs)+"</span>":"");
+    var spl=r.s&&r.s.length?('<span class="splits">'+esc(r.s.join(" · "))+"</span>"):"—";
+    h+="<tr><td>"+ev+"</td><td class='time'>"+esc(r.t)+"</td><td>"+(r.rt!=null?esc(r.rt):"—")+"</td><td>"+spl+"</td><td>"+(r.p||"—")+"</td><td>"+(r.rnd||"—")+"</td><td>"+esc(r.m||"")+"</td><td>"+esc(r.d||"")+"</td></tr>";
+  }
+  h+="</table>";
+  document.getElementById("detail").innerHTML=h;
+}
+function best(){
+  var q=(document.getElementById("bq").value||"").toLowerCase().trim();
+  var rows=[];
+  A.forEach(function(a){
+    if(q && a.n.toLowerCase().indexOf(q)===-1 && !(q.length>=2)) return;
+    var pbs={};
+    (a.r||[]).forEach(function(r){
+      var k=r.e+"|"+(r.cs||"");
+      if(!pbs[k]||timeKey(r.t)<timeKey(pbs[k].t)) pbs[k]=r;
+    });
+    Object.keys(pbs).forEach(function(k){
+      var r=pbs[k];
+      if(q && a.n.toLowerCase().indexOf(q)===-1 && (r.e||"").toLowerCase().indexOf(q)===-1) return;
+      rows.push({n:a.n,g:a.g,e:r.e,cs:r.cs,t:r.t,rt:r.rt,m:r.m,d:r.d,p:r.p});
+    });
+  });
+  rows.sort(function(a,b){return a.e.localeCompare(b.e)||(a.cs||"").localeCompare(b.cs||"")||timeKey(a.t)-timeKey(b.t)||a.n.localeCompare(b.n);});
+  document.getElementById("best-status").textContent=rows.length.toLocaleString()+" personal bests"+(q?" matching “"+q+"”":"");
+  var h="<table><tr><th>Athlete</th><th>Event</th><th>Time</th><th>RT</th><th>Meet</th><th>Date</th></tr>";
+  var n=Math.min(rows.length,200);
+  for(var i=0;i<n;i++){
+    var r=rows[i];
+    h+="<tr><td>"+esc(r.n)+"</td><td>"+esc(r.e)+(r.cs?'<span class="pill">'+esc(r.cs)+"</span>":"")+"</td><td class='time'>"+esc(r.t)+"</td><td>"+(r.rt||"—")+"</td><td>"+esc(r.m||"")+"</td><td>"+esc(r.d||"")+"</td></tr>";
+  }
+  h+="</table>";
+  if(rows.length>n) h+="<p class='muted'>Showing first "+n+" of "+rows.length.toLocaleString()+". Filter by athlete or event to narrow the list.</p>";
+  document.getElementById("best-out").innerHTML=h;
+}
+function rank(){
+  var ev=document.getElementById("re").value;
+  var cs=document.getElementById("rc").value;
+  var g=document.getElementById("rg").value;
+  var bests=[];
+  A.forEach(function(a){
+    if(g && a.g && a.g!==g) return;
+    var pb=null;
+    (a.r||[]).forEach(function(r){
+      if(r.e!==ev) return;
+      if(cs && r.cs && r.cs!==cs) return;
+      if(!pb||timeKey(r.t)<timeKey(pb.t)) pb={a:a,r:r};
+    });
+    if(pb) bests.push(pb);
+  });
+  bests.sort(function(x,y){return timeKey(x.r.t)-timeKey(y.r.t);});
+  document.getElementById("rank-status").textContent=bests.length.toLocaleString()+" athletes ranked in "+ev+(cs?" "+cs:"");
+  var h="<table><tr><th>#</th><th>Athlete</th><th>Time</th><th>RT</th><th>Place at meet</th><th>Meet</th><th>Date</th></tr>";
+  var n=Math.min(bests.length,100);
+  for(var i=0;i<n;i++){
+    var a=bests[i].a,r=bests[i].r;
+    h+="<tr><td>"+(i+1)+"</td><td>"+esc(a.n)+(a.g?'<span class="pill">'+esc(a.g)+"</span>":"")+"</td><td class='time'>"+esc(r.t)+"</td><td>"+(r.rt||"—")+"</td><td>"+(r.p||"—")+"</td><td>"+esc(r.m||"")+(r.cs?'<span class="pill">'+esc(r.cs)+"</span>":"")+"</td><td>"+esc(r.d||"")+"</td></tr>";
+  }
+  h+="</table>";
+  document.getElementById("rank-out").innerHTML=h;
+}
+document.addEventListener("DOMContentLoaded",function(){
+  stats();
+  document.getElementById("status").textContent="Ready — "+A.length.toLocaleString()+" athletes loaded. Type at least 2 characters.";
+});
+</script>
+<footer>Live dashboard · official Hy-Tek and PDF results · includes NCAA D1 (SCY)</footer>
+</body>
+</html>
+
