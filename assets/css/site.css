@@ -1711,3 +1711,36 @@ a.podcast-sub-link:focus-visible {
     animation: none;
   }
 }
+
+/* Featured and footer swim links */
+.featured-links {
+  margin-top: 1.6rem;
+}
+
+.link-social {
+  font-size: 0.95rem;
+}
+
+.link-social a {
+  font-weight: 600;
+}
+
+.footer-swimlinks {
+  margin: 0.8rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.footer-swimlinks a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-swimlinks a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.footer-swimlinks + .footer-note {
+  margin-top: 0.4rem;
+}
