@@ -1,0 +1,22 @@
+---
+layout: default
+title: Swimming Results
+permalink: /results/
+body_class: results
+description: Swimming results dashboard with athlete search, best times and event rankings, compiled from official results.
+---
+<div class="results-shell">
+  <div class="results-bar">
+    <div class="results-intro">
+      <h1>Swimming Results</h1>
+      <p>Search athletes, view their races, personal bests and event rankings. Compiled from official published results.</p>
+    </div>
+    <p class="results-fallback"><a href="{{ '/results/dashboard/' | relative_url }}" target="_blank" rel="noopener noreferrer">Open in a new tab</a></p>
+  </div>
+  <iframe
+    class="results-frame"
+    src="{{ '/results/dashboard/' | relative_url }}"
+    title="Swimming results dashboard"
+    loading="eager"
+    referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
