@@ -20,6 +20,9 @@ swimmers:
   - Aoife Mason
   - Amelia Stone
   - Síomha Nic Brádaigh
+  - McQuillan
+  - Purlys
+  - Cox
 ---
 
 # Lisburn Wins Open 200 Free Relay Gold and Hamilton Takes 100 Free Silver on Day 1 of Irish Winter Championships
@@ -39,7 +42,7 @@ Colgan added an eighth-place finish in the 100 free A-final, and the rest of the
 | 8th | Open 100 free A-final | Adam Colgan, 21 | 49.46 |
 | 22nd | Open 100 breaststroke prelims | Deaten Registe, 23 | 1:05.76 |
 | 26th | Open 50 backstroke prelims | Christopher Mason, 21 | 28.03 |
-| 13th (men) | Mixed 800 free timed final | Lisburn 14-year-old | 8:59.30 |
+| 13th (men) | Mixed 800 free timed final | McQuillan, 14 | 8:59.30 |
 
 ## Relay gold from the top seed
 
@@ -55,13 +58,13 @@ Colgan qualified ninth in 49.52 and was eighth in the A-final in 49.46. Shawe wa
 
 ## Heats and the 800 free
 
-Deaten Registe, 23, was the next Lisburn swimmer to the qualifying places, finishing 22nd in the open 100 breaststroke prelims in 1:05.76 to stand as second alternate for the finals. A Lisburn 14-year-old was 53rd in 1:11.88, and Ross Gray, 16, was 56th in 1:12.50.
+Deaten Registe, 23, was the next Lisburn swimmer to the qualifying places, finishing 22nd in the open 100 breaststroke prelims in 1:05.76 to stand as second alternate for the finals. Lisburn 14-year-old Purlys was 53rd in 1:11.88, and Ross Gray, 16, was 56th in 1:12.50.
 
 In the open 50 backstroke prelims, Mason was 26th in 28.03 and Ben McCrum, 16, 31st in 28.40. Aoife Mason, 17, was 44th in the women's 50 backstroke prelims in 31.90.
 
-In the open 200 IM prelims, a Lisburn 14-year-old was 29th in 2:16.18 and another Lisburn 14-year-old 36th in 2:20.93, with Gray 42nd in 2:24.66. Amelia Stone, 16, was 38th in the women's 100 freestyle prelims in 1:01.19, and Síomha Nic Brádaigh, an S7 para swimmer, was 46th in 1:19.82. Nic Brádaigh was 40th in the women's 200 IM prelims in 3:18.13.
+In the open 200 IM prelims, Lisburn 14-year-old McQuillan was 29th in 2:16.18 and Lisburn 14-year-old Purlys 36th in 2:20.93, with Gray 42nd in 2:24.66. Amelia Stone, 16, was 38th in the women's 100 freestyle prelims in 1:01.19, and Síomha Nic Brádaigh, an S7 para swimmer, was 46th in 1:19.82. Nic Brádaigh was 40th in the women's 200 IM prelims in 3:18.13.
 
-The mixed 800 freestyle was swum as a timed final, with men and women ranked separately. A Lisburn 14-year-old was 13th among the men in 8:59.30, and a Lisburn 14-year-old girl was 18th among the women in 9:45.06.
+The mixed 800 freestyle was swum as a timed final, with men and women ranked separately. Lisburn 14-year-old McQuillan was 13th among the men in 8:59.30, and Lisburn 14-year-old Cox was 18th among the women in 9:45.06.
 
 ## Look-ahead
 

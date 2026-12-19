@@ -31,6 +31,13 @@ swimmers:
   - Muireann Carey
   - Rosie Murphy
   - Matthew Hamilton
+  - Dziedzic
+  - Allende
+  - Tovey
+  - Pamfil
+  - Stewart
+  - Murphy
+  - Falls
 ---
 
 # McCartney Wins Two Titles and Limerick Sweeps Men's 800 Free as Larne Sets Relay Record on Day 1 of Irish Winter Championships
@@ -49,21 +56,21 @@ Lisburn City won the men's 200 free relay in 1:29.00, 0.49 ahead of Larne (1:29.
 
 ## McCartney and Murphy in the 200 IM
 
-The women's 200 IM was the headline race of the evening. Rosie Murphy, listed for National Centre Dublin, swam the fastest time, 2:09.05, and was given a commemorative gold as a guest swimmer. McCartney won the Irish title in 2:11.26, ahead of her National Centre Limerick teammate Lucy O'Brien (2:14.11). An Aer Lingus swimmer took bronze in 2:17.67. RTÉ Sport reported that Murphy, 22, grew up in Sacramento and will now represent Ireland.
+The women's 200 IM was the headline race of the evening. Rosie Murphy, listed for National Centre Dublin, swam the fastest time, 2:09.05, and was given a commemorative gold as a guest swimmer. McCartney won the Irish title in 2:11.26, ahead of her National Centre Limerick teammate Lucy O'Brien (2:14.11). Aer Lingus's Dziedzic took bronze in 2:17.67. RTÉ Sport reported that Murphy, 22, grew up in Sacramento and will now represent Ireland.
 
-In the men's 200 IM, Artem Chobot of National Centre Limerick won in 2:00.35. A Templeogue swimmer was second in 2:01.45, and Longford's Scott Duda third in 2:03.60.
+In the men's 200 IM, Artem Chobot of National Centre Limerick won in 2:00.35. Templeogue's Allende was second in 2:01.45, and Longford's Scott Duda third in 2:03.60.
 
 ## Cullen edges Hill in the 50 back
 
 Lottie Cullen beat Danielle Hill in the women's 50 backstroke, 26.58 to 26.70. Cullen's time was 0.25 outside Hill's Irish record of 26.33, and RTÉ Sport noted that Cullen holds the Irish 100 backstroke record, with the pair due to meet again in that event on Day 2. UCD's Jena Macdougald was third in 27.42.
 
-Eoghan Rynn won the first individual title of the evening, taking the men's 50 backstroke in 24.49 for National Centre Limerick. A Millfield School guest was second in 24.62 and earned a commemorative silver, so a Tallaght swimmer (24.83) took the Irish silver. Trojan's Danylo Prokhorov was third in 25.49.
+Eoghan Rynn won the first individual title of the evening, taking the men's 50 backstroke in 24.49 for National Centre Limerick. Millfield School guest Tovey was second in 24.62 and earned a commemorative silver, so Tallaght's Pamfil (24.83) took the Irish silver. Trojan's Danylo Prokhorov was third in 25.49.
 
 ## Limerick sweeps the men's 800 free
 
 The 800 freestyle was swum as a timed final in the morning, with men and women ranked separately. Daragh Horgan led a National Centre Limerick sweep of the men's podium, going under eight minutes to win in 7:58.33. Teammates Denis O'Brien (8:17.63) and Dylan McGrath (8:19.48) followed.
 
-Emment added an individual title to her relay record, winning the women's 800 free in 8:54.70. A 14-year-old from Bangor was second in 8:59.19. ALSAA's Federica Martini, a guest, was third overall in 9:09.85 and received a commemorative bronze, leaving the Irish bronze to a Kilkenny swimmer in 9:11.25.
+Emment added an individual title to her relay record, winning the women's 800 free in 8:54.70. Bangor 14-year-old Stewart was second in 8:59.19. ALSAA's Federica Martini, a guest, was third overall in 9:09.85 and received a commemorative bronze, leaving the Irish bronze to Kilkenny's Murphy in 9:11.25.
 
 ## Fry breaks 47 seconds in the 100 free
 
@@ -73,9 +80,9 @@ Hill, the two-time Olympian, won the women's 100 freestyle in 54.26. National Ce
 
 ## Butterfly and breaststroke
 
-Jack Cassin of National Centre Limerick won the men's 200 butterfly in 1:53.75. A Millfield guest was second in 2:01.67, and Cassin's teammate Alex Barrett (2:02.06) took the Irish silver, with Banbridge's Shea Mathers third in 2:02.62. RTÉ Sport noted that Cassin jointly holds the Irish 200 butterfly record with the retired Brendan Hyland.
+Jack Cassin of National Centre Limerick won the men's 200 butterfly in 1:53.75. Millfield guest Tovey was second in 2:01.67, and Cassin's teammate Alex Barrett (2:02.06) took the Irish silver, with Banbridge's Shea Mathers third in 2:02.62. RTÉ Sport noted that Cassin jointly holds the Irish 200 butterfly record with the retired Brendan Hyland.
 
-Galway's Muireann Carey won the women's 200 butterfly in 2:20.32. A 14-year-old from Bangor was second in 2:20.77, and Bangor's Eva Hand third in 2:24.07.
+Galway's Muireann Carey won the women's 200 butterfly in 2:20.32. Bangor 14-year-old Falls was second in 2:20.77, and Bangor's Eva Hand third in 2:24.07.
 
 National Centre Limerick went one-two in the men's 100 breaststroke, with Adam Bradley winning in 58.99 and Senan Harvey second in 59.96. Bangor's Lachlan Reed was third in 1:00.27.
 
