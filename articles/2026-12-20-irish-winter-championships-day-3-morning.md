@@ -48,7 +48,7 @@ The win gave Lisburn both men's relay titles at the meet, after the club took th
 
 Lisburn went into the men's 200 medley relay as the second seed of 15 entries in 1:44.00, behind UCD (1:40.70). Colgan, 21, led off on backstroke, Deaten Registe, 23, swam breaststroke, Dylan Registe, 21, swam butterfly and Hamilton, 18, anchored on freestyle.
 
-Lisburn touched in 1:40.01, 3.99 seconds faster than its seed and 1.38 ahead of UCD. Banbridge was third in 1:42.24, Trojan fourth in 1:43.30 and Larne fifth in 1:43.64. The official results do not list relay splits. Colgan and Dylan Registe are listed as Lisburn City Swimming Club on the Day 3 sheets, and Sean Hamilton has confirmed both swim for Lisburn.
+Lisburn touched in 1:40.01, 3.99 seconds faster than its seed and 1.38 ahead of UCD. Banbridge was third in 1:42.24, Trojan fourth in 1:43.30 and Larne fifth in 1:43.64. The official results do not list relay splits. Colgan and Dylan Registe are listed as Lisburn City Swimming Club on the Day 3 sheets.
 
 ## Hamilton leads the 100 fly heats and is second in the 50 free
 
