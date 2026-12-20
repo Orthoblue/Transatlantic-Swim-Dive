@@ -2,6 +2,22 @@
 # Files live in audio/<date>.mp3. Transcripts are the broadcast scripts with the
 # text-to-speech cues ([pause], <emphasis> and similar) removed.
 
+- date: "2026-12-20 20:00:00"
+  title: "Hamilton breaks 100 fly Irish Senior Record with 50.40 on Day 3 of the Irish Winter Championships"
+  summary: "Matthew Hamilton wins the men's 100 butterfly in an Irish Senior Record 50.40 and takes 50 free silver, and Lisburn City wins the men's 200 medley relay on the final day of the Irish National Winter Championships in Dublin."
+  file: "/audio/2026-12-20-day-3.mp3"
+  duration: "1:36"
+  duration_seconds: 96
+  presenter: "Rory Callaghan"
+  producer: "Niall Beckett"
+  transcript:
+    - "This is Rory Callaghan with your Transatlantic Swim Dive report from the final day of the Irish National Winter Championships in Dublin."
+    - "The headline on Sunday belonged to Lisburn City's Matthew Hamilton. In the men's hundred butterfly final, Hamilton touched in fifty point four oh, breaking the Irish Senior Record of fifty point five three that Shane Ryan set in twenty twenty. He went through the fifty in twenty-three point six five, almost a second clear of Dolphin's Jack Cassin. Earlier in the evening, Hamilton took silver in the men's fifty freestyle in twenty-one point three five, behind Calvin Fry, who won in twenty-one point one eight."
+    - "Lisburn City struck gold in the morning too. Adam Colgan, Deaten Registe, Dylan Registe and Matthew Hamilton won the men's two hundred medley relay in one minute forty point oh one, clear of U C D. Adam Colgan swam for National Centre Ulster and Lisburn City."
+    - "Elsewhere, Larne's Danielle Hill won the women's fifty freestyle in twenty-four point four oh, and Ards' Ellie McCartney took the women's fifty breaststroke in thirty-one point oh three. Cassin doubled up with gold in the men's hundred individual medley in fifty-three point one four. Limerick teammates Denis O'Brien and Daragh Horgan shared gold in the men's four hundred freestyle, both in three fifty-two point oh seven."
+    - "And Larne won the Top Club Award on thirty-eight point seven seven points, with Lisburn City ninth on twenty-six point seven two."
+    - "That's the championships wrapped up in Dublin. I'm Rory Callaghan for Transatlantic Swim Dive. Stay locked in."
+
 - date: "2026-12-20"
   title: "Fry sets 50 fly Irish Senior Record as Hamilton takes two silvers on Days 1 and 2 of the Irish Winter Championships"
   summary: "Calvin Fry breaks the Irish Senior Record in the 50 fly and completes a sprint double, Matthew Hamilton takes two silvers, and Lisburn City wins the men's 200 free relay on Days 1 and 2 of the Irish National Winter Championships in Dublin."
