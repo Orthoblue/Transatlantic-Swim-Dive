@@ -4,7 +4,7 @@ author: "Stan Magee"
 date: 2026-12-23
 meet: "Swim Ulster Clubs Weekly Roundup"
 location: "Northern Ireland"
-summary: "Larne, Banbridge and Bangor finished 1-2-3 in the Top Club Award at the 2026 Irish National Winter Championships in Dublin, with Ards sixth and Swilly Seals 15th, as Swim Ulster clubs outside Lisburn won national titles across all three days and picked up Irish relay records."
+summary: "Larne, Banbridge and Bangor finished 1-2-3 in the Top Club Award at the 2026 Irish National Winter Championships in Dublin, with Ards sixth and Swilly Seals 15th, as Swim Ulster clubs won national titles across all three days and picked up Irish relay records."
 region: "Northern Ireland"
 clubs:
   - Larne Swimming Club
