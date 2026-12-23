@@ -11,6 +11,7 @@ clubs:
   - Banbridge Swimming Club
   - Bangor Swim Club
   - Ards
+  - Lisburn City Swimming Club
   - Swim Belfast
   - Swilly Seals ASC
   - Lurgan ASC
@@ -62,13 +63,15 @@ swimmers:
   - Caoimhe Nic Aoidh
   - Marcu Lutcan
   - E. Hearty
+  - Matthew Hamilton
+  - Adam Colgan
 ---
 
 # Larne, Banbridge and Bangor Sweep Top Club Podium as Swim Ulster Clubs Shine at Irish Winter Championships
 
 *Belfast, Northern Ireland — Dec. 23, 2026*
 
-Swim Ulster clubs swept the Top Club Award podium at the 2026 Irish National Winter Championships, held in Dublin from Dec. 18–20. Larne won with 38.77 points, Banbridge Swimming Club was second with 36.67 and Bangor Swim Club third with 35.27, ahead of Limerick (31.68). Ards finished sixth with 29.68, Swim Belfast 13th with 23.13, and Swilly Seals, from Letterkenny, Co. Donegal, 15th with 21.63.
+Swim Ulster clubs swept the Top Club Award podium at the 2026 Irish National Winter Championships, held in Dublin from Dec. 18–20. Larne won with 38.77 points, Banbridge Swimming Club was second with 36.67 and Bangor Swim Club third with 35.27, ahead of Limerick (31.68). Ards finished sixth with 29.68, Lisburn City ninth with 26.72, Swim Belfast 13th with 23.13, and Swilly Seals, from Letterkenny, Co. Donegal, 15th with 21.63.
 
 Larne led the way with three relay titles and individual golds for Danielle Hill, Maddie Emment and Thomas Leggett. Bangor's Calvin Fry won three sprint titles and set an Irish Senior Record, Banbridge's Alana Burns-Atkin won two butterfly titles, Ards' Ellie McCartney won three individual titles and a relay gold, and Swilly Seals collected two individual silvers.
 
@@ -80,6 +83,7 @@ Larne led the way with three relay titles and individual golds for Danielle Hill
 | 2 | Banbridge Swimming Club | 36.67 |
 | 3 | Bangor Swim Club | 35.27 |
 | 6 | Ards | 29.68 |
+| 9 | Lisburn City | 26.72 |
 | 13 | Swim Belfast | 23.13 |
 | 15 | Swilly Seals | 21.63 |
 | 35 | Lurgan ASC | 4.63 |
@@ -119,6 +123,8 @@ Coulter shared silver in the women's 50 butterfly with 27.04. Ards also finished
 
 ## Swim Belfast and other clubs
 Charlotte Cullen won the women's 50 backstroke in 26.58 and the 100 backstroke in 57.82 for Swim Belfast. Eve Leleux took silver in the women's 1,500 freestyle in 17:27.89 and bronze in the 400 freestyle in 4:19.47.
+
+Lisburn City, covered in full in separate meet recaps, finished ninth in the Top Club Award after sweeping both men's relays (200 freestyle in 1:29.00 and 200 medley in 1:40.01), with Matthew Hamilton winning the men's 100 butterfly in an Irish Senior Record of 50.40 alongside three individual silvers and Adam Colgan taking 200 freestyle silver.
 
 Elsewhere, Lurgan's Harry McGlashan was seventh in the men's 400 individual medley (4:41.68).
 
