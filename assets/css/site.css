@@ -820,6 +820,15 @@ body.results main {
   font-size: clamp(1.8rem, 3vw, 2.3rem);
 }
 
+.results-disclaimer {
+  width: min(70rem, 100%);
+  margin: 0 auto;
+  padding: 0 1.25rem 0.9rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
 .results-frame {
   display: block;
   width: 100%;
@@ -857,6 +866,14 @@ body.results main {
   margin: 0.7rem 0 0;
   color: var(--muted);
   font-size: 0.92rem;
+}
+
+.footer-disclaimer {
+  max-width: 52rem;
+  margin: 0.55rem 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
 }
 
 @media (max-width: 760px) {
@@ -906,7 +923,8 @@ body.results main {
   .header-inner,
   main,
   .footer-inner,
-  .results-bar {
+  .results-bar,
+  .results-disclaimer {
     padding-inline: 1rem;
   }
 
@@ -1743,4 +1761,8 @@ a.podcast-sub-link:focus-visible {
 
 .footer-swimlinks + .footer-note {
   margin-top: 0.4rem;
+}
+
+.footer-note + .footer-disclaimer {
+  margin-top: 0.45rem;
 }
