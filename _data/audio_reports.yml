@@ -2,6 +2,24 @@
 # Files live in audio/<date>.mp3. Transcripts are the broadcast scripts with the
 # text-to-speech cues ([pause], <emphasis> and similar) removed.
 
+- date: "2026-12-21"
+  title: "Weekly report, 14–21 December: Hamilton's six-medal Dublin haul and a U.S. 4x50 free relay world record"
+  summary: "Matthew Hamilton wins six medals and the 100 fly in an Irish Senior Record 50.40 at the Irish National Winter Championships in Dublin, Calvin Fry sets a 22.72 50 fly Irish record, Team USA wins the ISL All-Star Match with a men's 4x50 free relay world record of 1:21.14, and the U.S. Senate passes the Protect College Sports Act 71–27."
+  file: "/audio/2026-12-21.mp3"
+  duration: "1:30"
+  duration_seconds: 90
+  presenter: "Rory Callaghan"
+  producer: "Niall Beckett"
+  transcript:
+    - "This is Rory Callaghan with your Transatlantic Swim Dive weekly report."
+    - "A new Irish Senior Record in Dublin! Auburn and Lisburn City's Matthew Hamilton won the men's hundred butterfly at the Irish National Winter Championships on Sunday in fifty point four zero, breaking Shane Ryan's record of fifty point five three."
+    - "That capped a six-medal meet: three golds and three silvers. He swept both men's relays with Lisburn City, winning Friday's two hundred free relay and anchoring Sunday's two hundred medley relay to gold in one minute forty point zero one. His other silvers came in the fifty free, fifty fly, and hundred free."
+    - "Calvin Fry swept those three sprint golds, breaking another Shane Ryan record with twenty-two point seven two in the fifty fly heats."
+    - "In London, Team USA won the I-S-L All-Star Match with five hundred seventy-two points. And the American men opened with a world record! Caeleb Dressel, Jack Alexy, Chris Guiliano, and Van Mathias won the four-by-fifty free relay in one twenty-one fourteen, beating the previous mark of one twenty-one eighty. Kate Douglass won the women's fifty free in an I-S-L record."
+    - "In St. Petersburg, Egor Kornev set a meet record of twenty-one seventy-seven in the men's fifty fly at the Salnikov Cup, and Pavel Samusenko beat Kliment Kolesnikov to win the fifty back."
+    - "Off the pool deck, the U.S. Senate gave final approval to the Protect College Sports Act, seventy-one to twenty-seven. It caps international athletes at twenty percent of each varsity roster from July twenty twenty-nine."
+    - "I'm Rory Callaghan for Transatlantic Swim Dive. Stay locked in."
+
 - date: "2026-12-20 20:00:00"
   title: "Hamilton breaks 100 fly Irish Senior Record with 50.40 on Day 3 of the Irish Winter Championships"
   summary: "Matthew Hamilton wins the men's 100 butterfly in an Irish Senior Record 50.40 and takes 50 free silver, and Lisburn City wins the men's 200 medley relay on the final day of the Irish National Winter Championships in Dublin."
