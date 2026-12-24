@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""Refresh the UK & Ireland upcoming-meets calendar JSON.
+"""Refresh the GB and Ireland upcoming-meets calendar JSON files.
 
-Reads live governing-body calendars and writes calendar/meets.json for the
-static /calendar/ page. No personal names or contact details are stored.
+Reads live governing-body calendars and writes:
+- calendar/meets.json for the GB /calendar/ page (England, Wales, Scotland)
+- ireland-calendar/meets.json for /ireland-calendar/ (Swim Ireland, Swim Ulster
+  and the Leinster, Munster and Connacht regions)
+
+No personal names or contact details are stored.
 """
 
 from __future__ import annotations
@@ -26,6 +30,25 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUT = ROOT / "calendar" / "meets.json"
+IRELAND_OUT = ROOT / "ireland-calendar" / "meets.json"
+IRELAND_REGIONAL_SEED = Path(__file__).resolve().parent / "ireland_regional_meets.json"
+GB_NATIONS = {"England", "Wales", "Scotland"}
+IRELAND_NATIONS = {"Ireland", "Northern Ireland"}
+PROVINCE_KEYS = {
+    "National": "national",
+    "Ulster": "ulster",
+    "Leinster": "leinster",
+    "Munster": "munster",
+    "Connacht": "connacht",
+}
+IRELAND_LEVEL_ORDER = [
+    "level-3",
+    "level-2",
+    "level-1",
+    "aspiring-champions",
+    "future-challenger",
+    "championships",
+]
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -1213,6 +1236,214 @@ def dedupe(meets: list[dict]) -> list[dict]:
     return kept
 
 
+def is_ireland_meet(meet: dict) -> bool:
+    nation = meet.get("nation") or ""
+    region_key = meet.get("region_key") or ""
+    source = (meet.get("source") or "").lower()
+    if nation in IRELAND_NATIONS or region_key in {"ireland", "northern-ireland"}:
+        return True
+    if meet.get("province") in PROVINCE_KEYS:
+        return True
+    return "ulster" in source or "ireland" in source or "leinster" in source or "munster" in source or "connacht" in source
+
+
+def is_gb_meet(meet: dict) -> bool:
+    return (meet.get("nation") in GB_NATIONS) and not is_ireland_meet(meet)
+
+
+def ireland_province(meet: dict) -> str:
+    if meet.get("province") in PROVINCE_KEYS:
+        return meet["province"]
+    blob = " ".join(
+        str(meet.get(key) or "")
+        for key in ("name", "region", "nation", "source", "promoter", "venue")
+    ).lower()
+    if meet.get("source") == "Swim Ireland" or meet.get("nation") == "Ireland":
+        if "leinster" in blob:
+            return "Leinster"
+        if "munster" in blob:
+            return "Munster"
+        if "connacht" in blob:
+            return "Connacht"
+        if "ulster" in blob and "mccullagh" not in blob:
+            return "Ulster"
+        return "National"
+    if (
+        meet.get("nation") == "Northern Ireland"
+        or meet.get("region_key") == "northern-ireland"
+        or "ulster" in blob
+    ):
+        return "Ulster"
+    if "leinster" in blob:
+        return "Leinster"
+    if "munster" in blob:
+        return "Munster"
+    if "connacht" in blob:
+        return "Connacht"
+    return "National"
+
+
+def ireland_level_fields(meet: dict) -> tuple[str, list[str]]:
+    explicit = (meet.get("level") or "").strip()
+    blob = f"{meet.get('name') or ''} {explicit} {meet.get('category') or ''}".lower()
+    keys: list[str] = []
+    label = "Level 1"
+    if explicit in {"Level 1", "Level 2", "Level 3"} and not re.search(
+        r"future challenger|aspiring champion|championship", blob
+    ):
+        key = explicit.lower().replace(" ", "-")
+        return explicit, [key]
+    if re.search(r"future challenger", blob):
+        keys.extend(["future-challenger", "level-2"])
+        label = "Future Challenger"
+    elif re.search(r"aspiring champion", blob):
+        keys.extend(["aspiring-champions", "level-3"])
+        label = "Aspiring Champions"
+    elif re.search(
+        r"championship|irish open|mccullagh|interprovincial|interpro|national winter|national age group|youth & senior|youth and senior|masters lc international|dsni",
+        blob,
+    ):
+        keys.extend(["championships", "level-3"])
+        label = "Championships"
+    elif re.search(r"\blevel\s*3\b|\bl3\b|open lc|lc open|lc meet|schools|gerry ryan|connacht open|leinster open|ulster open|dolphin open", blob):
+        keys.append("level-3")
+        label = "Level 3"
+    elif re.search(
+        r"\blevel\s*2\b|\bl2\b|invitational|open meet|open gala|festival|racing opportunity|open splash",
+        blob,
+    ):
+        keys.append("level-2")
+        label = "Level 2"
+    else:
+        keys.append("level-1")
+        label = "Level 1"
+    keys = [key for key in IRELAND_LEVEL_ORDER if key in keys]
+    return label, keys
+
+
+def tag_ireland_meet(meet: dict) -> dict:
+    tagged = dict(meet)
+    province = ireland_province(tagged)
+    label, keys = ireland_level_fields(tagged)
+    tagged["province"] = province
+    tagged["province_key"] = PROVINCE_KEYS[province]
+    tagged["region"] = province
+    tagged["region_key"] = PROVINCE_KEYS[province]
+    tagged["level"] = label
+    tagged["level_keys"] = keys
+    if province == "Ulster":
+        tagged["nation"] = "Northern Ireland"
+    elif province == "National":
+        tagged["nation"] = "Ireland"
+    else:
+        tagged["nation"] = "Ireland"
+    return tagged
+
+
+def load_ireland_regional_meets() -> list[dict]:
+    if not IRELAND_REGIONAL_SEED.exists():
+        return []
+    payload = json.loads(IRELAND_REGIONAL_SEED.read_text(encoding="utf-8"))
+    meets = []
+    for item in payload.get("meets") or []:
+        province = item["province"]
+        meets.append(
+            tag_ireland_meet(
+                meet_record(
+                    id=f"{PROVINCE_KEYS[province]}-{slug(item['name'])}-{item['start']}",
+                    name=item["name"],
+                    start=item["start"],
+                    end=item.get("end") or item["start"],
+                    venue=item.get("venue") or "",
+                    promoter=item.get("source") or province,
+                    nation="Ireland",
+                    region=province,
+                    level=item.get("level") or "",
+                    course=item.get("course") or "25m SCM",
+                    url=item.get("url") or "https://swimireland.ie/competitions-events/calendar/",
+                    source=item.get("source") or f"{province} calendar",
+                )
+                | {"province": province}
+            )
+        )
+    return meets
+
+
+def dedupe_ireland(meets: list[dict]) -> list[dict]:
+    kept: list[dict] = []
+    for meet in meets:
+        duplicate = None
+        for existing in kept:
+            if meet.get("province") != existing.get("province"):
+                continue
+            if not dates_overlap(meet, existing):
+                continue
+            if similar_name(meet["name"], existing["name"]):
+                duplicate = existing
+                break
+        if not duplicate:
+            kept.append(meet)
+            continue
+        prefer_new = meet.get("source") == "Swim Ireland" and duplicate.get("source") != "Swim Ireland"
+        if prefer_new:
+            kept[kept.index(duplicate)] = meet
+            if not meet.get("venue") and duplicate.get("venue"):
+                meet["venue"] = duplicate["venue"]
+        else:
+            if not duplicate.get("venue") and meet.get("venue"):
+                duplicate["venue"] = meet["venue"]
+            if not duplicate.get("promoter") and meet.get("promoter"):
+                duplicate["promoter"] = meet["promoter"]
+    return kept
+
+
+def split_calendars(meets: list[dict], statuses: list[dict]) -> tuple[dict, dict]:
+    today = dt.date.today()
+    disclaimer = (
+        "Schedules are compiled from governing-body calendars. "
+        "Swimmers, parents and coaches should confirm dates, entry deadlines and licensing with the official host."
+    )
+    gb_meets = [meet for meet in meets if is_gb_meet(meet)]
+    ireland_meets = [tag_ireland_meet(meet) for meet in meets if is_ireland_meet(meet)]
+    ireland_meets.extend(load_ireland_regional_meets())
+    ireland_meets = dedupe_ireland(ireland_meets)
+    gb_meets.sort(key=lambda item: (item["start"], item["name"].lower()))
+    ireland_meets.sort(key=lambda item: (item["start"], item["name"].lower()))
+    gb_sources = [source for source in statuses if source.get("id") in {"licensed", "wales", "scotland"}]
+    ireland_sources = [source for source in statuses if source.get("id") in {"ulster", "ireland"}]
+    ireland_sources.append({
+        "id": "regional",
+        "name": "Leinster, Munster and Connacht regional calendars",
+        "url": "https://swimireland.ie/competitions-events/calendar/",
+        "ok": True,
+        "count": sum(1 for meet in ireland_meets if meet.get("province") in {"Leinster", "Munster", "Connacht"}),
+        "detail": "Regional pathway, championship and invitational meets from official provincial calendars",
+    })
+    gb_payload = {
+        "updated": today.isoformat(),
+        "updated_label": today.strftime("%-d %B %Y"),
+        "scope": "Great Britain",
+        "disclaimer": disclaimer,
+        "sources": gb_sources,
+        "counts": source_counts(gb_meets),
+        "meets": gb_meets,
+    }
+    ireland_payload = {
+        "updated": today.isoformat(),
+        "updated_label": today.strftime("%-d %B %Y"),
+        "scope": "Ireland",
+        "disclaimer": disclaimer,
+        "sources": ireland_sources,
+        "counts": source_counts(ireland_meets),
+        "meets": ireland_meets,
+    }
+    ireland_payload["counts"]["by_province"] = {}
+    for meet in ireland_meets:
+        province = meet.get("province") or "National"
+        ireland_payload["counts"]["by_province"][province] = ireland_payload["counts"]["by_province"].get(province, 0) + 1
+    return gb_payload, ireland_payload
+
+
 def source_counts(meets: list[dict]) -> dict:
     counts: dict[str, int] = {}
     for meet in meets:
@@ -1271,37 +1502,41 @@ def build(args: argparse.Namespace) -> dict:
     statuses.append(scotland_status)
 
     meets = dedupe(meets)
-    meets.sort(key=lambda item: (item["start"], item["name"].lower()))
-    today = dt.date.today().isoformat()
-    payload = {
-        "updated": today,
-        "updated_label": dt.date.today().strftime("%-d %B %Y"),
-        "scope": "UK & Ireland",
-        "disclaimer": (
-            "Schedules are compiled from governing-body calendars. "
-            "Swimmers, parents and coaches should confirm dates, entry deadlines and licensing with the official host."
-        ),
-        "sources": statuses,
-        "counts": source_counts(meets),
-        "meets": meets,
-    }
-    return payload
+    gb_payload, ireland_payload = split_calendars(meets, statuses)
+    return {"gb": gb_payload, "ireland": ireland_payload}
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Refresh the UK & Ireland meets calendar JSON.")
-    parser.add_argument("--out", default=str(DEFAULT_OUT), help="Output JSON path")
-    parser.add_argument("--ulster-pdf", help="Optional local Swim Ulster calendar PDF")
-    args = parser.parse_args()
-    payload = build(args)
-    out = Path(args.out)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    log(f"Wrote {len(payload['meets'])} meets to {out}")
+def write_payload(path: Path, payload: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    log(f"Wrote {len(payload['meets'])} meets to {path}")
     for source in payload["sources"]:
         flag = "ok" if source.get("ok") else "FAILED"
         log(f"  {source['name']}: {flag} ({source.get('count', 0)}) {source.get('detail', '')}")
-    return 0 if payload["meets"] else 1
+
+
+def rebuild_from_existing(source: Path) -> dict:
+    payload = json.loads(source.read_text(encoding="utf-8"))
+    return dict(zip(("gb", "ireland"), split_calendars(payload.get("meets") or [], payload.get("sources") or [])))
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Refresh the GB and Ireland meets calendar JSON files.")
+    parser.add_argument("--out", default=str(DEFAULT_OUT), help="GB output JSON path")
+    parser.add_argument("--ireland-out", default=str(IRELAND_OUT), help="Ireland output JSON path")
+    parser.add_argument("--ulster-pdf", help="Optional local Swim Ulster calendar PDF")
+    parser.add_argument(
+        "--from-existing",
+        help="Split and retag an existing combined meets.json instead of fetching live calendars",
+    )
+    args = parser.parse_args()
+    if args.from_existing:
+        payloads = rebuild_from_existing(Path(args.from_existing))
+    else:
+        payloads = build(args)
+    write_payload(Path(args.out), payloads["gb"])
+    write_payload(Path(args.ireland_out), payloads["ireland"])
+    return 0 if payloads["gb"]["meets"] or payloads["ireland"]["meets"] else 1
 
 
 if __name__ == "__main__":
