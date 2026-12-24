@@ -1,0 +1,89 @@
+---
+layout: default
+title: UK & Ireland meets calendar
+permalink: /calendar/
+body_class: calendar
+description: Searchable calendar of upcoming swimming and diving meets in the UK and Ireland, compiled from governing-body calendars.
+---
+<header class="page-head">
+  <p class="eyebrow">Competitions</p>
+  <h1>UK &amp; Ireland meets calendar</h1>
+  <p class="lede">Upcoming licensed meets and national championships across England, Wales, Scotland, Northern Ireland and Ireland. Search by meet, venue or promoter, then filter by nation, level, course and month.</p>
+</header>
+
+<section class="calendar-summary" aria-label="Calendar summary">
+  <p class="calendar-summary-count" id="calendar-count">Loading meets…</p>
+  <p class="calendar-summary-meta" id="calendar-updated"></p>
+  <p class="calendar-summary-sources" id="calendar-sources"></p>
+</section>
+
+<form class="filters filters-calendar" id="calendar-filters" action="{{ '/calendar/' | relative_url }}" method="get" role="search">
+  <label class="filter-field filter-search">Search
+    <input id="calendar-q" type="search" name="q" placeholder="Meet, venue, or club" autocomplete="off">
+  </label>
+  <label class="filter-field">Nation / region
+    <select id="calendar-region" name="region">
+      <option value="">All</option>
+      <option value="england">England</option>
+      <option value="east">East</option>
+      <option value="east-midlands">East Midlands</option>
+      <option value="london">London</option>
+      <option value="north-east">North East</option>
+      <option value="north-west">North West</option>
+      <option value="south-east">South East</option>
+      <option value="south-west">South West</option>
+      <option value="west-midlands">West Midlands</option>
+      <option value="wales">Wales</option>
+      <option value="scotland">Scotland</option>
+      <option value="northern-ireland">Swim Ulster / Northern Ireland</option>
+      <option value="ireland">Swim Ireland / Ireland</option>
+    </select>
+  </label>
+  <label class="filter-field">Level
+    <select id="calendar-level" name="level">
+      <option value="">All</option>
+      <option value="national">National</option>
+      <option value="regional">Regional</option>
+      <option value="level-1">Level 1</option>
+      <option value="level-2">Level 2</option>
+      <option value="level-3">Level 3</option>
+      <option value="level-4">Level 4</option>
+      <option value="county-club-development">County / Club / Development</option>
+    </select>
+  </label>
+  <label class="filter-field">Course / discipline
+    <select id="calendar-course" name="course">
+      <option value="">All</option>
+      <option value="lcm">50m (LCM)</option>
+      <option value="scm">25m (SCM)</option>
+      <option value="other">Diving / Open Water / Other</option>
+    </select>
+  </label>
+  <label class="filter-field">Month
+    <select id="calendar-month" name="month">
+      <option value="">All months</option>
+    </select>
+  </label>
+</form>
+
+<div class="filter-bar">
+  <p class="filter-status" id="calendar-status" aria-live="polite"></p>
+  <div class="calendar-toggles">
+    <label class="calendar-toggle">
+      <input type="checkbox" id="calendar-show-all">
+      Show all loaded season dates
+    </label>
+    <button type="button" class="filter-clear" id="calendar-clear" hidden>Clear filters</button>
+  </div>
+</div>
+
+<p class="calendar-disclaimer">Schedules are compiled from governing-body calendars. Swimmers, parents and coaches should confirm dates, entry deadlines and licensing with the official host.</p>
+
+<div id="calendar-list" class="calendar-list"></div>
+<p class="empty" id="calendar-empty" hidden>No meets match these filters.</p>
+<p class="empty" id="calendar-error" hidden>The meets calendar could not be loaded.</p>
+<noscript>
+  <p class="empty">This calendar needs JavaScript to search and filter. The meet list is published in <a href="{{ '/calendar/meets.json' | relative_url }}">meets.json</a>.</p>
+</noscript>
+
+<script src="{{ '/assets/js/calendar.js' | relative_url }}"></script>

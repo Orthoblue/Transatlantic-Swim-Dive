@@ -1712,6 +1712,123 @@ a.podcast-sub-link:focus-visible {
   }
 }
 
+/* UK & Ireland meets calendar */
+.calendar-summary {
+  display: grid;
+  gap: 0.25rem;
+  margin: 1.1rem 0 1rem;
+  padding: 1rem 1.1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--green);
+  border-radius: 14px;
+}
+
+.calendar-summary p {
+  margin: 0;
+}
+
+.calendar-summary-count {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.calendar-summary-meta,
+.calendar-summary-sources,
+.calendar-disclaimer,
+.calendar-card-meta,
+.calendar-card-source {
+  color: var(--muted);
+}
+
+.calendar-disclaimer {
+  max-width: 68ch;
+  margin: 0 0 1.2rem;
+  font-size: 0.95rem;
+}
+
+.calendar-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+
+.calendar-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.calendar-cards {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.calendar-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.calendar-card-link {
+  display: block;
+  padding: 0.95rem 1.05rem 0.9rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.calendar-card-link:hover .calendar-card-title,
+.calendar-card-link:focus-visible .calendar-card-title {
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.calendar-card-date {
+  margin: 0 0 0.2rem;
+  color: var(--teal-dark);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.calendar-card-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.28rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.calendar-card-meta,
+.calendar-card-source {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+}
+
+.calendar-month + .calendar-month {
+  margin-top: 0.4rem;
+}
+
+@media (min-width: 900px) {
+  .filters-calendar {
+    grid-template-columns: minmax(12rem, 1.4fr) repeat(4, minmax(8rem, 1fr));
+    align-items: end;
+  }
+}
+
+@media (max-width: 760px) {
+  .calendar-card-title {
+    font-size: 1.15rem;
+  }
+}
+
 /* Featured and footer swim links */
 .featured-links {
   margin-top: 1.6rem;

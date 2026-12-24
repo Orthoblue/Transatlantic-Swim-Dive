@@ -20,6 +20,7 @@
   <li><a href="{{ '/' | relative_url }}"{% if on_news %} aria-current="page"{% endif %}>News</a></li>
   <li><a href="{{ '/swimming/' | relative_url }}"{% if on_swimming %} aria-current="page"{% endif %}>Swimming</a></li>
   <li><a href="{{ '/results/' | relative_url }}"{% if here == "/results/" or here == "/results/index.html" %} aria-current="page"{% endif %}>Swimming Results</a></li>
+  <li><a href="{{ '/calendar/' | relative_url }}"{% if here == "/calendar/" or here == "/calendar/index.html" %} aria-current="page"{% endif %}>Meets calendar</a></li>
   <li><a href="{{ '/diving/' | relative_url }}"{% if on_diving %} aria-current="page"{% endif %}>Diving</a></li>
   <li><a href="{{ '/audio/' | relative_url }}"{% if here contains "/audio" %} aria-current="page"{% endif %}>Audio reports</a></li>
   <li><a href="{{ '/podcast/' | relative_url }}"{% if here contains "/podcast" %} aria-current="page"{% endif %}>Podcast</a></li>
