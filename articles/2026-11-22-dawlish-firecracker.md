@@ -76,6 +76,6 @@ Next up locally is the Plymouth Leander Christmas Meet at Plymouth Life Centre, 
 - Official results (Hy-Tek Meet Manager, hosted by Tavistock SC): [https://tavistock.cluborganiser.co.uk/wp-content/uploads/2026-27_galas/Firecracker/Firecracker-2026-Results.pdf](https://tavistock.cluborganiser.co.uk/wp-content/uploads/2026-27_galas/Firecracker/Firecracker-2026-Results.pdf)
 - Tavistock SC results extract: [https://tavistock.cluborganiser.co.uk/wp-content/uploads/2026-27_galas/Firecracker/TAVW-Firecracker-results.pdf](https://tavistock.cluborganiser.co.uk/wp-content/uploads/2026-27_galas/Firecracker/TAVW-Firecracker-results.pdf)
 - Tavistock recent gala results: [https://tavistock.cluborganiser.co.uk/recent-gala-results/](https://tavistock.cluborganiser.co.uk/recent-gala-results/)
-- Tavistock meet information (level, venue, dates): [https://tavistock.cluborganiser.co.uk/dawlish-firecracker/](https://tavistock.cluborganiser.co.uk/dawlish-firecracker/)
+- Tavistock meet information (level, venue, dates): the original Tavistock page at `https://tavistock.cluborganiser.co.uk/dawlish-firecracker/` is no longer available. Meet details remain on the Dawlish SC page below.
 - Dawlish SC meet page: [https://www.dawlishswimmingclub.co.uk/page/dawlish-firecracker/87901](https://www.dawlishswimmingclub.co.uk/page/dawlish-firecracker/87901)
 - Plymouth Leander competitions (Christmas Meet dates): [https://www.plymouthleander.com/competitions/](https://www.plymouthleander.com/competitions/)

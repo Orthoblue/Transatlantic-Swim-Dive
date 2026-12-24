@@ -1,7 +1,8 @@
 title: Transatlantic Swim Dive
 description: >-
   Swimming and diving news from both sides of the Atlantic.
-url: "https://transatlanticswimdive.co.uk"
+url: "https://www.transatlanticswimdive.co.uk"
+og_image: "/assets/img/og-default.png"
 baseurl: ""
 timezone: UTC
 markdown: kramdown

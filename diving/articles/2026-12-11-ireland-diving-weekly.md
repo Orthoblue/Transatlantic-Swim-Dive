@@ -1,5 +1,5 @@
 ---
-title: "No Irish Diving Results This Week"
+title: "No Irish Diving Results, Week of 4–11 December"
 author: "Tom Springer"
 date: 2026-12-11
 location: "Ireland"
@@ -7,11 +7,11 @@ region: "Ireland"
 summary: "We found no Irish diving competition, results or selections in the week of Dec. 4–11. Swim Ireland's news this week covered its new chief executive and the World Short Course Championships, and its Irish Open Diving page still shows the 2024 event."
 ---
 
-# No Irish Diving Results This Week
+# No Irish Diving Results, Week of 4–11 December
 
 *Dublin, Ireland — Dec. 11, 2026*
 
-There were no Irish diving results to report this week. We checked Swim Ireland's news and diving pages, the Irish diving handoff log kept by our Irish swimming desk, and the World Aquatics results feed. None had a diving meet, result or team selection for Dec. 4–11.
+There were no Irish diving results to report this week. We checked Swim Ireland's news and diving pages and the World Aquatics results feed. None had a diving meet, result or team selection for Dec. 4–11.
 
 ## What Swim Ireland published
 

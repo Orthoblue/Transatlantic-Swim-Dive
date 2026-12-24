@@ -44,7 +44,7 @@ Kingdom SC’s Luke O’Donoghue lowered his lifetime best twice in the S9 100 b
 
 Limavady’s Elodie Bateson was 11th in the S11 50 free heats in 39.60 and 10th in the S11 100 free heats in 1:30.49. Blackrock’s Luke Brennan was 10th in both the S8 50 free (28.77) and SM8 200 IM (2:46.60) heats.
 
-Lisburn City’s Deaten Registe was fourth in the SB14 100 breaststroke in 1:08.36, 0.29 from bronze, and clubmate Síomha Nic Brádaigh reached three S7 finals, placing fifth in the 200 IM (3:27.78) and sixth in both the 100 back (1:34.00) and 100 free (1:23.20). [Read the Lisburn City SC report](https://orthoblue.github.io/Irish-UK-US-Swim-Dive/articles/2026-09-12-world-para-swimming-european-championships/).
+Lisburn City’s Deaten Registe was fourth in the SB14 100 breaststroke in 1:08.36, 0.29 from bronze, and clubmate Síomha Nic Brádaigh reached three S7 finals, placing fifth in the 200 IM (3:27.78) and sixth in both the 100 back (1:34.00) and 100 free (1:23.20). [Read the Lisburn City SC report](/articles/2026-09-12-world-para-swimming-european-championships/).
 
 Ireland’s next senior international swimming assignment is the World Aquatics Swimming World Cup, which opens in Baku, Azerbaijan, Oct. 1–3.
 

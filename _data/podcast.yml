@@ -1,18 +1,48 @@
-# Podcast settings for the /podcast/ page. The page shows only the latest episode; the full archive lives on the podcast host.
+# Podcast settings for the /podcast/ page. The page shows the latest episode
+# and the other recent episodes; the full archive lives on the podcast hosts.
 show:
   title: "Transatlantic Swim Dive Podcast"
   description: "A short weekly audio roundup of swimming and diving from Ireland, the UK and the United States: world records, NCAA and national championships, and Auburn's swimmers and divers."
   cover: "/podcast/cover.jpg"
   host_name: "Spotify for Creators"
   host_url: "https://open.spotify.com/show/0dtvyvzFZY1MMKyCSx67wP"
+  spotify_url: "https://open.spotify.com/show/0dtvyvzFZY1MMKyCSx67wP"
+  apple_url: "https://podcasts.apple.com/gb/podcast/transatlantic-swim-dive-podcast/id6847315936"
 
 latest:
-  number: 4
-  date: "2026-12-14"
-  title: "Auburn men climb to eleventh in the December CSCAA poll"
-  summary: "Auburn's men rise to eleventh in the December CSCAA poll and the women debut at seventeenth, Matthew Hamilton makes the 100 fly A-final at the U.S. Open, and Beijing counts 32 world records."
-  file: "tsd-podcast-004-2026-12-14.mp3"
-  duration: "0:54"
+  number: 9
+  date: "2026-12-24"
+  title: "Hamilton breaks Irish 100 fly record as Team USA wins the ISL All-Star Match in London"
+  summary: "Rory Callaghan's weekly report: Matthew Hamilton's Irish Senior Record in the men's 100 butterfly and six-medal Irish Winter Championships, Calvin Fry's sprint golds, and Team USA's win at the ISL All-Star Match in London."
+  file: "tsd-podcast-009-2026-12-24.mp3"
+  duration: "1:34"
+  url: "https://podcasters.spotify.com/pod/show/sean-hamilton0/episodes/Hamilton-breaks-Irish-100-fly-record-as-Team-USA-wins-the-ISL-All-Star-Match-in-London-e3uvmsa"
+
+recent:
+  - number: 8
+    date: "2026-12-24"
+    title: "Irish National Winter Championships 2026 Special: Days 1 to 3 from Dublin"
+    summary: "All three days of the Irish National Winter Championships in Dublin: Fiona Kelly reports on Days 1 and 2, led by Calvin Fry's 50 fly Irish Senior Record, then Rory Callaghan covers Day 3 and Matthew Hamilton's 100 fly Irish Senior Record."
+    duration: "3:26"
+    url: "https://podcasters.spotify.com/pod/show/sean-hamilton0/episodes/Irish-National-Winter-Championships-2026-Special-Days-1-to-3-from-Dublin-e3uvmrm"
+  - number: 7
+    date: "2026-12-24"
+    title: "Theodora Taylor sweeps six titles as Swansea University dominate the Swim Wales Winter Championships"
+    summary: "Theodora Taylor wins six Open titles in Swansea, while hosts Swansea University take 23 of the 34 Open individual titles at the Swim Wales Winter Championships."
+    duration: "1:40"
+    url: "https://podcasters.spotify.com/pod/show/sean-hamilton0/episodes/Theodora-Taylor-sweeps-six-titles-as-Swansea-University-dominate-the-Swim-Wales-Winter-Championships-e3uvmra"
+  - number: 6
+    date: "2026-12-24"
+    title: "Stirling retain the Top Club title at the Scottish National Short Course Open"
+    summary: "The University of Stirling retain Top Club in Edinburgh, Stefan Krawiec wins the Paisley 500 Trophy with a senior Scottish record, and Nikolai Sisnett breaks four Scottish junior records."
+    duration: "1:41"
+    url: "https://podcasters.spotify.com/pod/show/sean-hamilton0/episodes/Stirling-retain-the-Top-Club-title-at-the-Scottish-National-Short-Course-Open-e3uvmqe"
+  - number: 5
+    date: "2026-12-24"
+    title: "Greenbank and Mildred set British records at the Swim England National Winter Championships"
+    summary: "Luke Greenbank and Edward Mildred set British records in Sheffield, Amalie Smith wins five Open titles, and para swimmers break 13 world records at the Swim England National Winter Championships."
+    duration: "1:41"
+    url: "https://podcasters.spotify.com/pod/show/sean-hamilton0/episodes/Greenbank-and-Mildred-set-British-records-at-the-Swim-England-National-Winter-Championships-e3uvmor"
 
 # Temporary podcast promo pop-up on the home page. Set podcast_promo to false to switch it off early.
 # It also stops showing by itself after podcast_promo_until, 23:59 UK time.
