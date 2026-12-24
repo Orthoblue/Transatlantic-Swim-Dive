@@ -27,6 +27,7 @@ exclude:
   - LICENSE
   - audio-src
   - podcast-src
+  - scripts
 defaults:
   - scope:
       path: "articles"
