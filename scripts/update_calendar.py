@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Refresh the upcoming-meets calendar JSON.
+"""Refresh the UK & Ireland upcoming-meets calendar JSON.
 
-Reads live UK and Ireland governing-body calendars, optionally merges external
-fixture JSON files, and writes calendar/meets.json for the static /calendar/
-page. No personal names or contact details are stored.
+Reads live governing-body calendars and writes calendar/meets.json for the
+static /calendar/ page. No personal names or contact details are stored.
 """
 
 from __future__ import annotations
@@ -27,7 +26,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUT = ROOT / "calendar" / "meets.json"
-DEFAULT_FIXTURES = ROOT / "data" / "auburn-2026-27-fixtures.json"
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -91,7 +89,6 @@ REGION_KEYS = {
     "Scotland": "scotland",
     "Northern Ireland": "northern-ireland",
     "Ireland": "ireland",
-    "USA": "usa",
 }
 
 MONTHS = {
@@ -226,8 +223,6 @@ def course_fields(raw: str) -> tuple[str, str]:
         return "Diving", "other"
     if "open water" in text or "open-water" in text:
         return "Open water", "other"
-    if "scy" in text or "yard" in text:
-        return "SCY", "scy"
     if "50" in text or "long" in text or "lcm" in text:
         return "50m LCM", "lcm"
     if "25" in text or "short" in text or "scm" in text:
@@ -281,7 +276,7 @@ def level_fields(level_text: str, category: str = "", name: str = "") -> tuple[s
             "county-club-development": "County / Club / Development",
         }.get(keys[0], label)
     # Unique, stable order
-    order = ["national", "regional", "level-1", "level-2", "level-3", "level-4", "county-club-development", "ncaa-collegiate"]
+    order = ["national", "regional", "level-1", "level-2", "level-3", "level-4", "county-club-development"]
     keys = [key for key in order if key in keys]
     return label, keys
 
@@ -321,7 +316,6 @@ def meet_record(**kwargs) -> dict:
         "url": kwargs["url"],
         "source": kwargs["source"],
         "category": clean_text(kwargs.get("category") or ""),
-        "club": clean_text(kwargs.get("club") or kwargs.get("promoter") or ""),
     }
 
 
@@ -1232,79 +1226,6 @@ def source_counts(meets: list[dict]) -> dict:
     return {"by_nation": nations, "by_source": sources}
 
 
-def fixture_course(item: dict) -> tuple[str, str, str]:
-    discipline = clean_text(item.get("discipline") or "Swimming")
-    name = clean_text(item.get("name") or "")
-    if discipline.lower() == "diving":
-        return "Diving", "diving", "diving"
-    if re.search(r"long course", name, re.I):
-        return "50m LCM", "lcm", "swimming"
-    collegiate = re.search(
-        r"\b(csl|dual|auburn at|auburn vs|sec championships|ncaa|last chance|wolfpack|invitational)\b",
-        name,
-        re.I,
-    )
-    if collegiate:
-        return "SCY", "scy", "swimming" if "diving" not in discipline.lower() else "swimming-diving"
-    return "Other", "other", "swimming-diving" if "diving" in discipline.lower() else "swimming"
-
-
-def load_fixture_file(path: Path) -> tuple[list[dict], dict]:
-    payload = json.loads(path.read_text(encoding="utf-8"))
-    rows = payload.get("meets") if isinstance(payload, dict) else payload
-    if not isinstance(rows, list):
-        raise FetchError(f"{path} does not contain a meets list")
-    source_url = ""
-    if isinstance(payload, dict):
-        source_url = clean_text(payload.get("source") or "")
-    meets = []
-    for item in rows:
-        if not isinstance(item, dict):
-            continue
-        name = clean_text(item.get("name") or "")
-        start = clean_text(item.get("start_date") or item.get("start") or "")
-        end = clean_text(item.get("end_date") or item.get("end") or start)
-        if not name or not start:
-            continue
-        venue = clean_text(item.get("venue") or "")
-        location = clean_text(item.get("location") or "")
-        if venue and location and location.lower() not in venue.lower():
-            venue = f"{venue}, {location}"
-        elif not venue:
-            venue = location
-        club = clean_text(item.get("club") or item.get("team") or "")
-        course, course_key, discipline = fixture_course(item)
-        nation = clean_text(item.get("nation") or "USA")
-        meets.append(meet_record(
-            id=clean_text(item.get("id") or f"fixture-{slug(name)}-{start}"),
-            name=name,
-            start=start,
-            end=end,
-            venue=venue,
-            promoter=club,
-            club=club,
-            nation=nation,
-            region=nation,
-            level="NCAA / Collegiate",
-            level_keys=["ncaa-collegiate"],
-            course=course,
-            course_key=course_key,
-            discipline=discipline,
-            url=clean_text(item.get("source_url") or source_url),
-            source=clean_text(item.get("team") or club or path.stem),
-            category="NCAA / Collegiate",
-        ))
-    status = {
-        "id": path.stem,
-        "name": "Auburn University Swimming & Diving" if "auburn" in path.name.lower() else path.stem,
-        "url": source_url or str(path),
-        "ok": bool(meets),
-        "count": len(meets),
-        "detail": f"{len(meets)} fixtures from {path.name}",
-    }
-    return meets, status
-
-
 def build(args: argparse.Namespace) -> dict:
     statuses = []
     meets: list[dict] = []
@@ -1349,34 +1270,15 @@ def build(args: argparse.Namespace) -> dict:
         log(f"Scottish Swimming failed: {exc}")
     statuses.append(scotland_status)
 
-    fixture_paths = [Path(path) for path in (args.fixtures or [])]
-    if not fixture_paths and DEFAULT_FIXTURES.exists() and not args.no_default_fixtures:
-        fixture_paths = [DEFAULT_FIXTURES]
-    for fixture_path in fixture_paths:
-        try:
-            fixture_meets, fixture_status = load_fixture_file(fixture_path)
-            meets.extend(fixture_meets)
-            statuses.append(fixture_status)
-        except (OSError, json.JSONDecodeError, FetchError) as exc:
-            statuses.append({
-                "id": fixture_path.stem,
-                "name": fixture_path.name,
-                "url": str(fixture_path),
-                "ok": False,
-                "count": 0,
-                "detail": str(exc),
-            })
-            log(f"Fixture file failed: {fixture_path}: {exc}")
-
     meets = dedupe(meets)
     meets.sort(key=lambda item: (item["start"], item["name"].lower()))
     today = dt.date.today().isoformat()
     payload = {
         "updated": today,
         "updated_label": dt.date.today().strftime("%-d %B %Y"),
-        "scope": "UK, Ireland and US collegiate",
+        "scope": "UK & Ireland",
         "disclaimer": (
-            "Schedules are compiled from governing-body calendars and official team schedules. "
+            "Schedules are compiled from governing-body calendars. "
             "Swimmers, parents and coaches should confirm dates, entry deadlines and licensing with the official host."
         ),
         "sources": statuses,
@@ -1387,20 +1289,9 @@ def build(args: argparse.Namespace) -> dict:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Refresh the meets calendar JSON.")
+    parser = argparse.ArgumentParser(description="Refresh the UK & Ireland meets calendar JSON.")
     parser.add_argument("--out", default=str(DEFAULT_OUT), help="Output JSON path")
     parser.add_argument("--ulster-pdf", help="Optional local Swim Ulster calendar PDF")
-    parser.add_argument(
-        "--fixtures",
-        action="append",
-        default=[],
-        help="External fixture JSON file to merge. Repeat for more than one file.",
-    )
-    parser.add_argument(
-        "--no-default-fixtures",
-        action="store_true",
-        help="Do not load data/auburn-2026-27-fixtures.json automatically.",
-    )
     args = parser.parse_args()
     payload = build(args)
     out = Path(args.out)

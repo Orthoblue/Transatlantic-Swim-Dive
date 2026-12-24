@@ -67,7 +67,7 @@
   }
 
   function haystack(meet) {
-    return [meet.name, meet.venue, meet.promoter, meet.club, meet.region, meet.nation, meet.license]
+    return [meet.name, meet.venue, meet.promoter, meet.region, meet.nation, meet.license]
       .join(" ")
       .toLowerCase();
   }
@@ -79,7 +79,6 @@
     if (region === "scotland") return meet.nation === "Scotland";
     if (region === "northern-ireland") return meet.nation === "Northern Ireland" || meet.region_key === "northern-ireland";
     if (region === "ireland") return meet.nation === "Ireland" || meet.region_key === "ireland";
-    if (region === "usa") return meet.nation === "USA" || meet.region_key === "usa";
     return meet.region_key === region;
   }
 
@@ -201,7 +200,7 @@
     meta.className = "calendar-card-meta";
     var bits = [];
     if (meet.venue) bits.push(meet.venue);
-    if (meet.club || meet.promoter) bits.push(meet.club || meet.promoter);
+    if (meet.promoter) bits.push(meet.promoter);
     bits.push(meet.region || meet.nation);
     if (meet.level) bits.push(meet.level);
     if (meet.course) bits.push(meet.course);
