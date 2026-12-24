@@ -2135,3 +2135,118 @@ a.podcast-sub-link:focus-visible {
 .footer-swimlinks + .footer-note {
   margin-top: 0.4rem;
 }
+
+/* Seasonal falling club-logo overlay. JS injects the layer and toggle. */
+.club-snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.club-snow[hidden],
+.club-snow.is-paused {
+  display: none;
+}
+
+.club-snow-flake {
+  position: absolute;
+  top: -14vh;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  animation-name: club-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes club-snow-fall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(var(--snow-sway, 18px), 32vh, 0) rotate(calc(var(--snow-rot, 12deg) * 0.45));
+  }
+  50% {
+    transform: translate3d(calc(var(--snow-sway, 18px) * -0.55), 64vh, 0) rotate(var(--snow-rot, 12deg));
+  }
+  75% {
+    transform: translate3d(calc(var(--snow-sway, 18px) * 0.35), 96vh, 0) rotate(calc(var(--snow-rot, 12deg) * 0.35));
+  }
+  100% {
+    transform: translate3d(0, 128vh, 0) rotate(calc(var(--snow-rot, 12deg) * -0.25));
+  }
+}
+
+body.has-club-snow .header-inner {
+  padding-right: 3.6rem;
+}
+
+.club-snow-toggle {
+  position: absolute;
+  right: 1.15rem;
+  top: calc(6px + (100% - 6px) / 2);
+  z-index: 21;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--green-dark);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.club-snow-toggle:hover {
+  background: var(--green-soft);
+  color: var(--green-dark);
+}
+
+.club-snow-toggle.is-paused {
+  color: var(--muted);
+  background: var(--paper);
+}
+
+.club-snow-toggle-icon {
+  display: block;
+}
+
+@media (max-width: 760px) {
+  body.has-club-snow .header-inner {
+    padding-right: 1.25rem;
+    padding-bottom: 0.55rem;
+  }
+
+  .club-snow-toggle {
+    position: static;
+    right: auto;
+    top: auto;
+    transform: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-left: auto;
+    margin-right: 0.45rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .club-snow,
+  .club-snow-toggle {
+    display: none !important;
+  }
+}
+
+@media print {
+  .club-snow,
+  .club-snow-toggle {
+    display: none !important;
+  }
+}
