@@ -54,14 +54,16 @@ The story, then results tables, then a Sources list of URLs.
 | News | `/` |
 | Swimming | `/swimming/` |
 | Articles (same list as Swimming) | `/articles/` |
-| Meets calendar | `/calendar/` |
+| Calendar (GB) | `/calendar/` |
+| Ireland calendar | `/ireland-calendar/` |
+| USA calendar | `/us-calendar/` |
 | Diving | `/diving/` |
 | Audio reports | `/audio/` |
 | Podcast | `/podcast/` |
 | Links | `/links/` |
 | About | `/about/` |
 
-The [meets calendar](calendar/index.html) at `/calendar/` lists upcoming UK and Ireland swimming and diving meets from governing-body calendars. Refresh the static data with `python3 scripts/update_calendar.py`. The script can also take a local Swim Ulster PDF with `--ulster-pdf`. Schedules change, so confirm dates, entry deadlines and licensing with the official host.
+The [Calendar](calendar/index.html) link in the main navigation opens `/calendar/`, the GB meets calendar for England, Wales and Scotland. Sibling pages at `/ireland-calendar/` and `/us-calendar/` use the same GB | Ireland | USA switcher. Refresh GB and Ireland data with `python3 scripts/update_calendar.py`. The script can also take a local Swim Ulster PDF with `--ulster-pdf`, or retag an existing combined file with `--from-existing`. Refresh the USA calendar with `python3 scripts/update_us_calendar.py`. Schedules change, so confirm dates, entry deadlines and licensing with the official host.
 
 The News page mixes swimming and diving headlines, newest first. A ticker at the top of that page scrolls the latest lines, with world records first (a WR badge). Set `world_record: true` in an article’s front matter, or mention “world record” in the title, summary or tags. Extra ticker lines can go in [`_data/ticker.yml`](_data/ticker.yml).
 

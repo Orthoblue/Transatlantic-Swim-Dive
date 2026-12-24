@@ -1,0 +1,82 @@
+---
+layout: default
+title: USA meets calendar
+permalink: /us-calendar/
+body_class: calendar calendar-us
+description: Searchable calendar of United States swimming and diving meets by state, covering National, NCAA, sectionals, LSC, high school, diving, and masters events.
+---
+{% include calendar-tabs.html %}
+<header class="page-head">
+  <p class="eyebrow">Competitions</p>
+  <h1>USA meets calendar</h1>
+  <p class="lede">Verified US swimming and diving meets broken down by state across National and Pro, NCAA and College, Sectionals/Futures/Zones, LSC/Club/Age-Group, High School, Diving, and Masters and Open Water.</p>
+</header>
+
+<section class="calendar-summary" aria-label="Calendar summary">
+  <p class="calendar-summary-count" id="us-calendar-count">Loading verified US meets…</p>
+  <p class="calendar-summary-meta" id="us-calendar-updated"></p>
+  <div class="stats-row" id="stats-row"></div>
+</section>
+
+<section class="us-state-panel" aria-label="Browse by US State">
+  <div class="panel-head">
+    <h2 class="panel-title">Browse by State (50 States + DC)</h2>
+    <span class="panel-sub" id="state-sub">Click any state to filter its meets</span>
+  </div>
+  <div class="state-grid" id="state-grid"></div>
+</section>
+
+<form class="filters filters-calendar filters-calendar-us" id="us-calendar-filters" action="{{ '/us-calendar/' | relative_url }}" method="get" role="search">
+  <label class="filter-field filter-search">Search
+    <input id="f-search" type="search" name="q" placeholder="Meet, city, venue, or LSC" autocomplete="off">
+  </label>
+  <label class="filter-field">Level
+    <select id="f-level" name="level"><option value="">All Levels</option></select>
+  </label>
+  <label class="filter-field">Course
+    <select id="f-course" name="course"><option value="">All Courses</option></select>
+  </label>
+  <label class="filter-field">Month
+    <select id="f-month" name="month"><option value="">All Months</option></select>
+  </label>
+  <label class="filter-field">Status
+    <select id="f-status" name="status">
+      <option value="upcoming" selected>Upcoming Only</option>
+      <option value="all">All (2026–27 Season)</option>
+      <option value="completed">Completed Only</option>
+    </select>
+  </label>
+</form>
+
+<div class="filter-bar">
+  <p class="filter-status" id="results-count" aria-live="polite">Loading…</p>
+  <div class="calendar-toggles">
+    <p class="filter-status" id="active-state-label"></p>
+    <button type="button" class="filter-clear" id="btn-clear">Reset Filters</button>
+  </div>
+</div>
+
+<p class="calendar-disclaimer">Meet dates, venues, and courses are compiled from official public schedules. Always confirm entry deadlines and final meet information directly with the official host link before traveling.</p>
+
+<div class="table-wrap us-table-wrap">
+  <table class="us-calendar-table">
+    <thead>
+      <tr>
+        <th>Dates</th>
+        <th>Meet</th>
+        <th>Location</th>
+        <th>State</th>
+        <th>Level</th>
+        <th>Course</th>
+        <th>Source</th>
+      </tr>
+    </thead>
+    <tbody id="meets-body"><tr><td colspan="7" class="empty-state">Loading calendar data…</td></tr></tbody>
+  </table>
+</div>
+<p class="empty" id="us-calendar-error" hidden>The USA meets calendar could not be loaded.</p>
+<noscript>
+  <p class="empty">This calendar needs JavaScript to search and filter. The meet list is published in <a href="{{ '/us-calendar/us-calendar.json' | relative_url }}">us-calendar.json</a>.</p>
+</noscript>
+
+<script src="{{ '/assets/js/us-calendar.js' | relative_url }}"></script>

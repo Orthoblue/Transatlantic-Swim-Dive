@@ -1,14 +1,15 @@
 ---
 layout: default
-title: UK & Ireland meets calendar
+title: GB meets calendar
 permalink: /calendar/
 body_class: calendar
-description: Searchable calendar of upcoming swimming and diving meets in the UK and Ireland, compiled from governing-body calendars.
+description: Searchable calendar of upcoming swimming and diving meets in England, Wales and Scotland, compiled from governing-body calendars.
 ---
+{% include calendar-tabs.html %}
 <header class="page-head">
   <p class="eyebrow">Competitions</p>
-  <h1>UK &amp; Ireland meets calendar</h1>
-  <p class="lede">Upcoming licensed meets and national championships across England, Wales, Scotland, Northern Ireland and Ireland. Search by meet, venue or promoter, then filter by nation, level, course and month.</p>
+  <h1>GB meets calendar</h1>
+  <p class="lede">Upcoming licensed meets and national championships across England, Wales and Scotland. Search by meet, venue or promoter, then filter by home nation, region, Swim England / Swim Wales level, course and month.</p>
 </header>
 
 <section class="calendar-summary" aria-label="Calendar summary">
@@ -17,14 +18,21 @@ description: Searchable calendar of upcoming swimming and diving meets in the UK
   <p class="calendar-summary-sources" id="calendar-sources"></p>
 </section>
 
-<form class="filters filters-calendar" id="calendar-filters" action="{{ '/calendar/' | relative_url }}" method="get" role="search">
+<form class="filters filters-calendar filters-calendar-gb" id="calendar-filters" action="{{ '/calendar/' | relative_url }}" method="get" role="search" data-calendar="gb" data-json="{{ '/calendar/meets.json' | relative_url }}">
   <label class="filter-field filter-search">Search
     <input id="calendar-q" type="search" name="q" placeholder="Meet, venue, or club" autocomplete="off">
   </label>
-  <label class="filter-field">Nation / region
-    <select id="calendar-region" name="region">
+  <label class="filter-field">Home nation
+    <select id="calendar-nation" name="nation">
       <option value="">All</option>
       <option value="england">England</option>
+      <option value="wales">Wales</option>
+      <option value="scotland">Scotland</option>
+    </select>
+  </label>
+  <label class="filter-field">Region / area
+    <select id="calendar-region" name="region">
+      <option value="">All</option>
       <option value="east">East</option>
       <option value="east-midlands">East Midlands</option>
       <option value="london">London</option>
@@ -35,27 +43,23 @@ description: Searchable calendar of upcoming swimming and diving meets in the UK
       <option value="west-midlands">West Midlands</option>
       <option value="wales">Wales</option>
       <option value="scotland">Scotland</option>
-      <option value="northern-ireland">Swim Ulster / Northern Ireland</option>
-      <option value="ireland">Swim Ireland / Ireland</option>
     </select>
   </label>
   <label class="filter-field">Level
     <select id="calendar-level" name="level">
       <option value="">All</option>
-      <option value="national">National</option>
-      <option value="regional">Regional</option>
       <option value="level-1">Level 1</option>
       <option value="level-2">Level 2</option>
       <option value="level-3">Level 3</option>
       <option value="level-4">Level 4</option>
-      <option value="county-club-development">County / Club / Development</option>
+      <option value="national">National</option>
     </select>
   </label>
-  <label class="filter-field">Course / discipline
+  <label class="filter-field">Course
     <select id="calendar-course" name="course">
       <option value="">All</option>
-      <option value="lcm">50m (LCM)</option>
-      <option value="scm">25m (SCM)</option>
+      <option value="scm">25m SCM</option>
+      <option value="lcm">50m LCM</option>
       <option value="other">Diving / Open Water / Other</option>
     </select>
   </label>
@@ -65,6 +69,7 @@ description: Searchable calendar of upcoming swimming and diving meets in the UK
     </select>
   </label>
 </form>
+<p class="calendar-level-note">Swim England and Swim Wales license meets from Level 1 (highest, long-course national qualifying) down to Level 4 (entry-level club).</p>
 
 <div class="filter-bar">
   <p class="filter-status" id="calendar-status" aria-live="polite"></p>

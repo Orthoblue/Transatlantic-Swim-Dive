@@ -1,0 +1,6 @@
+{%- assign here = page.url | default: "/" -%}
+<nav class="calendar-tabs" aria-label="Calendar regions">
+  <a class="calendar-tab{% if here == '/calendar/' or here == '/calendar/index.html' %} is-active{% endif %}" href="{{ '/calendar/' | relative_url }}"{% if here == '/calendar/' or here == '/calendar/index.html' %} aria-current="page"{% endif %}>GB</a>
+  <a class="calendar-tab{% if here == '/ireland-calendar/' or here == '/ireland-calendar/index.html' %} is-active{% endif %}" href="{{ '/ireland-calendar/' | relative_url }}"{% if here == '/ireland-calendar/' or here == '/ireland-calendar/index.html' %} aria-current="page"{% endif %}>Ireland</a>
+  <a class="calendar-tab{% if here == '/us-calendar/' or here == '/us-calendar/index.html' %} is-active{% endif %}" href="{{ '/us-calendar/' | relative_url }}"{% if here == '/us-calendar/' or here == '/us-calendar/index.html' %} aria-current="page"{% endif %}>USA</a>
+</nav>

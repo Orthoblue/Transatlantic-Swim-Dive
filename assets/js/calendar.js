@@ -4,7 +4,9 @@
 
   var form = document.getElementById("calendar-filters");
   var qInput = document.getElementById("calendar-q");
+  var nationSelect = document.getElementById("calendar-nation");
   var regionSelect = document.getElementById("calendar-region");
+  var provinceSelect = document.getElementById("calendar-province");
   var levelSelect = document.getElementById("calendar-level");
   var courseSelect = document.getElementById("calendar-course");
   var monthSelect = document.getElementById("calendar-month");
@@ -16,6 +18,8 @@
   var countEl = document.getElementById("calendar-count");
   var updatedEl = document.getElementById("calendar-updated");
   var sourcesEl = document.getElementById("calendar-sources");
+  var calendarKind = (form && form.getAttribute("data-calendar")) || "gb";
+  var jsonUrl = (form && form.getAttribute("data-json")) || "/calendar/meets.json";
 
   var meets = [];
   var payload = null;
@@ -67,19 +71,29 @@
   }
 
   function haystack(meet) {
-    return [meet.name, meet.venue, meet.promoter, meet.region, meet.nation, meet.license]
+    return [meet.name, meet.venue, meet.promoter, meet.region, meet.nation, meet.province, meet.license, meet.level]
       .join(" ")
       .toLowerCase();
   }
 
+  function nationMatch(meet, nation) {
+    if (!nation) return true;
+    if (nation === "england") return meet.nation === "England";
+    if (nation === "wales") return meet.nation === "Wales";
+    if (nation === "scotland") return meet.nation === "Scotland";
+    return true;
+  }
+
   function regionMatch(meet, region) {
     if (!region) return true;
-    if (region === "england") return meet.nation === "England";
     if (region === "wales") return meet.nation === "Wales" || meet.region_key === "wales";
-    if (region === "scotland") return meet.nation === "Scotland";
-    if (region === "northern-ireland") return meet.nation === "Northern Ireland" || meet.region_key === "northern-ireland";
-    if (region === "ireland") return meet.nation === "Ireland" || meet.region_key === "ireland";
+    if (region === "scotland") return meet.nation === "Scotland" || meet.region_key === "scotland";
     return meet.region_key === region;
+  }
+
+  function provinceMatch(meet, province) {
+    if (!province) return true;
+    return meet.province_key === province;
   }
 
   function fillMonths() {
@@ -112,7 +126,9 @@
 
   function apply() {
     var q = qInput.value.trim().toLowerCase();
-    var region = regionSelect.value;
+    var nation = nationSelect ? nationSelect.value : "";
+    var region = regionSelect ? regionSelect.value : "";
+    var province = provinceSelect ? provinceSelect.value : "";
     var level = levelSelect.value;
     var course = courseSelect.value;
     var month = monthSelect.value;
@@ -127,7 +143,9 @@
       var meet = meets[i];
       if (!includePast && (meet.end || meet.start) < today) continue;
       if (q && haystack(meet).indexOf(q) === -1) continue;
+      if (!nationMatch(meet, nation)) continue;
       if (!regionMatch(meet, region)) continue;
+      if (!provinceMatch(meet, province)) continue;
       if (level && (!meet.level_keys || meet.level_keys.indexOf(level) === -1)) continue;
       if (course && meet.course_key !== course) continue;
       if (month && monthKey(meet.start) !== month && monthKey(meet.end) !== month) continue;
@@ -155,7 +173,7 @@
       list.appendChild(section);
     }
 
-    var filtering = q || region || level || course || month || includePast;
+    var filtering = q || nation || region || province || level || course || month || includePast;
     if (status) {
       status.textContent = shown === 1 ? "1 meet" : shown + " meets";
     }
@@ -167,7 +185,9 @@
 
     var next = new URLSearchParams();
     if (q) next.set("q", qInput.value.trim());
+    if (nation) next.set("nation", nation);
     if (region) next.set("region", region);
+    if (province) next.set("province", province);
     if (level) next.set("level", level);
     if (course) next.set("course", course);
     if (month) next.set("month", month);
@@ -201,7 +221,7 @@
     var bits = [];
     if (meet.venue) bits.push(meet.venue);
     if (meet.promoter) bits.push(meet.promoter);
-    bits.push(meet.region || meet.nation);
+    bits.push(meet.province || meet.region || meet.nation);
     if (meet.level) bits.push(meet.level);
     if (meet.course) bits.push(meet.course);
     if (meet.license) bits.push(meet.license);
@@ -227,7 +247,9 @@
   function restore() {
     var params = new URLSearchParams(window.location.search);
     qInput.value = params.get("q") || "";
-    regionSelect.value = params.get("region") || "";
+    if (nationSelect) nationSelect.value = params.get("nation") || "";
+    if (regionSelect) regionSelect.value = params.get("region") || "";
+    if (provinceSelect) provinceSelect.value = params.get("province") || "";
     levelSelect.value = params.get("level") || "";
     courseSelect.value = params.get("course") || "";
     monthSelect.value = params.get("month") || "";
@@ -252,7 +274,9 @@
     apply();
   });
   qInput.addEventListener("input", apply);
-  regionSelect.addEventListener("change", apply);
+  if (nationSelect) nationSelect.addEventListener("change", apply);
+  if (regionSelect) regionSelect.addEventListener("change", apply);
+  if (provinceSelect) provinceSelect.addEventListener("change", apply);
   levelSelect.addEventListener("change", apply);
   courseSelect.addEventListener("change", apply);
   monthSelect.addEventListener("change", apply);
@@ -262,7 +286,9 @@
   });
   clearButton.addEventListener("click", function () {
     qInput.value = "";
-    regionSelect.value = "";
+    if (nationSelect) nationSelect.value = "";
+    if (regionSelect) regionSelect.value = "";
+    if (provinceSelect) provinceSelect.value = "";
     levelSelect.value = "";
     courseSelect.value = "";
     monthSelect.value = "";
@@ -270,7 +296,7 @@
     apply();
   });
 
-  fetch("/calendar/meets.json", { credentials: "same-origin" })
+  fetch(jsonUrl, { credentials: "same-origin" })
     .then(function (response) {
       if (!response.ok) throw new Error("bad status");
       return response.json();
