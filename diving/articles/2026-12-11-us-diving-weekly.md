@@ -53,10 +53,10 @@ USA Diving's Winter National Championships qualifier ran Dec. 9–10 at COM Aqua
 
 ## Sources
 
-- Zippy Invitational, official full-meet results (Hy-Tek PDF, Ball State Athletics): https://ballstatesports.com/documents/download/2026/12/7/results_-_zippy_invite_-_full_meet.pdf
-- Golden Grizzly Classic, official complete results (Hy-Tek PDF, Oakland Athletics): https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/goldengrizzlies.com/documents/2026/12/5/complete_meet_results.pdf
-- Bucknell Mid Season Invite, complete results (Hy-Tek PDF): https://shupirates.com/documents/download/2026/12/7/bucknell_invitational_complete_results.pdf
-- Wisconsin vs. Purdue (men), official results (Hy-Tek PDF): https://uwbadgers.com/documents/download/2026/12/5/Wisconsin_vs_Purdue__M__12-5-26.pdf
+- [Zippy Invitational, official full-meet results (Hy-Tek PDF, Ball State Athletics)](https://ballstatesports.com/documents/download/2026/12/7/results_-_zippy_invite_-_full_meet.pdf)
+- [Golden Grizzly Classic, official complete results (Hy-Tek PDF, Oakland Athletics)](https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/goldengrizzlies.com/documents/2026/12/5/complete_meet_results.pdf)
+- [Bucknell Mid Season Invite, complete results (Hy-Tek PDF)](https://shupirates.com/documents/download/2026/12/7/bucknell_invitational_complete_results.pdf)
+- [Wisconsin vs. Purdue (men), official results (Hy-Tek PDF)](https://uwbadgers.com/documents/download/2026/12/5/Wisconsin_vs_Purdue__M__12-5-26.pdf)
 - Minnesota Athletics, Friday recap: https://gophersports.com/news/2026/12/4/mens-swimming-diving-gophers-stay-hot-heading-into-final-day-of-the-minnesota-invite
 - Minnesota Athletics, Saturday recap: https://gophersports.com/news/2026/12/5/mens-swimming-diving-gophers-finish-strong-in-final-day-of-minnesota-invite
 - Auburn swimming and diving schedule: https://auburntigers.com/sports/swimming-diving/schedule

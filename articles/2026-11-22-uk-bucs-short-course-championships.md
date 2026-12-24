@@ -133,4 +133,4 @@ Single medals went to Dan Ransom of Leeds (silver, open 200m breaststroke), Phel
 
 ## Source
 
-Official SportSystems results for the BUCS Short Course Championships 2026-27, 20–22 November 2026, Ponds Forge International Sports Centre, Sheffield: [https://results.swimming.org/swimming/results/2026/bucssc/index.htm](https://results.swimming.org/swimming/results/2026/bucssc/index.htm). All times, places and medal counts were taken from the official session result PDFs (result1–result6.pdf). Those PDFs do not include a team points table and do not flag championship or meet records.
+Official SportSystems results for the BUCS Short Course Championships 2026-27, 20–22 November 2026, Ponds Forge International Sports Centre, Sheffield: [https://results.swimming.org/swimming/results/2026/bucssc/](https://results.swimming.org/swimming/results/2026/bucssc/). All times, places and medal counts were taken from the official session result PDFs (result1–result6.pdf). Those PDFs do not include a team points table and do not flag championship or meet records.

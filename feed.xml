@@ -1,0 +1,61 @@
+---
+layout: null
+permalink: /feed.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.title | xml_escape }}</title>
+    <description>{{ site.description | xml_escape }}</description>
+    <link>{{ site.url }}{{ site.baseurl }}/</link>
+    <atom:link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/rss+xml"/>
+    <language>en-gb</language>
+    {%- include select-articles.html -%}
+    {%- include select-diving.html -%}
+    {%- assign feed_keys = "" | split: "," | shift -%}
+    {%- for item in articles -%}
+      {%- if item.date -%}
+        {%- assign ymd = item.date | date: "%Y%m%d" -%}
+      {%- else -%}
+        {%- assign ymd = item.name | slice: 0, 10 | remove: "-" -%}
+      {%- endif -%}
+      {%- assign inv = 99999999 | minus: ymd -%}
+      {%- assign key = inv | append: "~S~" | append: forloop.index0 -%}
+      {%- assign feed_keys = feed_keys | push: key -%}
+    {%- endfor -%}
+    {%- for item in diving_articles -%}
+      {%- if item.date -%}
+        {%- assign ymd = item.date | date: "%Y%m%d" -%}
+      {%- else -%}
+        {%- assign ymd = item.name | slice: 0, 10 | remove: "-" -%}
+      {%- endif -%}
+      {%- assign inv = 99999999 | minus: ymd -%}
+      {%- assign key = inv | append: "~D~" | append: forloop.index0 -%}
+      {%- assign feed_keys = feed_keys | push: key -%}
+    {%- endfor -%}
+    {%- assign feed_keys = feed_keys | sort -%}
+    {%- assign feed_shown = 0 -%}
+    {%- for key in feed_keys -%}
+      {%- if feed_shown < 30 -%}
+        {%- assign parts = key | split: "~" -%}
+        {%- assign idx = parts[2] | plus: 0 -%}
+        {%- if parts[1] == "S" -%}
+          {%- assign item = articles[idx] -%}
+        {%- else -%}
+          {%- assign item = diving_articles[idx] -%}
+        {%- endif -%}
+        {%- assign feed_shown = feed_shown | plus: 1 -%}
+    <item>
+      <title>{{ item.title | default: item.name | xml_escape }}</title>
+      <description>{{ item.summary | default: item.description | default: item.title | xml_escape }}</description>
+      <link>{{ item.url | absolute_url }}</link>
+      <guid isPermaLink="true">{{ item.url | absolute_url }}</guid>
+      {%- if item.date -%}
+      <pubDate>{{ item.date | date_to_rfc822 }}</pubDate>
+      {%- endif -%}
+    </item>
+      {%- endif -%}
+    {%- endfor -%}
+  </channel>
+</rss>

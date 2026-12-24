@@ -2,21 +2,28 @@
 layout: default
 title: Podcast
 permalink: /podcast/
-description: The Transatlantic Swim Dive Podcast, a short weekly audio roundup of swimming and diving. Listen to the latest episode here.
+description: The Transatlantic Swim Dive Podcast, a short weekly audio roundup of swimming and diving. Listen to the latest episodes here.
 ---
 {%- assign show = site.data.podcast.show -%}
 {%- assign ep = site.data.podcast.latest -%}
 {%- assign audio_src = ep.file | prepend: '/podcast/episodes/' | relative_url -%}
+{%- assign apple_url = show.apple_url | default: "" -%}
+{%- assign spotify_url = show.spotify_url | default: show.host_url -%}
 <header class="page-head podcast-head">
   <img class="podcast-cover" src="{{ show.cover | relative_url }}" width="240" height="240" alt="Transatlantic Swim Dive Podcast cover art">
   <div class="podcast-intro">
     <p class="eyebrow">Listen</p>
     <h1>{{ show.title }}</h1>
     <p class="lede">{{ show.description | escape }}</p>
-    {%- if show.host_url contains "PLACEHOLDER" %}
+    {%- if spotify_url contains "PLACEHOLDER" %}
     <p class="podcast-host podcast-host-soon"><span class="podcast-sub-link podcast-sub-soon">Follow the podcast: coming soon</span></p>
     {%- else %}
-    <p class="podcast-host"><a class="podcast-sub-link" href="{{ show.host_url }}" rel="noopener">Follow the podcast and hear every episode</a></p>
+    <p class="podcast-host podcast-subscribe">
+      {%- if apple_url and apple_url != "" %}
+      <a class="podcast-sub-link" href="{{ apple_url }}" rel="noopener">Apple Podcasts</a>
+      {%- endif %}
+      <a class="podcast-sub-link podcast-sub-link-alt" href="{{ spotify_url }}" rel="noopener">Spotify</a>
+    </p>
     {%- endif %}
   </div>
 </header>
@@ -35,4 +42,27 @@ description: The Transatlantic Swim Dive Podcast, a short weekly audio roundup o
   <p class="podcast-credit">Produced by Niall Beckett</p>
 </section>
 
-<p class="podcast-note">Earlier episodes are on the podcast host. Every audio meet report is also on the <a href="{{ '/audio/' | relative_url }}">Audio reports</a> page.</p>
+{%- if site.data.podcast.recent and site.data.podcast.recent.size > 0 %}
+<section class="podcast-recent" aria-labelledby="podcast-recent-title">
+  <h2 id="podcast-recent-title">More from 24 December 2026</h2>
+  <ol class="podcast-recent-list">
+    {%- for item in site.data.podcast.recent %}
+    <li class="podcast-recent-item">
+      <p class="audio-report-meta">
+        <span>Episode {{ item.number }} · <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%-d %B %Y' }}</time></span>
+        <span class="audio-duration">{{ item.duration }}</span>
+      </p>
+      <h3 class="audio-report-title"><a href="{{ item.url }}" rel="noopener">{{ item.title | escape }}</a></h3>
+      <p class="audio-summary">{{ item.summary | escape }}</p>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+{%- endif %}
+
+<p class="podcast-note">Earlier episodes are on
+  {%- if apple_url and apple_url != "" %}
+  <a href="{{ apple_url }}" rel="noopener">Apple Podcasts</a> and
+  {%- endif %}
+  <a href="{{ spotify_url }}" rel="noopener">Spotify</a>.
+  Every audio meet report is also on the <a href="{{ '/audio/' | relative_url }}">Audio reports</a> page.</p>

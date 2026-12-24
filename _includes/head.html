@@ -8,29 +8,46 @@
 {%- else -%}
   {%- assign desc = site.description -%}
 {%- endif -%}
-{%- if page.title and page.title != "" -%}
+{%- if page.seo_title and page.seo_title != "" -%}
+  {%- assign full_title = page.seo_title -%}
+  {%- assign og_title = page.seo_title -%}
+{%- elsif page.title and page.title != "" -%}
   {%- capture full_title -%}{{ page.title }} · {{ site.title }}{%- endcapture -%}
   {%- capture og_title -%}{{ page.title }}{%- endcapture -%}
 {%- else -%}
   {%- capture full_title -%}{{ site.title }}{%- endcapture -%}
   {%- capture og_title -%}{{ site.title }}{%- endcapture -%}
 {%- endif -%}
+{%- if page.image and page.image != "" -%}
+  {%- assign og_image = page.image | absolute_url -%}
+{%- elsif site.og_image and site.og_image != "" -%}
+  {%- assign og_image = site.og_image | absolute_url -%}
+{%- else -%}
+  {%- assign og_image = "/assets/img/og-default.png" | absolute_url -%}
+{%- endif -%}
+{%- assign canonical_url = page.url | absolute_url -%}
 <title>{{ full_title | strip | escape }}</title>
 <meta name="description" content="{{ desc | strip | escape }}">
-<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="canonical" href="{{ canonical_url }}">
 <link rel="icon" href="{{ '/assets/img/favicon.png' | relative_url }}" type="image/png">
 <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
+<link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }} RSS feed" href="{{ '/feed.xml' | absolute_url }}">
 <meta property="og:site_name" content="{{ site.title | escape }}">
 <meta property="og:title" content="{{ og_title | strip | escape }}">
 <meta property="og:description" content="{{ desc | strip | escape }}">
 <meta property="og:type" content="{% if page.body_class == 'article' %}article{% else %}website{% endif %}">
-<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:image" content="{{ og_image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ site.title | escape }}">
 {%- if page.body_class == "article" and page.date -%}
 <meta property="article:published_time" content="{{ page.date | date: '%Y-%m-%d' }}">
 {%- endif -%}
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ og_title | strip | escape }}">
 <meta name="twitter:description" content="{{ desc | strip | escape }}">
+<meta name="twitter:image" content="{{ og_image }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">

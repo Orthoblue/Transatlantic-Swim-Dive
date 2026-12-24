@@ -1,6 +1,7 @@
 ---
 layout: null
 permalink: /articles.json
+sitemap: false
 ---
 {% include select-articles.html %}
 {% include articles-json.html %}

@@ -53,7 +53,7 @@ With many Division I programs breaking for finals or sending divers to Midland, 
 - [2026 USA Diving Winter National Championships — DiveMeets Results (meetnum 13208)](https://secure.meetcontrol.com/divemeets/system/meetresultsext.php?meetnum=13208)
 - [USA Diving — Day Two Recap (Knight, Greene)](https://www.usadiving.org/news/2026/december/12/2026-winter-nationals-day-two-knight-wins-3-meter-greene-repeats-on-1-meter)
 - [USA Diving — Day Three Recap (Hedberg, Hayden)](https://www.usadiving.org/news/2026/december/13/2026-winter-nationals-day-three-hedberg-hayden-claim-individual-gold)
-- [USA Diving — Day Five Recap (Andriyuk/Wills, Hayden/Verzyl)](https://www.usadiving.org/news/2026/december/15/2026-winter-nationals-dive-five-andriyuk-wills-hayden-verzyl-pick-up-synchro-wins)
+- [USA Diving — Day Five Recap (Andriyuk/Wills, Hayden/Verzyl)](https://www.usadiving.org/news/2026/december/15/2026-winter-nationals-day-five-andriyuk-wills-hayden-verzyl-pick-up-synchro-wins)
 - [Auburn Swimming & Diving on X — Chloe Brothers 2028 Olympic Trials Qualification](https://x.com/AuburnSwimDive/status/2131592052668330421)
 - [Auburn Tigers — 2026–27 Swimming & Diving Schedule](https://auburntigers.com/sports/swimming-diving/schedule)
 - [2026 UNLV Invitational — DiveMeets Results (meetnum 13587)](https://secure.meetcontrol.com/divemeets/system/meetresultsext.php?meetnum=13587)

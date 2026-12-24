@@ -60,6 +60,6 @@ Auburn returns to dual-meet competition on the road against SEC rival Texas A&M 
 - Official Meet Results (DiveMeets, 2026 USA Diving Winter Nationals Championships): https://secure.meetcontrol.com/divemeets/system/meetresultsext.php?meetnum=13208
 - Official Championship Team Awards (DiveMeets): https://secure.meetcontrol.com/divemeets/system/teampointresultsext.php?meetnum=13208
 - USA Diving Day One Recap (Dec. 11, 2026): https://www.usadiving.org/news/2026/december/11/2026-winter-nationals-day-one-yost-niday-pick-up-3-meter-10-meter-wins
-- USA Diving 2028 Olympic Games Preliminary Selection Notice: https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt7d28c0c18ed16dcc/6a44094c852f856af5af8b21/LA28_Preliminary_Notice_FINAL_-_Diving_(1).pdf
+- [USA Diving 2028 Olympic Games Preliminary Selection Notice (PDF)](https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt7d28c0c18ed16dcc/6a44094c852f856af5af8b21/LA28_Preliminary_Notice_FINAL_-_Diving_(1).pdf)
 - Auburn Swimming & Diving Announcement (X, Dec. 12, 2026): https://x.com/AuburnSwimDive/status/2131592052668330421
 - Auburn 2026–27 Schedule & Roster: https://auburntigers.com/sports/swimming-diving/schedule/season/2026-27
