@@ -9,7 +9,7 @@ description: Searchable calendar of upcoming swimming and diving meets in Englan
 <header class="page-head">
   <p class="eyebrow">Competitions</p>
   <h1>GB meets calendar</h1>
-  <p class="lede">Upcoming licensed meets and national championships across England, Wales and Scotland. Search by meet, venue or promoter, then filter by home nation, region, Swim England / Swim Wales level, course and month.</p>
+  <p class="lede">Upcoming licensed meets and national championships across England, Wales and Scotland. Search by meet, venue or promoter, then filter by home nation, Swim England / Swim Wales level, course and month. Choose England to filter further by region.</p>
 </header>
 
 <section class="calendar-summary" aria-label="Calendar summary">
@@ -30,7 +30,7 @@ description: Searchable calendar of upcoming swimming and diving meets in Englan
       <option value="scotland">Scotland</option>
     </select>
   </label>
-  <label class="filter-field">Region / area
+  <label class="filter-field" id="calendar-region-field" hidden>Region
     <select id="calendar-region" name="region">
       <option value="">All</option>
       <option value="east">East</option>
@@ -41,8 +41,6 @@ description: Searchable calendar of upcoming swimming and diving meets in Englan
       <option value="south-east">South East</option>
       <option value="south-west">South West</option>
       <option value="west-midlands">West Midlands</option>
-      <option value="wales">Wales</option>
-      <option value="scotland">Scotland</option>
     </select>
   </label>
   <label class="filter-field">Level
