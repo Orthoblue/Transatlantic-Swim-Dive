@@ -61,7 +61,7 @@ The story, then results tables, then a Sources list of URLs.
 | Links | `/links/` |
 | About | `/about/` |
 
-The [meets calendar](calendar/index.html) at `/calendar/` lists upcoming UK and Ireland swimming and diving meets from governing-body calendars. Refresh the static data with `python3 scripts/update_calendar.py`. The script can also take a local Swim Ulster PDF with `--ulster-pdf`. Schedules change, so confirm dates, entry deadlines and licensing with the official host.
+The [meets calendar](calendar/index.html) at `/calendar/` lists upcoming UK and Ireland swimming and diving meets from governing-body calendars, plus Auburn University Swimming & Diving fixtures. Refresh the static data with `python3 scripts/update_calendar.py`. The script can take a local Swim Ulster PDF with `--ulster-pdf`, and extra fixture JSON files with `--fixtures`. The Auburn fixtures live in [`data/auburn-2026-27-fixtures.json`](data/auburn-2026-27-fixtures.json). Schedules change, so confirm dates, entry deadlines and licensing with the official host.
 
 The News page mixes swimming and diving headlines, newest first. A ticker at the top of that page scrolls the latest lines, with world records first (a WR badge). Set `world_record: true` in an article’s front matter, or mention “world record” in the title, summary or tags. Extra ticker lines can go in [`_data/ticker.yml`](_data/ticker.yml).
 

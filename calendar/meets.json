@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-24",
   "updated_label": "24 December 2026",
-  "scope": "UK & Ireland",
-  "disclaimer": "Schedules are compiled from governing-body calendars. Swimmers, parents and coaches should confirm dates, entry deadlines and licensing with the official host.",
+  "scope": "UK, Ireland and US collegiate",
+  "disclaimer": "Schedules are compiled from governing-body calendars and official team schedules. Swimmers, parents and coaches should confirm dates, entry deadlines and licensing with the official host.",
   "sources": [
     {
       "id": "licensed",
@@ -48,10 +48,19 @@
         "https://www.scottishswimming.com/our-sports/swimming/events/scottish-national-age-group-championships: page loaded but dates were not readable",
         "Scottish Swimming events calendar is a JavaScript app and did not expose event titles in the HTML response"
       ]
+    },
+    {
+      "id": "auburn-2026-27-fixtures",
+      "name": "Auburn University Swimming & Diving",
+      "url": "https://auburntigers.com/sports/swimming-diving/schedule/season/2026-27",
+      "ok": true,
+      "count": 21,
+      "detail": "21 fixtures from auburn-2026-27-fixtures.json"
     }
   ],
   "counts": {
     "by_nation": {
+      "USA": 21,
       "Northern Ireland": 38,
       "Ireland": 9,
       "England": 375,
@@ -59,6 +68,7 @@
       "Scotland": 1
     },
     "by_source": {
+      "Auburn Swimming & Diving": 21,
       "Swim Ulster competition calendar": 38,
       "Swim Ireland": 9,
       "England & Wales licensed meets": 393,
@@ -67,6 +77,29 @@
     }
   },
   "meets": [
+    {
+      "id": "auburn-2026-27-01",
+      "name": "CSL Match #3 (Stanford, California, Ohio State)",
+      "start": "2026-10-02",
+      "end": "2026-10-02",
+      "venue": "Avery Aquatic Center, Stanford, CA",
+      "promoter": "Auburn University",
+      "nation": "USA",
+      "region": "USA",
+      "region_key": "usa",
+      "level": "NCAA / Collegiate",
+      "level_keys": [
+        "ncaa-collegiate"
+      ],
+      "course": "SCY",
+      "course_key": "scy",
+      "discipline": "swimming-diving",
+      "license": "",
+      "url": "https://auburntigers.com/sports/swimming-diving/schedule/season/2026-27",
+      "source": "Auburn Swimming & Diving",
+      "category": "NCAA / Collegiate",
+      "club": "Auburn University"
+    },
     {
       "id": "ulster-armagh-orchard-county-gala-2026-10-03",
       "name": "Armagh Orchard County Gala",
@@ -132,6 +165,98 @@
       "url": "https://www.swimulster.com/",
       "source": "Swim Ulster competition calendar",
       "category": ""
+    },
+    {
+      "id": "auburn-2026-27-02",
+      "name": "THE Dual Meet Tournament: Auburn vs. George Washington",
+      "start": "2026-10-16",
+      "end": "2026-10-16",
+      "venue": "McAuley Aquatic Center, Atlanta, GA",
+      "promoter": "Auburn University",
+      "nation": "USA",
+      "region": "USA",
+      "region_key": "usa",
+      "level": "NCAA / Collegiate",
+      "level_keys": [
+        "ncaa-collegiate"
+      ],
+      "course": "SCY",
+      "course_key": "scy",
+      "discipline": "swimming-diving",
+      "license": "",
+      "url": "https://auburntigers.com/sports/swimming-diving/schedule/season/2026-27",
+      "source": "Auburn Swimming & Diving",
+      "category": "NCAA / Collegiate",
+      "club": "Auburn University"
+    },
+    {
+      "id": "auburn-2026-27-03",
+      "name": "THE Dual Meet Tournament: Auburn vs. Kentucky",
+      "start": "2026-10-16",
+      "end": "2026-10-16",
+      "venue": "McAuley Aquatic Center, Atlanta, GA",
+      "promoter": "Auburn University",
+      "nation": "USA",
+      "region": "USA",
+      "region_key": "usa",
+      "level": "NCAA / Collegiate",
+      "level_keys": [
+        "ncaa-collegiate"
+      ],
+      "course": "SCY",
+      "course_key": "scy",
+      "discipline": "swimming-diving",
+      "license": "",
+      "url": "https://auburntigers.com/sports/swimming-diving/schedule/season/2026-27",
+      "source": "Auburn Swimming & Diving",
+      "category": "NCAA / Collegiate",
+      "club": "Auburn University"
+    },
+    {
+      "id": "auburn-2026-27-04",
+      "name": "THE Dual Meet Tournament: Auburn vs. Georgia Tech",
+      "start": "2026-10-17",
+      "end": "2026-10-17",
+      "venue": "McAuley Aquatic Center, Atlanta, GA",
+      "promoter": "Auburn University",
+      "nation": "USA",
+      "region": "USA",
+      "region_key": "usa",
+      "level": "NCAA / Collegiate",
+      "level_keys": [
+        "ncaa-collegiate"
+      ],
+      "course": "SCY",
+      "course_key": "scy",
+      "discipline": "swimming-diving",
+      "license": "",
+      "url": "https://auburntigers.com/sports/swimming-diving/schedule/season/2026-27",
+      "source": "Auburn Swimming & Diving",
+      "category": "NCAA / Collegiate",
+      "club": "Auburn University"
+    },
+    {
+      "id": "auburn-2026-27-05",
+      "name": "CSL Match #6 (Georgia, Alabama, Tennessee)",
+      "start": "2026-10-23",
+      "end": "2026-10-23",
+      "venue": "Gabrielsen Natatorium, Athens, GA",
+      "promoter": "Auburn University",
+      "nation": "USA",
+      "region": "USA",
+      "region_key": "usa",
+      "level": "NCAA / Collegiate",
+      "level_keys": [
+        "ncaa-collegiate"
+      ],
+      "course": "SCY",
+      "course_key": "scy",
+      "discipline": "swimming-diving",
+      "license": "",
+      "url": "https://auburntigers.com/sports/swimming-diving/schedule/season/2026-27",
+      "source": "Auburn Swimming & Diving",
+      "category": "NCAA / Collegiate",
+      "club": "Auburn University"
     },
     {
       "id": "ulster-city-of-derry-halloween-howler-2026-10-24",
@@ -200,6 +325,29 @@
       "category": ""
     },
     {
+      "id": "auburn-2026-27-06",
+      "name": "Auburn at LSU",
+      "start": "2026-11-05",
+      "end": "2026-11-05",
+      "venue": "LSU Natatorium, Baton Rouge, LA",
+      "promoter": "Auburn University",
+      "nation": "USA",
+      "region": "USA",
+      "region_key": "usa",
+      "level": "NCAA / Collegiate",
+      "level_keys": [
+        "ncaa-collegiate"
+      ],
+      "course": "SCY",
+      "course_key": "scy",
+      "discipline": "swimming-diving",
+      "license": "",
+      "url": "https://auburntigers.com/sports/swimming-diving/schedule/season/2026-27",
+      "source": "Auburn Swimming & Diving",
+      "category": "NCAA / Collegiate",
+      "club": "Auburn University"
+    },
+    {
       "id": "ulster-war-memorial-gala-2026-aurora-2026-11-07",
       "name": "War Memorial Gala 2026 - Aurora",
       "start": "2026-11-07",
@@ -264,6 +412,52 @@
       "url": "https://www.swimulster.com/",
       "source": "Swim Ulster competition calendar",
       "category": ""
+    },
+    {
+      "id": "auburn-2026-27-08",
+      "name": "Tennessee Diving Invitational",
+      "start": "2026-11-18",
+      "end": "2026-11-20",
+      "venue": "Allan Jones Intercollegiate Aquatic Center, Knoxville, TN",
+      "promoter": "Auburn University",
+      "nation": "USA",
+      "region": "USA",
+      "region_key": "usa",
+      "level": "NCAA / Collegiate",
+      "level_keys": [
+        "ncaa-collegiate"
+      ],
+      "course": "Diving",
+      "course_key": "diving",
+      "discipline": "diving",
+      "license": "",
+      "url": "https://auburntigers.com/sports/swimming-diving/schedule/season/2026-27",
+      "source": "Auburn Swimming & Diving",
+      "category": "NCAA / Collegiate",
+      "club": "Auburn University"
+    },
+    {
+      "id": "auburn-2026-27-07",
+      "name": "Wolfpack Invitational",
+      "start": "2026-11-18",
+      "end": "2026-11-21",
+      "venue": "Greensboro Aquatic Center, Greensboro, NC",
+      "promoter": "Auburn University",
+      "nation": "USA",
+      "region": "USA",
+      "region_key": "usa",
+      "level": "NCAA / Collegiate",
+      "level_keys": [
+        "ncaa-collegiate"
+      ],
+      "course": "SCY",
+      "course_key": "scy",
+      "discipline": "swimming-diving",
+      "license": "",
+      "url": "https://auburntigers.com/sports/swimming-diving/schedule/season/2026-27",
+      "source": "Auburn Swimming & Diving",
+      "category": "NCAA / Collegiate",
+      "club": "Auburn University"
     },
     {
       "id": "ulster-ulster-sc-championships-2026-lisburn-2026-11-20",
@@ -332,6 +526,29 @@
       "category": ""
     },
     {
+      "id": "auburn-2026-27-09",
+      "name": "US Open",
+      "start": "2026-12-02",
+      "end": "2026-12-05",
+      "venue": "Jamail Texas Swim Center, Austin, TX",
+      "promoter": "Auburn University",
+      "nation": "USA",
+      "region": "USA",
+      "region_key": "usa",
+      "level": "NCAA / Collegiate",
+      "level_keys": [
+        "ncaa-collegiate"
+      ],
+      "course": "Other",
+      "course_key": "other",
+      "discipline": "swimming-diving",
+      "license": "",
+      "url": "https://auburntigers.com/sports/swimming-diving/schedule/season/2026-27",
+      "source": "Auburn Swimming & Diving",
+      "category": "NCAA / Collegiate",
+      "club": "Auburn University"
+    },
+    {
       "id": "ulster-ards-christmas-gala-2026-12-05",
       "name": "Ards Christmas Gala",
       "start": "2026-12-05",
@@ -374,6 +591,29 @@
       "url": "https://www.swimulster.com/",
       "source": "Swim Ulster competition calendar",
       "category": ""
+    },
+    {
+      "id": "auburn-2026-27-10",
+      "name": "USA Diving Winter Nationals",
+      "start": "2026-12-11",
+      "end": "2026-12-15",
+      "venue": "COM Aquatics Center, Midland, TX",
+      "promoter": "Auburn University",
+      "nation": "USA",
+      "region": "USA",
+      "region_key": "usa",
+      "level": "NCAA / Collegiate",
+      "level_keys": [
+        "ncaa-collegiate"
+      ],
+      "course": "Diving",
+      "course_key": "diving",
+      "discipline": "diving",
+      "license": "",
+      "url": "https://auburntigers.com/sports/swimming-diving/schedule/season/2026-27",
+      "source": "Auburn Swimming & Diving",
+      "category": "NCAA / Collegiate",
+      "club": "Auburn University"
     },
     {
       "id": "ulster-future-challengers-meet-2-omagh-2026-12-12",
@@ -644,6 +884,29 @@
       "category": "Open Meet"
     },
     {
+      "id": "auburn-2026-27-11",
+      "name": "Auburn at Texas A&M",
+      "start": "2027-01-08",
+      "end": "2027-01-08",
+      "venue": "Rec Center Natatorium, College Station, TX",
+      "promoter": "Auburn University",
+      "nation": "USA",
+      "region": "USA",
+      "region_key": "usa",
+      "level": "NCAA / Collegiate",
+      "level_keys": [
+        "ncaa-collegiate"
+      ],
+      "course": "SCY",
+      "course_key": "scy",
+      "discipline": "swimming-diving",
+      "license": "",
+      "url": "https://auburntigers.com/sports/swimming-diving/schedule/season/2026-27",
+      "source": "Auburn Swimming & Diving",
+      "category": "NCAA / Collegiate",
+      "club": "Auburn University"
+    },
+    {
       "id": "licensed-88666",
       "name": "Burnley Bobcats Last Chance County Qualifier 2027",
       "start": "2027-01-08",
@@ -687,6 +950,29 @@
       "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=88663",
       "source": "England & Wales licensed meets",
       "category": "Open Meet"
+    },
+    {
+      "id": "auburn-2026-27-12",
+      "name": "Auburn at Texas A&M (Long Course Meet)",
+      "start": "2027-01-09",
+      "end": "2027-01-09",
+      "venue": "Rec Center Natatorium, College Station, TX",
+      "promoter": "Auburn University",
+      "nation": "USA",
+      "region": "USA",
+      "region_key": "usa",
+      "level": "NCAA / Collegiate",
+      "level_keys": [
+        "ncaa-collegiate"
+      ],
+      "course": "50m LCM",
+      "course_key": "lcm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://auburntigers.com/sports/swimming-diving/schedule/season/2026-27",
+      "source": "Auburn Swimming & Diving",
+      "category": "NCAA / Collegiate",
+      "club": "Auburn University"
     },
     {
       "id": "licensed-89886",
@@ -1524,6 +1810,52 @@
       "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=89854",
       "source": "England & Wales licensed meets",
       "category": "Club Champs"
+    },
+    {
+      "id": "auburn-2026-27-13",
+      "name": "TYR Pro Swim Series",
+      "start": "2027-01-14",
+      "end": "2027-01-17",
+      "venue": "Centennial Sportsplex, Nashville, TN",
+      "promoter": "Auburn University",
+      "nation": "USA",
+      "region": "USA",
+      "region_key": "usa",
+      "level": "NCAA / Collegiate",
+      "level_keys": [
+        "ncaa-collegiate"
+      ],
+      "course": "Other",
+      "course_key": "other",
+      "discipline": "swimming-diving",
+      "license": "",
+      "url": "https://auburntigers.com/sports/swimming-diving/schedule/season/2026-27",
+      "source": "Auburn Swimming & Diving",
+      "category": "NCAA / Collegiate",
+      "club": "Auburn University"
+    },
+    {
+      "id": "auburn-2026-27-14",
+      "name": "Auburn vs. Arkansas (W)",
+      "start": "2027-01-15",
+      "end": "2027-01-15",
+      "venue": "James E. Martin Aquatic Center, Auburn, AL",
+      "promoter": "Auburn University",
+      "nation": "USA",
+      "region": "USA",
+      "region_key": "usa",
+      "level": "NCAA / Collegiate",
+      "level_keys": [
+        "ncaa-collegiate"
+      ],
+      "course": "SCY",
+      "course_key": "scy",
+      "discipline": "swimming-diving",
+      "license": "",
+      "url": "https://auburntigers.com/sports/swimming-diving/schedule/season/2026-27",
+      "source": "Auburn Swimming & Diving",
+      "category": "NCAA / Collegiate",
+      "club": "Auburn University"
     },
     {
       "id": "licensed-89696",
@@ -2805,6 +3137,29 @@
       "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=90298",
       "source": "England & Wales licensed meets",
       "category": "Club Champs"
+    },
+    {
+      "id": "auburn-2026-27-15",
+      "name": "Auburn vs. Alabama (Senior night)",
+      "start": "2027-01-29",
+      "end": "2027-01-29",
+      "venue": "James E. Martin Aquatic Center, Auburn, AL",
+      "promoter": "Auburn University",
+      "nation": "USA",
+      "region": "USA",
+      "region_key": "usa",
+      "level": "NCAA / Collegiate",
+      "level_keys": [
+        "ncaa-collegiate"
+      ],
+      "course": "SCY",
+      "course_key": "scy",
+      "discipline": "swimming-diving",
+      "license": "",
+      "url": "https://auburntigers.com/sports/swimming-diving/schedule/season/2026-27",
+      "source": "Auburn Swimming & Diving",
+      "category": "NCAA / Collegiate",
+      "club": "Auburn University"
     },
     {
       "id": "licensed-89642",
@@ -4617,6 +4972,29 @@
       "category": "Club Champs"
     },
     {
+      "id": "auburn-2026-27-16",
+      "name": "SEC Championships",
+      "start": "2027-02-14",
+      "end": "2027-02-20",
+      "venue": "Jamail Texas Swim Center, Austin, TX",
+      "promoter": "Auburn University",
+      "nation": "USA",
+      "region": "USA",
+      "region_key": "usa",
+      "level": "NCAA / Collegiate",
+      "level_keys": [
+        "ncaa-collegiate"
+      ],
+      "course": "SCY",
+      "course_key": "scy",
+      "discipline": "swimming-diving",
+      "license": "",
+      "url": "https://auburntigers.com/sports/swimming-diving/schedule/season/2026-27",
+      "source": "Auburn Swimming & Diving",
+      "category": "NCAA / Collegiate",
+      "club": "Auburn University"
+    },
+    {
       "id": "ulster-swim-belfast-gala-2027-02-14",
       "name": "Swim Belfast Gala",
       "start": "2027-02-14",
@@ -5000,6 +5378,29 @@
       "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=90531",
       "source": "England & Wales licensed meets",
       "category": "Club"
+    },
+    {
+      "id": "auburn-2026-27-17",
+      "name": "Last Chance Meet",
+      "start": "2027-02-26",
+      "end": "2027-02-27",
+      "venue": "James E. Martin Aquatic Center, Auburn, AL",
+      "promoter": "Auburn University",
+      "nation": "USA",
+      "region": "USA",
+      "region_key": "usa",
+      "level": "NCAA / Collegiate",
+      "level_keys": [
+        "ncaa-collegiate"
+      ],
+      "course": "SCY",
+      "course_key": "scy",
+      "discipline": "swimming-diving",
+      "license": "",
+      "url": "https://auburntigers.com/sports/swimming-diving/schedule/season/2026-27",
+      "source": "Auburn Swimming & Diving",
+      "category": "NCAA / Collegiate",
+      "club": "Auburn University"
     },
     {
       "id": "licensed-90488",
@@ -5547,6 +5948,29 @@
       "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=90453",
       "source": "England & Wales licensed meets",
       "category": "Gala"
+    },
+    {
+      "id": "auburn-2026-27-18",
+      "name": "NCAA Zone B Diving",
+      "start": "2027-03-03",
+      "end": "2027-03-06",
+      "venue": "Allan Jones Intercollegiate Aquatic Center, Knoxville, TN",
+      "promoter": "Auburn University",
+      "nation": "USA",
+      "region": "USA",
+      "region_key": "usa",
+      "level": "NCAA / Collegiate",
+      "level_keys": [
+        "ncaa-collegiate"
+      ],
+      "course": "Diving",
+      "course_key": "diving",
+      "discipline": "diving",
+      "license": "",
+      "url": "https://auburntigers.com/sports/swimming-diving/schedule/season/2026-27",
+      "source": "Auburn Swimming & Diving",
+      "category": "NCAA / Collegiate",
+      "club": "Auburn University"
     },
     {
       "id": "licensed-90408",
@@ -6671,6 +7095,29 @@
       "category": "Open Meet"
     },
     {
+      "id": "auburn-2026-27-19",
+      "name": "NCAA Women's Championships",
+      "start": "2027-03-17",
+      "end": "2027-03-20",
+      "venue": "Jamail Texas Swim Center, Austin, TX",
+      "promoter": "Auburn University",
+      "nation": "USA",
+      "region": "USA",
+      "region_key": "usa",
+      "level": "NCAA / Collegiate",
+      "level_keys": [
+        "ncaa-collegiate"
+      ],
+      "course": "SCY",
+      "course_key": "scy",
+      "discipline": "swimming-diving",
+      "license": "",
+      "url": "https://auburntigers.com/sports/swimming-diving/schedule/season/2026-27",
+      "source": "Auburn Swimming & Diving",
+      "category": "NCAA / Collegiate",
+      "club": "Auburn University"
+    },
+    {
       "id": "licensed-90384",
       "name": "City of Cambridge SC Spring Open 2027",
       "start": "2027-03-19",
@@ -7203,6 +7650,29 @@
       "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=89623",
       "source": "England & Wales licensed meets",
       "category": "Open Meet"
+    },
+    {
+      "id": "auburn-2026-27-20",
+      "name": "NCAA Men's Championships",
+      "start": "2027-03-24",
+      "end": "2027-03-27",
+      "venue": "Jamail Texas Swim Center, Austin, TX",
+      "promoter": "Auburn University",
+      "nation": "USA",
+      "region": "USA",
+      "region_key": "usa",
+      "level": "NCAA / Collegiate",
+      "level_keys": [
+        "ncaa-collegiate"
+      ],
+      "course": "SCY",
+      "course_key": "scy",
+      "discipline": "swimming-diving",
+      "license": "",
+      "url": "https://auburntigers.com/sports/swimming-diving/schedule/season/2026-27",
+      "source": "Auburn Swimming & Diving",
+      "category": "NCAA / Collegiate",
+      "club": "Auburn University"
     },
     {
       "id": "licensed-90219",
@@ -8099,6 +8569,29 @@
       "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=90021",
       "source": "England & Wales licensed meets",
       "category": "Open Meet"
+    },
+    {
+      "id": "auburn-2026-27-21",
+      "name": "TYR Pro Swim Series",
+      "start": "2027-04-21",
+      "end": "2027-04-24",
+      "venue": "Fort Lauderdale Aquatic Center, Fort Lauderdale, FL",
+      "promoter": "Auburn University",
+      "nation": "USA",
+      "region": "USA",
+      "region_key": "usa",
+      "level": "NCAA / Collegiate",
+      "level_keys": [
+        "ncaa-collegiate"
+      ],
+      "course": "Other",
+      "course_key": "other",
+      "discipline": "swimming-diving",
+      "license": "",
+      "url": "https://auburntigers.com/sports/swimming-diving/schedule/season/2026-27",
+      "source": "Auburn Swimming & Diving",
+      "category": "NCAA / Collegiate",
+      "club": "Auburn University"
     },
     {
       "id": "licensed-89830",
