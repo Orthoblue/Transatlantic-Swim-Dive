@@ -975,6 +975,10 @@ body.results main {
   text-transform: uppercase;
 }
 
+.filter-field[hidden] {
+  display: none !important;
+}
+
 .filters input,
 .filters select {
   width: 100%;
@@ -2076,6 +2080,10 @@ a.podcast-sub-link:focus-visible {
   }
 
   .filters-calendar-gb {
+    grid-template-columns: minmax(11rem, 1.3fr) repeat(4, minmax(7.4rem, 1fr));
+  }
+
+  .filters-calendar-gb.has-region-filter {
     grid-template-columns: minmax(11rem, 1.3fr) repeat(5, minmax(7.4rem, 1fr));
   }
 }

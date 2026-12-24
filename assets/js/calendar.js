@@ -86,9 +86,21 @@
 
   function regionMatch(meet, region) {
     if (!region) return true;
-    if (region === "wales") return meet.nation === "Wales" || meet.region_key === "wales";
-    if (region === "scotland") return meet.nation === "Scotland" || meet.region_key === "scotland";
     return meet.region_key === region;
+  }
+
+  function englandRegionActive() {
+    return calendarKind === "gb" && nationSelect && nationSelect.value === "england";
+  }
+
+  function syncRegionFilter() {
+    if (calendarKind !== "gb" || !regionSelect) return;
+    var field = document.getElementById("calendar-region-field");
+    var show = englandRegionActive();
+    if (!show) regionSelect.value = "";
+    if (field) field.hidden = !show;
+    regionSelect.disabled = !show;
+    if (form) form.classList.toggle("has-region-filter", show);
   }
 
   function provinceMatch(meet, province) {
@@ -127,7 +139,10 @@
   function apply() {
     var q = qInput.value.trim().toLowerCase();
     var nation = nationSelect ? nationSelect.value : "";
-    var region = regionSelect ? regionSelect.value : "";
+    var region = "";
+    if (regionSelect && (calendarKind !== "gb" || nation === "england")) {
+      region = regionSelect.value;
+    }
     var province = provinceSelect ? provinceSelect.value : "";
     var level = levelSelect.value;
     var course = courseSelect.value;
@@ -248,12 +263,19 @@
     var params = new URLSearchParams(window.location.search);
     qInput.value = params.get("q") || "";
     if (nationSelect) nationSelect.value = params.get("nation") || "";
-    if (regionSelect) regionSelect.value = params.get("region") || "";
+    if (regionSelect) {
+      if (calendarKind === "gb" && (!nationSelect || nationSelect.value !== "england")) {
+        regionSelect.value = "";
+      } else {
+        regionSelect.value = params.get("region") || "";
+      }
+    }
     if (provinceSelect) provinceSelect.value = params.get("province") || "";
     levelSelect.value = params.get("level") || "";
     courseSelect.value = params.get("course") || "";
     monthSelect.value = params.get("month") || "";
     showAll.checked = params.get("all") === "1";
+    syncRegionFilter();
   }
 
   function renderSummary() {
@@ -274,7 +296,12 @@
     apply();
   });
   qInput.addEventListener("input", apply);
-  if (nationSelect) nationSelect.addEventListener("change", apply);
+  if (nationSelect) {
+    nationSelect.addEventListener("change", function () {
+      syncRegionFilter();
+      apply();
+    });
+  }
   if (regionSelect) regionSelect.addEventListener("change", apply);
   if (provinceSelect) provinceSelect.addEventListener("change", apply);
   levelSelect.addEventListener("change", apply);
@@ -293,6 +320,7 @@
     courseSelect.value = "";
     monthSelect.value = "";
     showAll.checked = false;
+    syncRegionFilter();
     apply();
   });
 
