@@ -4,8 +4,11 @@
   var form = document.getElementById("cuts-filters");
   if (!form) return;
 
-  var jsonUrl = form.getAttribute("data-json") || "/cuts/standards.json";
+  var indexUrl = form.getAttribute("data-index") || "/cuts/index.json";
+  var baseUrl = form.getAttribute("data-base") || "/cuts/";
   var pillsWrap = document.getElementById("cuts-org-pills");
+  var searchEl = document.getElementById("cuts-search");
+  var levelEl = document.getElementById("cuts-level");
   var meetEl = document.getElementById("cuts-meet");
   var genderEl = document.getElementById("cuts-gender");
   var ageEl = document.getElementById("cuts-age");
@@ -18,25 +21,29 @@
   var countEl = document.getElementById("cuts-count");
   var metaEl = document.getElementById("cuts-meta");
   var resultsEl = document.getElementById("cuts-results");
+  var covStatEl = document.getElementById("cuts-coverage-stat");
+  var covBodyEl = document.getElementById("cuts-coverage-body");
 
-  var DATA = null;
+  var MANIFEST = null;
   var MEETS_BY_ID = {};
+  var CACHE = {}; // meetId -> rows[]
   var activeOrg = "all";
   var expandedMeets = {};
   var INITIAL_ROW_CAP = 80;
+  var AUTO_LOAD_LIMIT = 4;
 
-  var COURSE_LABELS = {
-    LCM: "50m LCM",
-    SCM: "25m SCM",
-    SCY: "25 yd SCY"
-  };
+  var COURSE_LABELS = { LCM: "50m LCM", SCM: "25m SCM", SCY: "25 yd SCY" };
+  var GENDER_LABELS = { F: "Female", M: "Male / Open" };
+  var CANON_EVENTS = [
+    "50 Free", "100 Free", "200 Free", "400 Free", "500 Free", "800 Free", "1500 Free", "1650 Free",
+    "50 Back", "100 Back", "200 Back",
+    "50 Breast", "100 Breast", "200 Breast",
+    "50 Fly", "100 Fly", "200 Fly",
+    "100 IM", "200 IM", "400 IM",
+    "200 Free Relay", "400 Free Relay", "800 Free Relay", "200 Medley Relay", "400 Medley Relay"
+  ];
 
-  var GENDER_LABELS = {
-    F: "Female",
-    M: "Male / Open"
-  };
-
-  function escapeHtml(str) {
+  function esc(str) {
     return String(str == null ? "" : str)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
@@ -77,18 +84,28 @@
   }
 
   function getScopedMeets() {
-    if (!DATA) return [];
-    return DATA.meets.filter(function (m) {
-      return activeOrg === "all" || m.org === activeOrg;
+    if (!MANIFEST) return [];
+    var q = searchEl.value.trim().toLowerCase();
+    var lvl = levelEl.value;
+    var crs = courseEl.value;
+    return MANIFEST.meets.filter(function (m) {
+      if (activeOrg !== "all" && m.org !== activeOrg) return false;
+      if (lvl !== "all" && m.level !== lvl) return false;
+      if (crs !== "all" && m.courses.indexOf(crs) === -1) return false;
+      if (q) {
+        var hay = (m.name + " " + m.short_name + " " + m.org + " " + (m.region || "") + " " + m.level + " " + m.season).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
     });
   }
 
   function populateMeetOptions() {
     var prev = meetEl.value;
     var scoped = getScopedMeets();
-    var html = '<option value="all">All competitions (' + scoped.length + ')</option>';
+    var html = '<option value="all">All matching competitions (' + scoped.length + ')</option>';
     scoped.forEach(function (m) {
-      html += '<option value="' + escapeHtml(m.id) + '">' + escapeHtml(m.short_name) + " · " + escapeHtml(m.level) + "</option>";
+      html += '<option value="' + esc(m.id) + '">' + esc(m.short_name) + " · " + esc(m.level) + "</option>";
     });
     meetEl.innerHTML = html;
     if (scoped.some(function (m) { return m.id === prev; })) {
@@ -108,91 +125,112 @@
     var ages = [];
     scoped.forEach(function (m) {
       (m.age_groups || []).forEach(function (a) {
-        if (!seen[a]) {
-          seen[a] = true;
-          ages.push(a);
-        }
+        if (!seen[a]) { seen[a] = true; ages.push(a); }
       });
     });
     var html = '<option value="all">All age groups</option>';
     ages.forEach(function (a) {
-      html += '<option value="' + escapeHtml(a) + '">' + escapeHtml(a) + "</option>";
+      html += '<option value="' + esc(a) + '">' + esc(a) + "</option>";
     });
     ageEl.innerHTML = html;
-    if (ages.indexOf(prev) !== -1) {
-      ageEl.value = prev;
-    } else {
-      ageEl.value = "all";
-    }
+    ageEl.value = ages.indexOf(prev) !== -1 ? prev : "all";
   }
 
   function populateEventOptions() {
     var prev = eventEl.value;
-    var selectedMeet = meetEl.value;
-    var seen = {};
-    var events = [];
-    DATA.rows.forEach(function (r) {
-      if (activeOrg !== "all" && r.org !== activeOrg) return;
-      if (selectedMeet !== "all" && r.meet !== selectedMeet) return;
-      if (!seen[r.event]) {
-        seen[r.event] = r.event_order;
-        events.push({ name: r.event, order: r.event_order });
-      }
-    });
-    events.sort(function (a, b) { return a.order - b.order; });
     var html = '<option value="all">All events</option>';
-    events.forEach(function (e) {
-      html += '<option value="' + escapeHtml(e.name) + '">' + escapeHtml(e.name) + "</option>";
+    CANON_EVENTS.forEach(function (e) {
+      html += '<option value="' + esc(e) + '">' + esc(e) + "</option>";
     });
     eventEl.innerHTML = html;
-    if (events.some(function (e) { return e.name === prev; })) {
-      eventEl.value = prev;
-    } else {
-      eventEl.value = "all";
-    }
+    eventEl.value = CANON_EVENTS.indexOf(prev) !== -1 ? prev : "all";
+  }
+
+  function loadMeetRows(m) {
+    if (!m.data_file) return Promise.resolve([]);
+    if (CACHE[m.id]) return Promise.resolve(CACHE[m.id]);
+    return fetch(baseUrl + m.data_file)
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (payload) {
+        CACHE[m.id] = payload.rows || [];
+        return CACHE[m.id];
+      });
   }
 
   function evaluatePb(row, pbSec, pbCourse) {
     if (pbSec == null) return null;
     if (row.course !== pbCourse) {
-      return {
-        cls: "cuts-pb-mismatch",
-        label: "Convert from " + pbCourse,
-        detail: ""
-      };
+      return { cls: "cuts-pb-mismatch", label: "Convert from " + pbCourse, detail: "" };
     }
     var qtSec = row.qt ? parseTimeSec(row.qt) : null;
     var ctSec = row.ct ? parseTimeSec(row.ct) : null;
-
     if (qtSec != null && pbSec <= qtSec) {
-      return {
-        cls: "cuts-pb-qual",
-        label: "Under " + (row.qt_label || "QT"),
-        detail: fmtDiff(pbSec - qtSec)
-      };
+      return { cls: "cuts-pb-qual", label: "Under " + (row.qt_label || "QT"), detail: fmtDiff(pbSec - qtSec) };
     }
     if (ctSec != null && pbSec <= ctSec) {
       var detail = fmtDiff(pbSec - ctSec);
       if (qtSec != null) detail += " · " + fmtDiff(pbSec - qtSec) + " to QT";
-      return {
-        cls: "cuts-pb-cons",
-        label: "Under " + (row.ct_label || "CT"),
-        detail: detail
-      };
+      return { cls: "cuts-pb-cons", label: "Under " + (row.ct_label || "CT"), detail: detail };
     }
     var targetSec = ctSec != null ? ctSec : qtSec;
     if (targetSec != null) {
-      return {
-        cls: "cuts-pb-chase",
-        label: "Chasing",
-        detail: fmtDiff(pbSec - targetSec)
-      };
+      return { cls: "cuts-pb-chase", label: "Chasing", detail: fmtDiff(pbSec - targetSec) };
     }
     return null;
   }
 
+  function renderMeetHeader(m) {
+    var coursesBadges = m.courses
+      .map(function (c) { return '<span class="cuts-badge cuts-badge-course">' + esc(COURSE_LABELS[c] || c) + "</span>"; })
+      .join("");
+    return (
+      '<header class="cuts-meet-head">' +
+      '<div class="cuts-meet-titles">' +
+      '<p class="cuts-meet-org">' + esc(m.org_label) + " · " + esc(m.level) + (m.region ? " · " + esc(m.region) : "") + "</p>" +
+      "<h2>" + esc(m.name) + "</h2>" +
+      "</div>" +
+      '<div class="cuts-meet-badges"><span class="cuts-badge cuts-badge-season">' + esc(m.season) + "</span>" + coursesBadges + "</div>" +
+      "</header>" +
+      '<div class="cuts-meet-meta">' +
+      (m.window ? '<p class="cuts-meet-window"><strong>Qualifying window:</strong> ' + esc(m.window) + "</p>" : "") +
+      (m.notes ? '<p class="cuts-meet-notes">' + esc(m.notes) + "</p>" : "") +
+      '<p class="cuts-meet-source"><a href="' + esc(m.source_url) + '" target="_blank" rel="noopener noreferrer">' + esc(m.source_label) + ' <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>' +
+      "</div>"
+    );
+  }
+
+  function renderDirectoryCards(scopedMeets) {
+    var totalRows = scopedMeets.reduce(function (acc, m) { return acc + (m.row_count || 0); }, 0);
+    countEl.textContent =
+      scopedMeets.length +
+      " official competitions (" +
+      totalRows.toLocaleString() +
+      " verified standards) — pick a competition or search by county/region";
+    metaEl.textContent = "Data loads on demand for fast browsing";
+
+    var out = ['<div class="cuts-meet-grid">'];
+    scopedMeets.forEach(function (m) {
+      var courses = m.courses.map(function (c) { return '<span class="cuts-badge cuts-badge-course">' + esc(c) + "</span>"; }).join("");
+      var actionLabel = m.qualification_mode === "invite_only" ? "View invite window" : "View " + m.row_count + " standards";
+      out.push('<article class="cuts-dir-card">');
+      out.push('<p class="cuts-meet-org">' + esc(m.org_label) + " · " + esc(m.level) + (m.region ? " · " + esc(m.region) : "") + "</p>");
+      out.push("<h3>" + esc(m.short_name) + "</h3>");
+      out.push('<div class="cuts-meet-badges"><span class="cuts-badge cuts-badge-season">' + esc(m.season) + "</span>" + courses + "</div>");
+      out.push('<div class="cuts-dir-actions"><button class="button button-quiet cuts-open-meet" type="button" data-open-meet="' + esc(m.id) + '">' + esc(actionLabel) + "</button></div>");
+      out.push("</article>");
+    });
+    out.push("</div>");
+    resultsEl.innerHTML = out.join("");
+  }
+
+  var renderToken = 0;
+
   function render() {
-    if (!DATA) return;
+    if (!MANIFEST) return;
+    var myToken = ++renderToken;
 
     var selectedMeet = meetEl.value;
     var selectedGender = genderEl.value;
@@ -213,188 +251,184 @@
     var showPbCol = pbSec != null;
 
     var scopedMeets = getScopedMeets().filter(function (m) {
-      if (selectedMeet !== "all" && m.id !== selectedMeet) return false;
-      if (selectedCourse !== "all" && m.courses.indexOf(selectedCourse) === -1) return false;
-      return true;
+      return selectedMeet === "all" || m.id === selectedMeet;
     });
 
-    var rowsByMeet = {};
-    scopedMeets.forEach(function (m) { rowsByMeet[m.id] = []; });
-
-    var totalMatchedRows = 0;
-    DATA.rows.forEach(function (r) {
-      if (!rowsByMeet[r.meet]) return;
-      if (selectedGender !== "all" && r.gender !== selectedGender) return;
-      if (selectedAge !== "all" && r.age !== selectedAge) return;
-      if (selectedCourse !== "all" && r.course !== selectedCourse) return;
-      if (selectedEvent !== "all" && r.event !== selectedEvent) return;
-      rowsByMeet[r.meet].push(r);
-      totalMatchedRows++;
-    });
-
-    var visibleMeets = scopedMeets.filter(function (m) {
-      if (m.qualification_mode === "invite_only") {
-        // Show invite-only card unless user explicitly narrowed to another meet
-        return selectedMeet === "all" || selectedMeet === m.id;
-      }
-      return rowsByMeet[m.id].length > 0;
-    });
-
-    var standardsMeetCount = visibleMeets.filter(function (m) { return m.qualification_mode === "standards"; }).length;
-    var inviteMeetCount = visibleMeets.filter(function (m) { return m.qualification_mode === "invite_only"; }).length;
-
-    countEl.textContent =
-      "Showing " +
-      totalMatchedRows.toLocaleString() +
-      " official standard" +
-      (totalMatchedRows === 1 ? "" : "s") +
-      " across " +
-      visibleMeets.length +
-      " competition" +
-      (visibleMeets.length === 1 ? "" : "s");
-
-    var metaParts = [];
-    if (inviteMeetCount > 0) metaParts.push("Includes Aquatics GB / Home Nation Summer invite-only window");
-    if (showPbCol && selectedEvent === "all") {
-      metaParts.push("Tip: choose a specific Event above for focused PB comparisons");
-    }
-    metaEl.textContent = metaParts.join(" · ");
-
-    if (visibleMeets.length === 0) {
-      resultsEl.innerHTML =
-        '<div class="cuts-empty"><p>No qualifying standards match the current filters.</p><p>Try broadening the age group, course, or event filter.</p></div>';
+    if (scopedMeets.length === 0) {
+      countEl.textContent = "Showing 0 competitions";
+      metaEl.textContent = "";
+      resultsEl.innerHTML = '<div class="cuts-empty"><p>No competitions match the current filters.</p><p>Try clearing the search box or resetting filters.</p></div>';
       return;
     }
 
-    var out = [];
-    visibleMeets.forEach(function (m) {
-      var coursesBadges = m.courses
-        .map(function (c) { return '<span class="cuts-badge cuts-badge-course">' + escapeHtml(COURSE_LABELS[c] || c) + "</span>"; })
-        .join("");
+    // If > AUTO_LOAD_LIMIT meets and user hasn't picked a single meet or specific event/PB, show fast Directory Cards!
+    var shouldDirectory = selectedMeet === "all" && scopedMeets.length > AUTO_LOAD_LIMIT && selectedEvent === "all" && !showPbCol;
+    if (shouldDirectory) {
+      renderDirectoryCards(scopedMeets);
+      return;
+    }
 
-      out.push('<article class="cuts-meet-card" id="meet-' + escapeHtml(m.id) + '">');
-      out.push('<header class="cuts-meet-head">');
-      out.push('<div class="cuts-meet-titles">');
-      out.push('<p class="cuts-meet-org">' + escapeHtml(m.org_label) + " · " + escapeHtml(m.level) + "</p>");
-      out.push("<h2>" + escapeHtml(m.name) + "</h2>");
-      out.push("</div>");
-      out.push('<div class="cuts-meet-badges">');
-      out.push('<span class="cuts-badge cuts-badge-season">' + escapeHtml(m.season) + "</span>");
-      out.push(coursesBadges);
-      out.push("</div>");
-      out.push("</header>");
+    countEl.textContent = "Loading standards for " + scopedMeets.length + " competition" + (scopedMeets.length === 1 ? "" : "s") + "…";
+    metaEl.textContent = "";
 
-      out.push('<div class="cuts-meet-meta">');
-      if (m.window) {
-        out.push('<p class="cuts-meet-window"><strong>Qualifying window:</strong> ' + escapeHtml(m.window) + "</p>");
-      }
-      if (m.notes) {
-        out.push('<p class="cuts-meet-notes">' + escapeHtml(m.notes) + "</p>");
-      }
-      out.push(
-        '<p class="cuts-meet-source"><a href="' +
-          escapeHtml(m.source_url) +
-          '" target="_blank" rel="noopener noreferrer">' +
-          escapeHtml(m.source_label) +
-          ' <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>'
-      );
-      out.push("</div>");
+    Promise.all(scopedMeets.map(loadMeetRows))
+      .then(function (allRowSets) {
+        if (myToken !== renderToken) return;
 
-      if (m.qualification_mode === "invite_only") {
-        out.push('<div class="cuts-invite-box">');
-        out.push('<p class="cuts-invite-title">Invite-Only by National Rankings (No Fixed Qualifying Times)</p>');
-        out.push(
-          "<p>Swimmers qualify via the British Rankings list compiled during the official <strong>5 March – 9 May 2027</strong> window. The top ranked GB swimmers per age group and event receive invitations to the <strong>Aquatics GB Next Gen Championships</strong> (17–23 July 2027, Ponds Forge), followed by the next ranked swimmers per Home Nation for the <strong>Swim England, Scottish Swimming and Swim Wales Summer Meets</strong>.</p>"
-        );
-        out.push("</div>");
-        out.push("</article>");
-        return;
-      }
+        var rowsByMeet = {};
+        var totalMatchedRows = 0;
+        scopedMeets.forEach(function (m, idx) {
+          var filtered = allRowSets[idx].filter(function (r) {
+            if (selectedGender !== "all" && r.gender !== selectedGender) return false;
+            if (selectedAge !== "all" && r.age !== selectedAge) return false;
+            if (selectedCourse !== "all" && r.course !== selectedCourse) return false;
+            if (selectedEvent !== "all" && r.event !== selectedEvent) return false;
+            return true;
+          });
+          rowsByMeet[m.id] = filtered;
+          totalMatchedRows += filtered.length;
+        });
 
-      var mRows = rowsByMeet[m.id].slice();
-      mRows.sort(function (a, b) {
-        if (a.event_order !== b.event_order) return a.event_order - b.event_order;
-        if (a.gender !== b.gender) return a.gender.localeCompare(b.gender);
-        if (a.course !== b.course) return a.course.localeCompare(b.course);
-        return a.age.localeCompare(b.age, undefined, { numeric: true });
-      });
+        var visibleMeets = scopedMeets.filter(function (m) {
+          if (m.qualification_mode === "invite_only") return selectedMeet === "all" || selectedMeet === m.id;
+          return rowsByMeet[m.id].length > 0;
+        });
 
-      var isExpanded = !!expandedMeets[m.id] || selectedMeet !== "all" || selectedEvent !== "all" || selectedAge !== "all";
-      var displayRows = isExpanded ? mRows : mRows.slice(0, INITIAL_ROW_CAP);
+        countEl.textContent =
+          "Showing " + totalMatchedRows.toLocaleString() + " official standard" + (totalMatchedRows === 1 ? "" : "s") +
+          " across " + visibleMeets.length + " competition" + (visibleMeets.length === 1 ? "" : "s");
+        metaEl.textContent = showPbCol && selectedEvent === "all" ? "Tip: choose a specific Event for focused PB comparisons" : "";
 
-      var hasQt = mRows.some(function (r) { return r.qt != null; });
-      var hasCt = mRows.some(function (r) { return r.ct != null; });
-
-      out.push('<div class="cuts-table-wrap">');
-      out.push('<table class="cuts-table">');
-      out.push("<thead><tr>");
-      out.push('<th scope="col">Event</th>');
-      out.push('<th scope="col">Category</th>');
-      out.push('<th scope="col">Age</th>');
-      out.push('<th scope="col">Course</th>');
-      if (hasQt) out.push('<th scope="col" class="num">Qualifying</th>');
-      if (hasCt) out.push('<th scope="col" class="num">Consideration</th>');
-      if (showPbCol) out.push('<th scope="col">vs Your PB</th>');
-      out.push("</tr></thead><tbody>");
-
-      displayRows.forEach(function (r) {
-        var pbEval = showPbCol ? evaluatePb(r, pbSec, pbCourse) : null;
-        var rowCls = pbEval ? ' class="row-' + pbEval.cls + '"' : "";
-        out.push("<tr" + rowCls + ">");
-        out.push('<td class="cuts-ev">' + escapeHtml(r.event) + "</td>");
-        out.push("<td>" + escapeHtml(GENDER_LABELS[r.gender] || r.gender) + "</td>");
-        out.push("<td>" + escapeHtml(r.age) + "</td>");
-        out.push('<td><span class="cuts-course-tag">' + escapeHtml(r.course) + "</span></td>");
-        if (hasQt) {
-          out.push('<td class="num cuts-time">' + (r.qt ? escapeHtml(r.qt) : '<span class="cuts-dash">—</span>') + "</td>");
+        if (visibleMeets.length === 0) {
+          resultsEl.innerHTML = '<div class="cuts-empty"><p>No qualifying standards match the current filters.</p><p>Try broadening the age group, course, or event filter.</p></div>';
+          return;
         }
-        if (hasCt) {
-          out.push('<td class="num cuts-time">' + (r.ct ? escapeHtml(r.ct) : '<span class="cuts-dash">—</span>') + "</td>");
-        }
-        if (showPbCol) {
-          if (pbEval) {
-            out.push(
-              '<td><span class="cuts-pb-pill ' +
-                pbEval.cls +
-                '">' +
-                escapeHtml(pbEval.label) +
-                (pbEval.detail ? " <strong>" + escapeHtml(pbEval.detail) + "</strong>" : "") +
-                "</span></td>"
-            );
-          } else {
-            out.push("<td>—</td>");
+
+        var out = [];
+        visibleMeets.forEach(function (m) {
+          out.push('<article class="cuts-meet-card" id="meet-' + esc(m.id) + '">');
+          out.push(renderMeetHeader(m));
+
+          if (m.qualification_mode === "invite_only") {
+            out.push('<div class="cuts-invite-box">');
+            out.push('<p class="cuts-invite-title">Invite-Only by National Rankings (No Fixed Qualifying Times)</p>');
+            out.push("<p>Swimmers qualify via the British Rankings list compiled during the official <strong>5 March – 9 May 2027</strong> window. Top ranked GB swimmers per age group and event receive invitations to the <strong>Aquatics GB Next Gen Championships</strong> (17–23 July 2027, Ponds Forge), followed by Home Nation Summer Meets.</p>");
+            out.push("</div></article>");
+            return;
           }
-        }
-        out.push("</tr>");
+
+          var mRows = rowsByMeet[m.id].slice();
+          mRows.sort(function (a, b) {
+            if (a.event_order !== b.event_order) return a.event_order - b.event_order;
+            if (a.gender !== b.gender) return a.gender.localeCompare(b.gender);
+            if (a.course !== b.course) return a.course.localeCompare(b.course);
+            return a.age.localeCompare(b.age, undefined, { numeric: true });
+          });
+
+          var isExpanded = !!expandedMeets[m.id] || selectedMeet !== "all" || selectedEvent !== "all" || selectedAge !== "all";
+          var displayRows = isExpanded ? mRows : mRows.slice(0, INITIAL_ROW_CAP);
+          var hasQt = mRows.some(function (r) { return r.qt != null; });
+          var hasCt = mRows.some(function (r) { return r.ct != null; });
+
+          out.push('<div class="cuts-table-wrap"><table class="cuts-table"><thead><tr>');
+          out.push('<th scope="col">Event</th><th scope="col">Category</th><th scope="col">Age</th><th scope="col">Course</th>');
+          if (hasQt) out.push('<th scope="col" class="num">Qualifying</th>');
+          if (hasCt) out.push('<th scope="col" class="num">Consideration</th>');
+          if (showPbCol) out.push('<th scope="col">vs Your PB</th>');
+          out.push("</tr></thead><tbody>");
+
+          displayRows.forEach(function (r) {
+            var pbEval = showPbCol ? evaluatePb(r, pbSec, pbCourse) : null;
+            var rowCls = pbEval ? ' class="row-' + pbEval.cls + '"' : "";
+            out.push("<tr" + rowCls + ">");
+            out.push('<td class="cuts-ev">' + esc(r.event) + "</td>");
+            out.push("<td>" + esc(GENDER_LABELS[r.gender] || r.gender) + "</td>");
+            out.push("<td>" + esc(r.age) + "</td>");
+            out.push('<td><span class="cuts-course-tag">' + esc(r.course) + "</span></td>");
+            if (hasQt) out.push('<td class="num cuts-time">' + (r.qt ? esc(r.qt) : '<span class="cuts-dash">—</span>') + "</td>");
+            if (hasCt) out.push('<td class="num cuts-time">' + (r.ct ? esc(r.ct) : '<span class="cuts-dash">—</span>') + "</td>");
+            if (showPbCol) {
+              out.push(pbEval
+                ? '<td><span class="cuts-pb-pill ' + pbEval.cls + '">' + esc(pbEval.label) + (pbEval.detail ? " <strong>" + esc(pbEval.detail) + "</strong>" : "") + "</span></td>"
+                : "<td>—</td>");
+            }
+            out.push("</tr>");
+          });
+
+          out.push("</tbody></table></div>");
+          if (!isExpanded && mRows.length > INITIAL_ROW_CAP) {
+            out.push('<div class="cuts-more-wrap"><button class="button button-quiet cuts-more-btn" type="button" data-expand-meet="' + esc(m.id) + '">Show all ' + mRows.length + " standards for " + esc(m.short_name) + "</button></div>");
+          }
+          out.push("</article>");
+        });
+
+        resultsEl.innerHTML = out.join("");
+      })
+      .catch(function (err) {
+        if (myToken !== renderToken) return;
+        errorEl.textContent = "Could not load competition standards (" + err.message + ").";
       });
-
-      out.push("</tbody></table></div>");
-
-      if (!isExpanded && mRows.length > INITIAL_ROW_CAP) {
-        out.push(
-          '<div class="cuts-more-wrap"><button class="button button-quiet cuts-more-btn" type="button" data-expand-meet="' +
-            escapeHtml(m.id) +
-            '">Show all ' +
-            mRows.length +
-            " standards for " +
-            escapeHtml(m.short_name) +
-            "</button></div>"
-        );
-      }
-
-      out.push("</article>");
-    });
-
-    resultsEl.innerHTML = out.join("");
   }
 
-  // Sync PB course selector when user changes the main course filter
-  courseEl.addEventListener("change", function () {
-    if (courseEl.value !== "all") {
-      pbCourseEl.value = courseEl.value;
-    }
+  function renderCoverageDirectory() {
+    if (!MANIFEST || !MANIFEST.coverage) return;
+    var cov = MANIFEST.coverage;
+    var liveCount = cov.filter(function (c) { return c.status === "live"; }).length;
+    covStatEl.textContent = liveCount + " live in finder · " + (cov.length - liveCount) + " official links";
+
+    var groups = [];
+    var byGroup = {};
+    cov.forEach(function (item) {
+      if (!byGroup[item.group]) { byGroup[item.group] = []; groups.push(item.group); }
+      byGroup[item.group].push(item);
+    });
+
+    var html = [];
+    groups.forEach(function (gName) {
+      html.push('<div class="cuts-cov-group"><h3>' + esc(gName) + '</h3><ul class="cuts-cov-list">');
+      byGroup[gName].forEach(function (item) {
+        if (item.status === "live") {
+          html.push(
+            '<li class="cuts-cov-item is-live">' +
+            '<span class="cuts-cov-name">' + esc(item.name) + '</span>' +
+            '<span class="cuts-cov-meta">' + esc(item.season || "") + '</span>' +
+            '<button class="cuts-cov-jump" type="button" data-open-meet="' + esc(item.meet_id) + '">Live in Finder</button>' +
+            "</li>"
+          );
+        } else {
+          html.push(
+            '<li class="cuts-cov-item is-link">' +
+            '<span class="cuts-cov-name">' + esc(item.name) + '</span>' +
+            '<span class="cuts-cov-meta">' + esc(item.note || "Official site") + '</span>' +
+            '<a class="cuts-cov-ext" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">Official site ↗</a>' +
+            "</li>"
+          );
+        }
+      });
+      html.push("</ul></div>");
+    });
+    covBodyEl.innerHTML = html.join("");
+  }
+
+  function openMeetById(meetId) {
+    var m = MEETS_BY_ID[meetId];
+    if (!m) return;
+    activeOrg = "all";
+    Array.prototype.forEach.call(pillsWrap.querySelectorAll("button[data-org]"), function (b) {
+      var on = b.getAttribute("data-org") === "all";
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    searchEl.value = "";
+    levelEl.value = "all";
+    courseEl.value = "all";
+    populateMeetOptions();
+    meetEl.value = meetId;
+    populateAgeOptions();
+    if (m.courses.length === 1) pbCourseEl.value = m.courses[0];
     render();
-  });
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
   pillsWrap.addEventListener("click", function (ev) {
     var btn = ev.target.closest("button[data-org]");
@@ -407,17 +441,32 @@
     });
     populateMeetOptions();
     populateAgeOptions();
-    populateEventOptions();
+    render();
+  });
+
+  searchEl.addEventListener("input", function () {
+    populateMeetOptions();
+    populateAgeOptions();
+    render();
+  });
+
+  levelEl.addEventListener("change", function () {
+    populateMeetOptions();
+    populateAgeOptions();
     render();
   });
 
   meetEl.addEventListener("change", function () {
     populateAgeOptions();
-    populateEventOptions();
     var m = MEETS_BY_ID[meetEl.value];
-    if (m && m.courses.length === 1) {
-      pbCourseEl.value = m.courses[0];
-    }
+    if (m && m.courses.length === 1) pbCourseEl.value = m.courses[0];
+    render();
+  });
+
+  courseEl.addEventListener("change", function () {
+    if (courseEl.value !== "all") pbCourseEl.value = courseEl.value;
+    populateMeetOptions();
+    populateAgeOptions();
     render();
   });
 
@@ -428,10 +477,15 @@
   pbCourseEl.addEventListener("change", render);
 
   resultsEl.addEventListener("click", function (ev) {
-    var btn = ev.target.closest("button[data-expand-meet]");
-    if (!btn) return;
-    expandedMeets[btn.getAttribute("data-expand-meet")] = true;
-    render();
+    var openBtn = ev.target.closest("button[data-open-meet]");
+    if (openBtn) { openMeetById(openBtn.getAttribute("data-open-meet")); return; }
+    var expBtn = ev.target.closest("button[data-expand-meet]");
+    if (expBtn) { expandedMeets[expBtn.getAttribute("data-expand-meet")] = true; render(); }
+  });
+
+  covBodyEl.addEventListener("click", function (ev) {
+    var openBtn = ev.target.closest("button[data-open-meet]");
+    if (openBtn) openMeetById(openBtn.getAttribute("data-open-meet"));
   });
 
   resetBtn.addEventListener("click", function () {
@@ -442,6 +496,8 @@
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
+    searchEl.value = "";
+    levelEl.value = "all";
     meetEl.value = "all";
     genderEl.value = "all";
     ageEl.value = "all";
@@ -451,25 +507,25 @@
     pbCourseEl.value = "LCM";
     populateMeetOptions();
     populateAgeOptions();
-    populateEventOptions();
     render();
   });
 
-  fetch(jsonUrl)
+  fetch(indexUrl)
     .then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     })
-    .then(function (data) {
-      DATA = data;
-      data.meets.forEach(function (m) { MEETS_BY_ID[m.id] = m; });
+    .then(function (manifest) {
+      MANIFEST = manifest;
+      manifest.meets.forEach(function (m) { MEETS_BY_ID[m.id] = m; });
       populateMeetOptions();
       populateAgeOptions();
       populateEventOptions();
+      renderCoverageDirectory();
       render();
     })
     .catch(function (err) {
-      countEl.textContent = "Could not load qualifying standards.";
-      errorEl.textContent = "Failed to fetch standards data (" + err.message + ").";
+      countEl.textContent = "Could not load qualifying standards directory.";
+      errorEl.textContent = "Failed to fetch standards index (" + err.message + ").";
     });
 })();

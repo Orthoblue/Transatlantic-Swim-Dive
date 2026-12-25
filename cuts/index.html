@@ -3,28 +3,46 @@ layout: default
 title: Qualifying Times & Cuts Finder
 permalink: /cuts/
 body_class: cuts
-description: Filter official 2026–27 swimming qualifying and consideration times for NCAA Division I, Aquatics GB, Swim England (national, regional and county) and Swim Ireland, and compare against your personal best.
+description: Search 7,200+ official qualifying and consideration times across Swim England (national, regional and county), Aquatics GB, Swim Wales, Scottish Swimming, Swim Ireland and NCAA Division I — and compare against your personal best.
 ---
 <header class="page-head cuts-head">
   <p class="eyebrow">Tools</p>
   <h1>Qualifying Times &amp; Cuts Finder</h1>
-  <p class="lede">Search official qualifying and consideration standards across NCAA Division I, Aquatics GB, Swim England and Swim Ireland by competition, category, age group, pool length and event — or enter your personal best to see which cuts you are under.</p>
+  <p class="lede">Search official UK, Irish and NCAA qualifying and consideration standards by governing body, competition level, county or region, category, age group, pool length and event — or compare your own personal best.</p>
 </header>
 
 <section class="cuts-org-tabs" aria-label="Filter by governing body">
   <div class="cuts-pills" id="cuts-org-pills" role="tablist">
     <button class="cuts-pill is-active" type="button" role="tab" aria-selected="true" data-org="all">All</button>
-    <button class="cuts-pill" type="button" role="tab" aria-selected="false" data-org="NCAA">NCAA DI</button>
-    <button class="cuts-pill" type="button" role="tab" aria-selected="false" data-org="Aquatics GB">Aquatics GB / British Summer</button>
     <button class="cuts-pill" type="button" role="tab" aria-selected="false" data-org="Swim England">Swim England</button>
+    <button class="cuts-pill" type="button" role="tab" aria-selected="false" data-org="Aquatics GB">Aquatics GB</button>
+    <button class="cuts-pill" type="button" role="tab" aria-selected="false" data-org="Swim Wales">Swim Wales</button>
+    <button class="cuts-pill" type="button" role="tab" aria-selected="false" data-org="Scottish Swimming">Scottish Swimming</button>
     <button class="cuts-pill" type="button" role="tab" aria-selected="false" data-org="Swim Ireland">Swim Ireland</button>
+    <button class="cuts-pill" type="button" role="tab" aria-selected="false" data-org="NCAA">NCAA DI</button>
   </div>
 </section>
 
 <section class="cuts-panel" aria-labelledby="cuts-filter-heading">
   <h2 id="cuts-filter-heading" class="sr-only">Filter qualifying times</h2>
-  <form class="cuts-filters" id="cuts-filters" data-json="{{ '/cuts/standards.json' | relative_url }}" novalidate>
-    <div class="cuts-field cuts-field-wide">
+  <form class="cuts-filters cuts-filters-uk" id="cuts-filters" data-index="{{ '/cuts/index.json' | relative_url }}" data-base="{{ '/cuts/' | relative_url }}" novalidate>
+    <div class="cuts-field cuts-field-search">
+      <label for="cuts-search">Search competition / county</label>
+      <input id="cuts-search" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. Devon, Kent, East Midlands, Wales…">
+    </div>
+
+    <div class="cuts-field">
+      <label for="cuts-level">Level</label>
+      <select id="cuts-level" name="level">
+        <option value="all">All levels</option>
+        <option value="National">National</option>
+        <option value="Regional">Regional / District</option>
+        <option value="County">County</option>
+        <option value="Collegiate">Collegiate (NCAA)</option>
+      </select>
+    </div>
+
+    <div class="cuts-field cuts-field-meet">
       <label for="cuts-meet">Competition</label>
       <select id="cuts-meet" name="meet">
         <option value="all">All competitions</option>
@@ -82,21 +100,29 @@ description: Filter official 2026–27 swimming qualifying and consideration tim
       </div>
     </div>
 
-    <p class="cuts-pb-hint" id="cuts-pb-hint">Select an event and enter your PB in the matching pool length to highlight cuts you are under. Need to convert from another pool length? <a href="{{ '/converter/' | relative_url }}">Use the Swim Time Converter</a>.</p>
+    <p class="cuts-pb-hint" id="cuts-pb-hint">Choose a competition or search by county/region to load its official standards instantly. Need to convert your PB from another pool length? <a href="{{ '/converter/' | relative_url }}">Use the Swim Time Converter</a>.</p>
     <p class="cuts-error" id="cuts-error" role="alert"></p>
   </form>
 </section>
 
 <section class="cuts-summary" aria-live="polite">
-  <p class="cuts-summary-count" id="cuts-count">Loading official qualifying standards…</p>
+  <p class="cuts-summary-count" id="cuts-count">Loading official qualifying standards directory…</p>
   <p class="cuts-summary-meta" id="cuts-meta"></p>
 </section>
 
 <section class="cuts-results" id="cuts-results" aria-live="polite"></section>
 
+<details class="cuts-coverage" id="cuts-coverage">
+  <summary class="cuts-coverage-summary">
+    <span class="cuts-coverage-title">UK Coverage &amp; Official Links Directory</span>
+    <span class="cuts-coverage-stat" id="cuts-coverage-stat">Loading directory…</span>
+  </summary>
+  <div class="cuts-coverage-body" id="cuts-coverage-body"></div>
+</details>
+
 <section class="cuts-disclaimer" aria-labelledby="cuts-disclaimer-title">
   <h2 id="cuts-disclaimer-title">About these standards</h2>
-  <p>Every qualifying and consideration time on this page is taken directly from the linked official governing-body document. Always check the official meet conditions for entry windows, licensed meet levels, Hy-Tek conversion rules and age-on-day dates before submitting entries.</p>
+  <p>Every qualifying and consideration time on this page is extracted verbatim from the linked official governing-body document. Always verify entry windows, licensed meet levels, conversion rules and age-on-day dates in the official meet conditions before submitting entries.</p>
   <p>Swimming in a different pool length than the standard you are targeting? <a href="{{ '/converter/' | relative_url }}">Convert between SCY, SCM and LCM on our Swim Time Converter</a>.</p>
 </section>
 
