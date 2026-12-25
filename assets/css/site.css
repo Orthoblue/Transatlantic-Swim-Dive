@@ -919,17 +919,105 @@ body.results main {
   html {
     scroll-behavior: auto;
   }
+
+  .story-tags-chevron {
+    transition: none;
+  }
+}
+
+.story-tags-menu {
+  margin: 0.7rem 0 0;
+}
+
+.recap-head .story-tags-menu {
+  margin-top: 0.9rem;
+}
+
+.story-tags-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.15rem;
+  padding: 0.15rem 0.7rem 0.15rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.story-tags-summary::-webkit-details-marker {
+  display: none;
+}
+
+.story-tags-summary::marker {
+  content: "";
+}
+
+.story-tags-summary:hover,
+.story-tags-summary:focus-visible {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.story-tags-chevron {
+  width: 0.42rem;
+  height: 0.42rem;
+  margin-top: -0.12rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+}
+
+.story-tags-menu[open] > .story-tags-summary {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: var(--blue-soft);
+}
+
+.story-tags-menu[open] > .story-tags-summary .story-tags-chevron {
+  margin-top: 0.12rem;
+  transform: rotate(-135deg);
+}
+
+.story-tags-panel {
+  margin: 0.55rem 0 0;
+  padding: 0.7rem 0.8rem 0.8rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.story-tags-label {
+  margin: 0.55rem 0 0.3rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.story-tags-label:first-child {
+  margin-top: 0;
 }
 
 .story-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  margin: 0.75rem 0 0;
+  margin: 0;
 }
 
-.recap-head .story-tags {
-  margin-top: 0.9rem;
+.story-tags + .story-tags-label {
+  margin-top: 0.7rem;
 }
 
 .tag {
@@ -1054,6 +1142,18 @@ body.results main {
   .nav-button,
   .comments {
     display: none !important;
+  }
+
+  .story-tags-summary {
+    display: none !important;
+  }
+
+  .story-tags-panel {
+    display: block !important;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
   }
 
   body {
