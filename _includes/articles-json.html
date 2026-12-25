@@ -1,14 +1,18 @@
 [
 {%- for article in articles -%}
 {%- include article-fields.html item=article -%}
+{%- include article-category.html -%}
 {
   "slug": {{ field_slug | jsonify }},
   "title": {{ field_title | jsonify }},
   "url": {{ article.url | relative_url | jsonify }},
   "date": {{ field_date | jsonify }},
+  "month": {{ field_month | jsonify }},
   "meet": {{ field_meet | jsonify }},
   "location": {{ field_location | jsonify }},
   "region": {{ field_regions | jsonify }},
+  "category": {{ field_category | jsonify }},
+  "kicker": {{ item.kicker | default: "" | jsonify }},
   "summary": {{ field_summary | jsonify }},
   "clubs": {{ field_clubs | jsonify }},
   "swimmers": {{ field_swimmers | jsonify }}

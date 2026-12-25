@@ -81,10 +81,17 @@
   var clubSelect = document.getElementById("filter-club");
   var swimmerSelect = document.getElementById("filter-swimmer");
   var meetSelect = document.getElementById("filter-meet");
+  var categorySelect = document.getElementById("filter-category");
+  var monthSelect = document.getElementById("filter-month");
   var status = document.getElementById("filter-status");
   var clearButton = document.getElementById("filter-clear");
   var empty = document.getElementById("filter-empty");
   var cards = document.querySelectorAll("#article-list .story");
+  var listEl = document.getElementById("article-list");
+  var articleCount = listEl && listEl.getAttribute("data-count") === "articles";
+  var legacySwimmer = "";
+  var legacyMeet = "";
+  var categoryOrder = ["Championships", "International", "NCAA", "Weekly", "Meet recap", "Diving"];
 
   var officialRegions = ["UK", "USA", "Ireland", "Northern Ireland", "England", "Scotland", "Wales"];
   var regionAliases = {};
@@ -101,6 +108,8 @@
   if (clubSelect) fillSelect(clubSelect, uniqueList(index, "clubs"));
   if (swimmerSelect) fillSelect(swimmerSelect, uniqueList(index, "swimmers"));
   if (meetSelect) fillSelect(meetSelect, unique(index, "meet"));
+  if (categorySelect) fillSelect(categorySelect, categoryOptions(index));
+  if (monthSelect) fillMonths(monthSelect, index);
 
   var params = new URLSearchParams(window.location.search);
   if (qInput) qInput.value = params.get("q") || "";
@@ -108,6 +117,10 @@
   setSelect(clubSelect, params.get("club") || "");
   setSelect(swimmerSelect, params.get("swimmer") || "");
   setSelect(meetSelect, params.get("meet") || "");
+  setSelect(categorySelect, params.get("category") || "");
+  setSelect(monthSelect, params.get("month") || "");
+  if (!swimmerSelect) legacySwimmer = params.get("swimmer") || "";
+  if (!meetSelect) legacyMeet = params.get("meet") || "";
 
   form.addEventListener("submit", function (event) { event.preventDefault(); apply(); });
   if (qInput) qInput.addEventListener("input", apply);
@@ -115,12 +128,18 @@
   if (clubSelect) clubSelect.addEventListener("change", apply);
   if (swimmerSelect) swimmerSelect.addEventListener("change", apply);
   if (meetSelect) meetSelect.addEventListener("change", apply);
+  if (categorySelect) categorySelect.addEventListener("change", apply);
+  if (monthSelect) monthSelect.addEventListener("change", apply);
   if (clearButton) clearButton.addEventListener("click", function () {
     if (qInput) qInput.value = "";
     if (regionSelect) regionSelect.value = "";
     if (clubSelect) clubSelect.value = "";
     if (swimmerSelect) swimmerSelect.value = "";
     if (meetSelect) meetSelect.value = "";
+    if (categorySelect) categorySelect.value = "";
+    if (monthSelect) monthSelect.value = "";
+    legacySwimmer = "";
+    legacyMeet = "";
     apply();
   });
 
@@ -131,14 +150,16 @@
     var q = qInput ? qInput.value.trim().toLowerCase() : "";
     var region = regionSelect ? regionSelect.value : "";
     var club = clubSelect ? clubSelect.value : "";
-    var swimmer = swimmerSelect ? swimmerSelect.value : "";
-    var meet = meetSelect ? meetSelect.value : "";
+    var swimmer = swimmerSelect ? swimmerSelect.value : legacySwimmer;
+    var meet = meetSelect ? meetSelect.value : legacyMeet;
+    var category = categorySelect ? categorySelect.value : "";
+    var month = monthSelect ? monthSelect.value : "";
     var shown = 0;
 
     for (var i = 0; i < cards.length; i++) {
       var card = cards[i];
       var item = bySlug[card.getAttribute("data-slug")];
-      var match = !item || matches(item, q, region, club, swimmer, meet);
+      var match = !item || matches(item, q, region, club, swimmer, meet, category, month);
       card.hidden = !match;
       if (match) shown += 1;
     }
@@ -148,12 +169,15 @@
       groups[g].hidden = !groups[g].querySelector(".story:not([hidden])");
     }
 
-    var filtering = q || region || club || swimmer || meet;
+    var filtering = q || region || club || swimmer || meet || category || month;
     if (status) {
-      var listEl = document.getElementById("article-list");
-      var nounBase = (listEl && listEl.getAttribute("data-noun")) || "recap";
-      var noun = nounBase === "story" ? (shown === 1 ? "story" : "stories") : (shown === 1 ? "recap" : "recaps");
-      status.textContent = filtering ? shown + " " + noun + (shown === 1 ? " matches" : " match") : shown + " " + noun;
+      if (articleCount) {
+        status.textContent = "Showing " + shown + " of " + cards.length + " articles";
+      } else {
+        var nounBase = (listEl && listEl.getAttribute("data-noun")) || "recap";
+        var noun = nounBase === "story" ? (shown === 1 ? "story" : "stories") : (shown === 1 ? "recap" : "recaps");
+        status.textContent = filtering ? shown + " " + noun + (shown === 1 ? " matches" : " match") : shown + " " + noun;
+      }
     }
     if (empty) empty.hidden = shown !== 0;
     if (clearButton) clearButton.hidden = !filtering;
@@ -164,6 +188,8 @@
     if (club) next.set("club", club);
     if (swimmer) next.set("swimmer", swimmer);
     if (meet) next.set("meet", meet);
+    if (category) next.set("category", category);
+    if (month) next.set("month", month);
     var query = next.toString();
     var url = window.location.pathname + (query ? "?" + query : "") + window.location.hash;
     if (url !== window.location.pathname + window.location.search + window.location.hash) {
@@ -177,6 +203,8 @@
       var clubVals = optionValues(pool("club"), "clubs");
       var swimmerVals = optionValues(pool("swimmer"), "swimmers");
       var meetVals = optionValues(pool("meet"), "meet");
+      var categoryVals = categoryOptions(pool("category"));
+      var monthVals = monthKeys(pool("month"));
       var cleared = false;
       if (clubSelect && selected(clubSelect) && !valueIn(clubVals, selected(clubSelect))) {
         clubSelect.value = "";
@@ -190,6 +218,14 @@
         meetSelect.value = "";
         cleared = true;
       }
+      if (categorySelect && selected(categorySelect) && !valueIn(categoryVals, selected(categorySelect))) {
+        categorySelect.value = "";
+        cleared = true;
+      }
+      if (monthSelect && selected(monthSelect) && !valueIn(monthVals, selected(monthSelect))) {
+        monthSelect.value = "";
+        cleared = true;
+      }
       if (cleared) continue;
       var regionVals = regionOptions(regionPool());
       if (regionSelect && selected(regionSelect) && !valueIn(regionVals, selected(regionSelect))) {
@@ -200,6 +236,8 @@
       refill(clubSelect, clubVals);
       refill(swimmerSelect, swimmerVals);
       refill(meetSelect, meetVals);
+      refill(categorySelect, categoryVals);
+      refillMonths(monthSelect, monthVals);
       return;
     }
   }
@@ -212,7 +250,7 @@
     var q = qInput ? qInput.value.trim().toLowerCase() : "";
     var out = [];
     for (var i = 0; i < index.length; i++) {
-      if (matches(index[i], q, "", "", "", "")) out.push(index[i]);
+      if (matches(index[i], q, "", "", "", "", "", "")) out.push(index[i]);
     }
     return out;
   }
@@ -221,11 +259,13 @@
     var q = except === "q" ? "" : (qInput ? qInput.value.trim().toLowerCase() : "");
     var region = except === "region" ? "" : selected(regionSelect);
     var club = except === "club" ? "" : selected(clubSelect);
-    var swimmer = except === "swimmer" ? "" : selected(swimmerSelect);
-    var meet = except === "meet" ? "" : selected(meetSelect);
+    var swimmer = except === "swimmer" ? "" : (swimmerSelect ? selected(swimmerSelect) : legacySwimmer);
+    var meet = except === "meet" ? "" : (meetSelect ? selected(meetSelect) : legacyMeet);
+    var category = except === "category" ? "" : selected(categorySelect);
+    var month = except === "month" ? "" : selected(monthSelect);
     var out = [];
     for (var i = 0; i < index.length; i++) {
-      if (matches(index[i], q, region, club, swimmer, meet)) out.push(index[i]);
+      if (matches(index[i], q, region, club, swimmer, meet, category, month)) out.push(index[i]);
     }
     return out;
   }
@@ -267,22 +307,98 @@
     }
   }
 
-  function matches(item, q, region, club, swimmer, meet) {
+  function matches(item, q, region, club, swimmer, meet, category, month) {
     if (region && !has(regionList(item), canonicalRegion(region))) return false;
     if (meet && !same(item.meet, meet)) return false;
     if (club && !has(item.clubs, club)) return false;
     if (swimmer && !has(item.swimmers, swimmer)) return false;
+    if (category && !same(item.category, category)) return false;
+    if (month && monthKey(item) !== month) return false;
     if (q && haystack(item).indexOf(q) === -1) return false;
     return true;
   }
 
   function haystack(item) {
-    return [item.title, item.summary, item.meet, item.location]
+    return [item.title, item.summary, item.meet, item.location, item.category, item.kicker]
       .concat(regionList(item))
       .concat(item.clubs || [])
       .concat(item.swimmers || [])
       .join(" ")
       .toLowerCase();
+  }
+
+  function monthKey(item) {
+    return item.month || String(item.date || "").slice(0, 7);
+  }
+
+  function monthLabel(key) {
+    var bits = String(key || "").split("-");
+    if (bits.length < 2) return key;
+    var date = new Date(Number(bits[0]), Number(bits[1]) - 1, 1);
+    return date.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+  }
+
+  function monthKeys(items) {
+    var seen = {};
+    var keys = [];
+    for (var i = 0; i < items.length; i++) {
+      var key = monthKey(items[i]);
+      if (!key || seen[key]) continue;
+      seen[key] = true;
+      keys.push(key);
+    }
+    keys.sort();
+    keys.reverse();
+    return keys;
+  }
+
+  function categoryOptions(items) {
+    var present = {};
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].category) present[items[i].category] = true;
+    }
+    var values = [];
+    for (var c = 0; c < categoryOrder.length; c++) {
+      if (present[categoryOrder[c]]) values.push(categoryOrder[c]);
+    }
+    var extras = [];
+    for (var key in present) {
+      if (!Object.prototype.hasOwnProperty.call(present, key)) continue;
+      if (categoryOrder.indexOf(key) === -1) extras.push(key);
+    }
+    extras.sort(function (a, b) { return a.localeCompare(b); });
+    return values.concat(extras);
+  }
+
+  function fillMonths(select, items) {
+    refillMonths(select, monthKeys(items));
+  }
+
+  function refillMonths(select, keys) {
+    if (!select) return;
+    var current = select.value;
+    var placeholder = select.options[0];
+    var label = placeholder ? placeholder.textContent : "All months";
+    select.innerHTML = "";
+    var all = document.createElement("option");
+    all.value = "";
+    all.textContent = label;
+    select.appendChild(all);
+    for (var i = 0; i < keys.length; i++) {
+      var option = document.createElement("option");
+      option.value = keys[i];
+      option.textContent = monthLabel(keys[i]);
+      select.appendChild(option);
+    }
+    select.value = "";
+    if (current) {
+      for (var j = 0; j < select.options.length; j++) {
+        if (select.options[j].value === current) {
+          select.value = current;
+          break;
+        }
+      }
+    }
   }
 
   function canonicalRegion(value) {
@@ -325,7 +441,10 @@
       var list = regionList(items[i]);
       for (var j = 0; j < list.length; j++) present[list[j]] = true;
     }
-    var values = officialRegions.slice();
+    var values = [];
+    for (var r = 0; r < officialRegions.length; r++) {
+      if (present[officialRegions[r]]) values.push(officialRegions[r]);
+    }
     var extras = [];
     for (var key in present) {
       if (!Object.prototype.hasOwnProperty.call(present, key)) continue;

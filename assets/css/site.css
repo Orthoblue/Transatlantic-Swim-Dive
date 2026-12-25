@@ -2074,7 +2074,8 @@ a.podcast-sub-link:focus-visible {
 .badge-completed { background: #eceff1; color: #546e7a; margin-left: 0.35rem; }
 
 @media (min-width: 900px) {
-  .filters-calendar {
+  .filters-calendar,
+  .filters-calendar-news {
     grid-template-columns: minmax(12rem, 1.4fr) repeat(4, minmax(8rem, 1fr));
     align-items: end;
   }
