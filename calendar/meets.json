@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-24",
-  "updated_label": "24 December 2026",
+  "updated": "2026-12-25",
+  "updated_label": "25 December 2026",
   "scope": "Great Britain",
   "disclaimer": "Schedules are compiled from governing-body calendars. Swimmers, parents and coaches should confirm dates, entry deadlines and licensing with the official host.",
   "sources": [
@@ -25,8 +25,8 @@
       "name": "Scottish Swimming",
       "url": "https://www.scottishswimming.com/events/events-calendar",
       "ok": true,
-      "count": 1,
-      "detail": "1 Scottish Swimming events read from official pages",
+      "count": 17,
+      "detail": "17 Scottish Swimming events read from official pages and district calendars",
       "notes": [
         "https://www.scottishswimming.com/our-sports/diving/events/scottish-diving-championship: page loaded but dates were not readable",
         "https://www.scottishswimming.com/our-sports/swimming/events/scottish-national-age-group-championships: page loaded but dates were not readable",
@@ -38,12 +38,12 @@
     "by_nation": {
       "England": 375,
       "Wales": 22,
-      "Scotland": 1
+      "Scotland": 17
     },
     "by_source": {
       "England & Wales licensed meets": 393,
       "Swim Wales": 4,
-      "Scottish Swimming": 1
+      "Scottish Swimming": 17
     }
   },
   "meets": [
@@ -770,6 +770,29 @@
       "category": "League"
     },
     {
+      "id": "scotland-westhill-january-meet-2027-01-09",
+      "name": "Westhill January Meet",
+      "start": "2027-01-09",
+      "end": "2027-01-10",
+      "venue": "Westhill Swimming Pool, Westhill",
+      "promoter": "Westhill District ASC",
+      "nation": "Scotland",
+      "region": "Scotland",
+      "region_key": "scotland",
+      "level": "Level 2",
+      "level_keys": [
+        "level-2",
+        "county-club-development"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "L2/ND/007/JAN27",
+      "url": "http://sasanorth.org.uk/meets/2027-meets/",
+      "source": "Scottish Swimming",
+      "category": "Club"
+    },
+    {
       "id": "licensed-89727",
       "name": "Wiltshire Swimming Age Groups & Championships 2027",
       "start": "2027-01-09",
@@ -905,6 +928,29 @@
       "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=90145",
       "source": "England & Wales licensed meets",
       "category": "Club"
+    },
+    {
+      "id": "scotland-midland-district-distance-round-2-2027-01-10",
+      "name": "Midland District Distance Round 2",
+      "start": "2027-01-10",
+      "end": "2027-01-10",
+      "venue": "Montrose Sports Centre, Montrose",
+      "promoter": "SASA Midland District Swimming Committee",
+      "nation": "Scotland",
+      "region": "Scotland",
+      "region_key": "scotland",
+      "level": "Level 2",
+      "level_keys": [
+        "level-2",
+        "county-club-development"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "L2/204/SS/JAN27",
+      "url": "https://www.sasamidlanddistrict.co.uk/events/midland-district-distance-round-2",
+      "source": "Scottish Swimming",
+      "category": "Time Trial"
     },
     {
       "id": "licensed-90331",
@@ -1270,6 +1316,73 @@
       "category": "Club"
     },
     {
+      "id": "scotland-deveron-winter-meet-2027-01-16",
+      "name": "Deveron Winter Meet",
+      "start": "2027-01-16",
+      "end": "2027-01-16",
+      "venue": "Deveron Sports Centre, Banff",
+      "promoter": "Deveron ASC",
+      "nation": "Scotland",
+      "region": "Scotland",
+      "region_key": "scotland",
+      "level": "Level 2",
+      "level_keys": [
+        "level-2",
+        "county-club-development"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "http://sasanorth.org.uk/meets/2027-meets/",
+      "source": "Scottish Swimming",
+      "category": "Club"
+    },
+    {
+      "id": "scotland-eyemouth-mighty-marlins-2027-01-16",
+      "name": "Eyemouth Mighty Marlins",
+      "start": "2027-01-16",
+      "end": "2027-01-16",
+      "venue": "Eyemouth Leisure Centre, Eyemouth",
+      "promoter": "",
+      "nation": "Scotland",
+      "region": "Scotland",
+      "region_key": "scotland",
+      "level": "County / Club / Development",
+      "level_keys": [
+        "county-club-development"
+      ],
+      "course": "Other",
+      "course_key": "other",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://www.sasaeastdistrict.org.uk/event/eyemouth-mighty-marlins/",
+      "source": "Scottish Swimming",
+      "category": "Gala"
+    },
+    {
+      "id": "scotland-forth-valley-tridents-open-meet-2027-01-16",
+      "name": "Forth Valley Tridents Open Meet",
+      "start": "2027-01-16",
+      "end": "2027-01-17",
+      "venue": "Xcite Bathgate Leisure Centre, Bathgate",
+      "promoter": "Forth Valley Tridents",
+      "nation": "Scotland",
+      "region": "Scotland",
+      "region_key": "scotland",
+      "level": "Level 2",
+      "level_keys": [
+        "level-2"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "WD/L2/0127/02",
+      "url": "https://www.scotswimwest.co.uk/welcome-sasa-west-district-swimming/swimming/2027-club-meets-in-west-district-as-at-17-12-26",
+      "source": "Scottish Swimming",
+      "category": "Open Meet"
+    },
+    {
       "id": "licensed-90012",
       "name": "Kent County Swimming Championships 2027",
       "start": "2027-01-16",
@@ -1382,6 +1495,28 @@
       "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=89775",
       "source": "England & Wales licensed meets",
       "category": "County"
+    },
+    {
+      "id": "scotland-sasa-midland-district-open-lc-meet-2027-01-16",
+      "name": "SASA Midland District Open LC Meet",
+      "start": "2027-01-16",
+      "end": "2027-01-17",
+      "venue": "Olympia Leisure Centre, Dundee",
+      "promoter": "SASA Midland District Swimming Committee",
+      "nation": "Scotland",
+      "region": "Scotland",
+      "region_key": "scotland",
+      "level": "Level 1",
+      "level_keys": [
+        "level-1"
+      ],
+      "course": "50m LCM",
+      "course_key": "lcm",
+      "discipline": "swimming",
+      "license": "L1/837/SS/JAN27",
+      "url": "https://www.sasamidlanddistrict.co.uk/events/sasa-midland-district-open",
+      "source": "Scottish Swimming",
+      "category": "Open Meet"
     },
     {
       "id": "licensed-90081",
@@ -1935,6 +2070,28 @@
       "category": "Club Champs"
     },
     {
+      "id": "scotland-fife-leagues-round-1-2027-01-23",
+      "name": "Fife Leagues Round 1",
+      "start": "2027-01-23",
+      "end": "2027-01-23",
+      "venue": "Michael Woods Sports and Leisure Centre, Glenrothes",
+      "promoter": "",
+      "nation": "Scotland",
+      "region": "Scotland",
+      "region_key": "scotland",
+      "level": "County / Club / Development",
+      "level_keys": [
+        "county-club-development"
+      ],
+      "course": "Other",
+      "course_key": "other",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://www.sasaeastdistrict.org.uk/event/fife-leagues-r1/",
+      "source": "Scottish Swimming",
+      "category": "League"
+    },
+    {
       "id": "licensed-89717",
       "name": "Gloucester County Swimming Championships 2027",
       "start": "2027-01-23",
@@ -2072,6 +2229,29 @@
       "category": "County"
     },
     {
+      "id": "scotland-lothian-region-junior-graded-meet-2027-01-23",
+      "name": "Lothian Region Junior Graded Meet",
+      "start": "2027-01-23",
+      "end": "2027-01-23",
+      "venue": "Prestonpans Swimming Pool, Prestonpans",
+      "promoter": "Lothian Region",
+      "nation": "Scotland",
+      "region": "Scotland",
+      "region_key": "scotland",
+      "level": "Level 3",
+      "level_keys": [
+        "level-3",
+        "county-club-development"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "L3/ED/003/JAN27",
+      "url": "https://www.sasaeastdistrict.org.uk/event/lothian-region-junior-graded-meet/",
+      "source": "Scottish Swimming",
+      "category": "Club"
+    },
+    {
       "id": "licensed-90417",
       "name": "Northamptonshire ASA County Championships 2027",
       "start": "2027-01-23",
@@ -2116,6 +2296,29 @@
       "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=89776",
       "source": "England & Wales licensed meets",
       "category": "County"
+    },
+    {
+      "id": "scotland-renfrew-baths-winter-development-meet-2027-01-23",
+      "name": "Renfrew Baths Winter Development Meet",
+      "start": "2027-01-23",
+      "end": "2027-01-23",
+      "venue": "On-X Linwood, Linwood",
+      "promoter": "Renfrew Baths ASC",
+      "nation": "Scotland",
+      "region": "Scotland",
+      "region_key": "scotland",
+      "level": "Level 3",
+      "level_keys": [
+        "level-3",
+        "county-club-development"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "WD/L3/0127/06",
+      "url": "https://www.scotswimwest.co.uk/welcome-sasa-west-district-swimming/swimming/2027-club-meets-in-west-district-as-at-17-12-26",
+      "source": "Scottish Swimming",
+      "category": "Club"
     },
     {
       "id": "licensed-89512",
@@ -2299,6 +2502,73 @@
       "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=90025",
       "source": "England & Wales licensed meets",
       "category": "County"
+    },
+    {
+      "id": "scotland-borders-leagues-round-1-2027-01-24",
+      "name": "Borders Leagues Round 1",
+      "start": "2027-01-24",
+      "end": "2027-01-24",
+      "venue": "Galashiels Academy Leisure Centre, Galashiels",
+      "promoter": "",
+      "nation": "Scotland",
+      "region": "Scotland",
+      "region_key": "scotland",
+      "level": "County / Club / Development",
+      "level_keys": [
+        "county-club-development"
+      ],
+      "course": "Other",
+      "course_key": "other",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://www.sasaeastdistrict.org.uk/event/borders-leagues-r1-3/",
+      "source": "Scottish Swimming",
+      "category": "League"
+    },
+    {
+      "id": "scotland-lothian-region-distance-open-meet-2027-01-24",
+      "name": "Lothian Region Distance Open Meet",
+      "start": "2027-01-24",
+      "end": "2027-01-24",
+      "venue": "Mercat Gait Leisure Centre, Prestonpans",
+      "promoter": "Lothian Region",
+      "nation": "Scotland",
+      "region": "Scotland",
+      "region_key": "scotland",
+      "level": "Level 2",
+      "level_keys": [
+        "level-2"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://www.sasaeastdistrict.org.uk/event/lothian-region-distance-meet/",
+      "source": "Scottish Swimming",
+      "category": "Open Meet"
+    },
+    {
+      "id": "scotland-stirling-winter-meet-2027-01-24",
+      "name": "Stirling Winter Meet",
+      "start": "2027-01-24",
+      "end": "2027-01-24",
+      "venue": "The Peak Sports Village, Stirling",
+      "promoter": "Stirling Swimming Club",
+      "nation": "Scotland",
+      "region": "Scotland",
+      "region_key": "scotland",
+      "level": "Level 3",
+      "level_keys": [
+        "level-3",
+        "county-club-development"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "WD/L3/0127/03",
+      "url": "https://www.scotswimwest.co.uk/welcome-sasa-west-district-swimming/swimming/2027-club-meets-in-west-district-as-at-17-12-26",
+      "source": "Scottish Swimming",
+      "category": "Club"
     },
     {
       "id": "licensed-89800",
@@ -2599,6 +2869,52 @@
       "category": "County"
     },
     {
+      "id": "scotland-east-district-age-group-championships-round-2-2027-01-30",
+      "name": "East District Age Group Championships, Round 2",
+      "start": "2027-01-30",
+      "end": "2027-01-31",
+      "venue": "Royal Commonwealth Pool, Edinburgh",
+      "promoter": "SASA East District",
+      "nation": "Scotland",
+      "region": "Scotland",
+      "region_key": "scotland",
+      "level": "Level 1",
+      "level_keys": [
+        "regional",
+        "level-1"
+      ],
+      "course": "50m LCM",
+      "course_key": "lcm",
+      "discipline": "swimming",
+      "license": "L1/833/SS/JAN27",
+      "url": "https://www.sasaeastdistrict.org.uk/event/east-district-age-groups-r2/",
+      "source": "Scottish Swimming",
+      "category": "Regional"
+    },
+    {
+      "id": "scotland-east-kilbride-short-course-age-group-meet-2027-01-30",
+      "name": "East Kilbride Short Course Age Group Meet",
+      "start": "2027-01-30",
+      "end": "2027-01-31",
+      "venue": "Dollan Aqua Centre, East Kilbride",
+      "promoter": "East Kilbride ASC",
+      "nation": "Scotland",
+      "region": "Scotland",
+      "region_key": "scotland",
+      "level": "Level 2",
+      "level_keys": [
+        "level-2",
+        "county-club-development"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "WD/L2/0127/04",
+      "url": "https://www.scotswimwest.co.uk/wp-content/uploads/2026/11/2027-East-Kilbride-Age-Group-Short-Course-Meet.pdf",
+      "source": "Scottish Swimming",
+      "category": "Club"
+    },
+    {
       "id": "licensed-90080",
       "name": "Enfield Swim Squad Non-County Qualifiers 2027",
       "start": "2027-01-30",
@@ -2620,6 +2936,29 @@
       "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=90080",
       "source": "England & Wales licensed meets",
       "category": "Open Meet"
+    },
+    {
+      "id": "scotland-forres-bluefins-two-day-meet-2027-01-30",
+      "name": "Forres Bluefins Two-Day Meet",
+      "start": "2027-01-30",
+      "end": "2027-01-31",
+      "venue": "Forres Swimming Pool, Forres",
+      "promoter": "Forres Bluefins Swimming Club",
+      "nation": "Scotland",
+      "region": "Scotland",
+      "region_key": "scotland",
+      "level": "Level 2",
+      "level_keys": [
+        "level-2",
+        "county-club-development"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "L2/ND/016/JAN27",
+      "url": "http://sasanorth.org.uk/meets/2027-meets/",
+      "source": "Scottish Swimming",
+      "category": "Club"
     },
     {
       "id": "licensed-90018",
@@ -2827,6 +3166,28 @@
       "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=89584",
       "source": "England & Wales licensed meets",
       "category": "Club Champs"
+    },
+    {
+      "id": "scotland-silver-city-blues-masters-annual-sc-swim-meet-2027-01-30",
+      "name": "Silver City Blues Masters Annual SC Swim Meet",
+      "start": "2027-01-30",
+      "end": "2027-01-30",
+      "venue": "Aberdeen Sports Village Aquatics Centre, Aberdeen",
+      "promoter": "Silver City Blues Masters Swim Team",
+      "nation": "Scotland",
+      "region": "Scotland",
+      "region_key": "scotland",
+      "level": "County / Club / Development",
+      "level_keys": [
+        "county-club-development"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://www.silvercityblues.org.uk/scb-meet/",
+      "source": "Scottish Swimming",
+      "category": "Masters"
     },
     {
       "id": "licensed-89270",
