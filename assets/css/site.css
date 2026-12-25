@@ -820,6 +820,19 @@ body.results main {
   font-size: clamp(1.8rem, 3vw, 2.3rem);
 }
 
+.results-submit {
+  width: min(70rem, 100%);
+  margin: 0 auto;
+  padding: 0 1.25rem 0.35rem;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.results-submit a {
+  font-weight: 700;
+}
+
 .results-disclaimer {
   width: min(70rem, 100%);
   margin: 0 auto;
@@ -928,6 +941,7 @@ body.results main {
   main,
   .footer-inner,
   .results-bar,
+  .results-submit,
   .results-disclaimer {
     padding-inline: 1rem;
   }
