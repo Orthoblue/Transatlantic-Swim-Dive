@@ -2,13 +2,36 @@
 {%- if item.path contains "diving/articles" -%}
   {%- assign tag_root = "/diving/" -%}
 {%- endif -%}
-{%- if field_regions.size > 0 or field_clubs.size > 0 -%}
-<p class="story-tags">
-  {%- for region in field_regions -%}
-  <a class="tag" href="{{ tag_root | relative_url }}?region={{ region | url_encode }}">{{ region | escape }}</a>
-  {%- endfor -%}
-  {%- for club in field_clubs -%}
-  <a class="tag" href="{{ tag_root | relative_url }}?club={{ club | url_encode }}">{{ club | escape }}</a>
-  {%- endfor -%}
-</p>
+{%- assign tag_region_count = field_regions.size | default: 0 -%}
+{%- assign tag_club_count = field_clubs.size | default: 0 -%}
+{%- assign tag_count = tag_region_count | plus: tag_club_count -%}
+{%- if tag_count > 0 -%}
+<details class="story-tags-menu">
+  <summary class="story-tags-summary">
+    <span>Tags ({{ tag_count }})</span>
+    <span class="story-tags-chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="story-tags-panel">
+    {%- if tag_region_count > 0 -%}
+    {%- if tag_club_count > 0 -%}
+    <p class="story-tags-label">Region</p>
+    {%- endif -%}
+    <p class="story-tags">
+      {%- for region in field_regions -%}
+      <a class="tag" href="{{ tag_root | relative_url }}?region={{ region | url_encode }}">{{ region | escape }}</a>
+      {%- endfor -%}
+    </p>
+    {%- endif -%}
+    {%- if tag_club_count > 0 -%}
+    {%- if tag_region_count > 0 -%}
+    <p class="story-tags-label">{% if tag_club_count == 1 %}Club{% else %}Clubs{% endif %}</p>
+    {%- endif -%}
+    <p class="story-tags">
+      {%- for club in field_clubs -%}
+      <a class="tag" href="{{ tag_root | relative_url }}?club={{ club | url_encode }}">{{ club | escape }}</a>
+      {%- endfor -%}
+    </p>
+    {%- endif -%}
+  </div>
+</details>
 {%- endif -%}
