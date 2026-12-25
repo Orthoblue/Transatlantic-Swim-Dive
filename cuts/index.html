@@ -1,0 +1,103 @@
+---
+layout: default
+title: Qualifying Times & Cuts Finder
+permalink: /cuts/
+body_class: cuts
+description: Filter official 2026–27 swimming qualifying and consideration times for NCAA Division I, Aquatics GB, Swim England (national, regional and county) and Swim Ireland, and compare against your personal best.
+---
+<header class="page-head cuts-head">
+  <p class="eyebrow">Tools</p>
+  <h1>Qualifying Times &amp; Cuts Finder</h1>
+  <p class="lede">Search official qualifying and consideration standards across NCAA Division I, Aquatics GB, Swim England and Swim Ireland by competition, category, age group, pool length and event — or enter your personal best to see which cuts you are under.</p>
+</header>
+
+<section class="cuts-org-tabs" aria-label="Filter by governing body">
+  <div class="cuts-pills" id="cuts-org-pills" role="tablist">
+    <button class="cuts-pill is-active" type="button" role="tab" aria-selected="true" data-org="all">All</button>
+    <button class="cuts-pill" type="button" role="tab" aria-selected="false" data-org="NCAA">NCAA DI</button>
+    <button class="cuts-pill" type="button" role="tab" aria-selected="false" data-org="Aquatics GB">Aquatics GB / British Summer</button>
+    <button class="cuts-pill" type="button" role="tab" aria-selected="false" data-org="Swim England">Swim England</button>
+    <button class="cuts-pill" type="button" role="tab" aria-selected="false" data-org="Swim Ireland">Swim Ireland</button>
+  </div>
+</section>
+
+<section class="cuts-panel" aria-labelledby="cuts-filter-heading">
+  <h2 id="cuts-filter-heading" class="sr-only">Filter qualifying times</h2>
+  <form class="cuts-filters" id="cuts-filters" data-json="{{ '/cuts/standards.json' | relative_url }}" novalidate>
+    <div class="cuts-field cuts-field-wide">
+      <label for="cuts-meet">Competition</label>
+      <select id="cuts-meet" name="meet">
+        <option value="all">All competitions</option>
+      </select>
+    </div>
+
+    <div class="cuts-field">
+      <label for="cuts-gender">Category</label>
+      <select id="cuts-gender" name="gender">
+        <option value="all">All categories</option>
+        <option value="F">Female</option>
+        <option value="M">Male / Open</option>
+      </select>
+    </div>
+
+    <div class="cuts-field">
+      <label for="cuts-age">Age group</label>
+      <select id="cuts-age" name="age">
+        <option value="all">All age groups</option>
+      </select>
+    </div>
+
+    <div class="cuts-field">
+      <label for="cuts-course">Course</label>
+      <select id="cuts-course" name="course">
+        <option value="all">All courses</option>
+        <option value="LCM">50m LCM</option>
+        <option value="SCM">25m SCM</option>
+        <option value="SCY">25 yd SCY</option>
+      </select>
+    </div>
+
+    <div class="cuts-field">
+      <label for="cuts-event">Event</label>
+      <select id="cuts-event" name="event">
+        <option value="all">All events</option>
+      </select>
+    </div>
+
+    <div class="cuts-pb-bar">
+      <div class="cuts-field cuts-pb-input">
+        <label for="cuts-pb">Compare your PB <span class="cuts-optional">(optional)</span></label>
+        <input id="cuts-pb" name="pb" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 54.20 or 2:08.45">
+      </div>
+      <div class="cuts-field cuts-pb-course">
+        <label for="cuts-pb-course">PB pool length</label>
+        <select id="cuts-pb-course" name="pb_course">
+          <option value="LCM">50m LCM</option>
+          <option value="SCM">25m SCM</option>
+          <option value="SCY">25 yd SCY</option>
+        </select>
+      </div>
+      <div class="cuts-pb-actions">
+        <button class="button button-quiet cuts-reset" id="cuts-reset" type="button">Reset filters</button>
+      </div>
+    </div>
+
+    <p class="cuts-pb-hint" id="cuts-pb-hint">Select an event and enter your PB in the matching pool length to highlight cuts you are under. Need to convert from another pool length? <a href="{{ '/converter/' | relative_url }}">Use the Swim Time Converter</a>.</p>
+    <p class="cuts-error" id="cuts-error" role="alert"></p>
+  </form>
+</section>
+
+<section class="cuts-summary" aria-live="polite">
+  <p class="cuts-summary-count" id="cuts-count">Loading official qualifying standards…</p>
+  <p class="cuts-summary-meta" id="cuts-meta"></p>
+</section>
+
+<section class="cuts-results" id="cuts-results" aria-live="polite"></section>
+
+<section class="cuts-disclaimer" aria-labelledby="cuts-disclaimer-title">
+  <h2 id="cuts-disclaimer-title">About these standards</h2>
+  <p>Every qualifying and consideration time on this page is taken directly from the linked official governing-body document. Always check the official meet conditions for entry windows, licensed meet levels, Hy-Tek conversion rules and age-on-day dates before submitting entries.</p>
+  <p>Swimming in a different pool length than the standard you are targeting? <a href="{{ '/converter/' | relative_url }}">Convert between SCY, SCM and LCM on our Swim Time Converter</a>.</p>
+</section>
+
+<script src="{{ '/assets/js/cuts.js' | relative_url }}"></script>
