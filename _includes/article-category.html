@@ -1,0 +1,29 @@
+{%- comment -%}
+  Sets field_category and field_month for the current article.
+  Category is derived from filename, kicker and meet so the Swimming
+  filters stay grounded in published metadata. Title prose is ignored
+  so words such as "world" in a headline do not recategorise a recap.
+{%- endcomment -%}
+{%- assign field_month = field_date | slice: 0, 7 -%}
+{%- assign field_category = "Meet recap" -%}
+{%- assign cat_slug = field_slug | default: "" | downcase -%}
+{%- assign cat_meet = field_meet | default: "" | downcase -%}
+{%- assign cat_kicker = item.kicker | default: "" | downcase -%}
+{%- assign cat_keys = cat_slug | append: " " | append: cat_meet | append: " " | append: cat_kicker -%}
+{%- assign cat_usa = false -%}
+{%- for region_name in field_regions -%}
+  {%- if region_name == "USA" -%}{% assign cat_usa = true %}{%- endif -%}
+{%- endfor -%}
+{%- if cat_keys contains "weekly" or cat_keys contains "roundup" -%}
+  {%- assign field_category = "Weekly" -%}
+{%- elsif cat_slug contains "diving" or cat_meet contains "diving" -%}
+  {%- assign field_category = "Diving" -%}
+{%- elsif cat_slug contains "ncaa" or cat_kicker contains "ncaa" or cat_meet contains "ncaa" or cat_meet contains "college swimming" -%}
+  {%- assign field_category = "NCAA" -%}
+{%- elsif cat_meet contains "world" or cat_meet contains "international" or cat_meet contains "world cup" or cat_meet contains "european championship" or cat_meet contains "(isl)" -%}
+  {%- assign field_category = "International" -%}
+{%- elsif cat_meet contains "championship" or cat_meet contains "nationals" or cat_meet contains "bucs" -%}
+  {%- assign field_category = "Championships" -%}
+{%- elsif cat_usa and field_meet != "" -%}
+  {%- assign field_category = "NCAA" -%}
+{%- endif -%}
