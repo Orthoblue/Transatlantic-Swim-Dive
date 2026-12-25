@@ -1,0 +1,96 @@
+---
+layout: default
+title: Swim Time Converter
+permalink: /converter/
+description: Convert swimming times between short course yards (SCY), short course metres (SCM) and long course metres (LCM), with World Aquatics points for metres times.
+---
+<header class="page-head converter-head">
+  <p class="eyebrow">Tools</p>
+  <h1>Swim Time Converter</h1>
+  <p class="lede">Convert a time between short course yards (SCY), short course metres (SCM) and long course metres (LCM), with World Aquatics points for the metres times.</p>
+</header>
+
+<section class="converter" aria-labelledby="converter-form-title">
+  <form class="converter-form" id="converter-form" novalidate>
+    <h2 id="converter-form-title" class="sr-only">Conversion details</h2>
+    <fieldset class="conv-field conv-gender">
+      <legend>Gender</legend>
+      <div class="conv-segment">
+        <label><input type="radio" name="gender" value="men" checked> <span>Men</span></label>
+        <label><input type="radio" name="gender" value="women"> <span>Women</span></label>
+      </div>
+    </fieldset>
+
+    <div class="conv-field">
+      <label for="conv-event">Event</label>
+      <select id="conv-event" name="event"></select>
+    </div>
+
+    <div class="conv-field">
+      <label for="conv-course">Time swum in</label>
+      <select id="conv-course" name="course">
+        <option value="SCY">SCY (25 yd)</option>
+        <option value="SCM" selected>SCM (25 m)</option>
+        <option value="LCM">LCM (50 m)</option>
+      </select>
+    </div>
+
+    <div class="conv-field conv-time-field">
+      <label for="conv-time">Time</label>
+      <input id="conv-time" name="time" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 50.40 or 1:48.50" aria-describedby="conv-time-hint conv-error">
+      <p class="conv-hint" id="conv-time-hint">Use mm:ss.hh or ss.hh. Results update as you type.</p>
+    </div>
+
+    <div class="conv-actions">
+      <button class="button conv-convert" type="submit">Convert</button>
+      <button class="conv-example" id="conv-example" type="button">Try example: 50.40 SCM 100 Fly</button>
+    </div>
+    <p class="conv-error" id="conv-error" role="alert"></p>
+  </form>
+
+  <div class="converter-results is-idle" id="conv-results" aria-live="polite">
+    <div class="conv-results-head">
+      <h2>Equivalent times</h2>
+      <button class="button button-quiet conv-copy" id="conv-copy" type="button" disabled>Copy results</button>
+    </div>
+    <p class="conv-copy-status" id="conv-copy-status" role="status"></p>
+    <div class="conv-cards">
+      <article class="conv-card" id="conv-card-SCY">
+        <p class="conv-card-course">SCY <span>25 yd pool</span></p>
+        <p class="conv-card-event">Yards</p>
+        <p class="conv-card-time">—</p>
+        <p class="conv-card-points"></p>
+        <p class="conv-card-badge" hidden>Entered time</p>
+      </article>
+      <article class="conv-card" id="conv-card-SCM">
+        <p class="conv-card-course">SCM <span>25 m pool</span></p>
+        <p class="conv-card-event">Metres</p>
+        <p class="conv-card-time">—</p>
+        <p class="conv-card-points"></p>
+        <p class="conv-card-badge" hidden>Entered time</p>
+      </article>
+      <article class="conv-card" id="conv-card-LCM">
+        <p class="conv-card-course">LCM <span>50 m pool</span></p>
+        <p class="conv-card-event">Metres</p>
+        <p class="conv-card-time">—</p>
+        <p class="conv-card-points"></p>
+        <p class="conv-card-badge" hidden>Entered time</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="converter-method" aria-labelledby="converter-method-title">
+  <h2 id="converter-method-title">How the conversion works</h2>
+  <p>Converted times use the course-conversion formula that <a href="https://motion-help.sportsengine.com/en/articles/8538107-how-to-perform-course-conversion-factoring-of-times" target="_blank" rel="noopener noreferrer">SportsEngine Motion publishes for USA Swimming teams<span class="sr-only"> (opens in a new tab)</span></a>. Times are worked in hundredths of a second and rounded to the nearest hundredth.</p>
+  <ul>
+    <li><strong>Yards and metres:</strong> multiply by 1.11 to go from SCY to SCM, and divide by 1.11 to go back. Between SCY and SCM there is no turn adjustment.</li>
+    <li><strong>Short course to long course:</strong> add a turn allowance for each extra turn in the shorter pool: 0.80 s per 50 for freestyle and individual medley, 0.70 s for butterfly, 0.60 s for backstroke and 1.00 s for breaststroke. That is once for a 50, twice for a 100, four times for a 200 and eight times for a 400. Going from long course to short course subtracts the same allowance.</li>
+    <li><strong>Distance freestyle:</strong> 500 yd / 400 m and 1000 yd / 800 m use a factor of 0.8925 between SCY and LCM, and 1650 yd / 1500 m uses 1.02. The short course metres time is then linked through long course, subtracting 6.40 s, 12.80 s or 24.00 s from the LCM time.</li>
+    <li><strong>100 IM:</strong> only swum in short course, so it converts between SCY and SCM only.</li>
+  </ul>
+  <p>World Aquatics points are shown for SCM and LCM using the official formula P = 1000 × (base time ÷ time)³, truncated to a whole number, with the <a href="https://www.worldaquatics.com/swimming/points" target="_blank" rel="noopener noreferrer">World Aquatics 2026 base times<span class="sr-only"> (opens in a new tab)</span></a> (SCM valid 1 September 2026 to 31 August 2027; LCM valid 1 January to 31 December 2026). World Aquatics does not publish base times for yards, so SCY times have no points. Gender only changes the points: the conversion factors are the same for men and women.</p>
+  <p>For comparison, the NCAA Division I 2026-27 qualifying standards convert 25 m times to 25 yd by multiplying by 0.906 (1.153 for 400 m to 500 yd and 800 m to 1000 yd, 1.013 for 1500 m to 1650 yd), carrying five decimal places and dropping anything smaller than a hundredth. The NCAA does not convert long course times, and those factors differ from the ones used here.</p>
+  <p class="converter-disclaimer"><strong>Please note:</strong> converted times and points are estimates for comparison and recruiting only. Official meet entries, qualifying times and records follow each meet host's and federation's own conversion rules.</p>
+</section>
+<script src="{{ '/assets/js/converter.js' | relative_url }}"><\/script>
