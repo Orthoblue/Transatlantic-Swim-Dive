@@ -1,0 +1,18 @@
+{%- comment -%}
+  Weekly email roundup signup (Buttondown). Included on the home page from index.html.
+{%- endcomment -%}
+<section class="email-signup" aria-labelledby="email-signup-heading">
+  <div class="email-signup-copy">
+    <p class="eyebrow">Weekly email roundup</p>
+    <h2 id="email-signup-heading">Get the Weekly Roundup</h2>
+    <p class="email-signup-text">UK, Irish &amp; US swimming and diving news, results, and audio reports — delivered once a week.</p>
+  </div>
+  <form class="embeddable-buttondown-form email-signup-form" action="https://buttondown.com/api/emails/embed-subscribe/transatlanticswimdive" method="post">
+    <input type="hidden" value="1" name="embed" />
+    <label class="email-signup-label" for="email-signup-email">Email address</label>
+    <div class="email-signup-row">
+      <input class="email-signup-input" type="email" name="email" id="email-signup-email" placeholder="you@example.com" autocomplete="email" required />
+      <button class="button email-signup-button" type="submit">Subscribe</button>
+    </div>
+  </form>
+</section>

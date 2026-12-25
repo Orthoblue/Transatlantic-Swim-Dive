@@ -2373,3 +2373,90 @@ body.has-club-snow .header-inner {
     display: none !important;
   }
 }
+/* Weekly email roundup signup (home page) */
+.email-signup {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem 2rem;
+  margin: 2.4rem 0 0;
+  padding: 1.25rem 1.4rem 1.3rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--blue);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.email-signup .eyebrow {
+  margin: 0;
+}
+
+.email-signup h2 {
+  margin: 0.35rem 0 0.3rem;
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+  color: var(--blue);
+}
+
+.email-signup-text {
+  margin: 0.2rem 0 0;
+  color: var(--ink-soft);
+}
+
+.email-signup-label {
+  display: block;
+  margin: 0 0 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.email-signup-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.email-signup-input {
+  flex: 1 1 12rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.email-signup-input:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.email-signup-button {
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .email-signup {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .email-signup {
+    padding: 1rem;
+  }
+
+  .email-signup-button {
+    width: 100%;
+  }
+}
