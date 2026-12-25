@@ -20,6 +20,7 @@
   var sourcesEl = document.getElementById("calendar-sources");
   var calendarKind = (form && form.getAttribute("data-calendar")) || "gb";
   var jsonUrl = (form && form.getAttribute("data-json")) || "/calendar/meets.json";
+  var extraUrl = (form && form.getAttribute("data-extra")) || "";
 
   var meets = [];
   var payload = null;
@@ -81,26 +82,79 @@
     if (nation === "england") return meet.nation === "England";
     if (nation === "wales") return meet.nation === "Wales";
     if (nation === "scotland") return meet.nation === "Scotland";
+    if (nation === "ireland") return meet.nation === "Ireland" || meet.nation === "Northern Ireland";
+    if (nation === "usa") return meet.nation === "USA";
     return true;
   }
 
   function regionMatch(meet, region) {
     if (!region) return true;
-    return meet.region_key === region;
+    if (meet.region_key === region || meet.province_key === region) return true;
+    var keys = meet.region_keys || meet.province_keys || [];
+    return keys.indexOf(region) !== -1;
   }
 
   function englandRegionActive() {
     return calendarKind === "gb" && nationSelect && nationSelect.value === "england";
   }
 
+  var regionGroups = {
+    england: ["east", "east-midlands", "london", "north-east", "north-west", "south-east", "south-west", "west-midlands"],
+    ireland: ["ulster", "leinster", "munster", "connacht", "national"],
+    usa: ["ncaa-sec", "usa-national"]
+  };
+
+  function syncCombinedRegionOptions() {
+    if (calendarKind !== "combined" || !regionSelect) return;
+    var nation = nationSelect ? nationSelect.value : "";
+    var allowed = null;
+    if (nation === "england") allowed = regionGroups.england;
+    else if (nation === "ireland") allowed = regionGroups.ireland;
+    else if (nation === "usa") allowed = regionGroups.usa;
+    else if (nation === "wales" || nation === "scotland") allowed = [];
+    var groups = regionSelect.querySelectorAll("optgroup");
+    for (var g = 0; g < groups.length; g++) {
+      var label = (groups[g].getAttribute("label") || "").toLowerCase();
+      var showGroup = !nation || label === nation;
+      if (nation === "wales" || nation === "scotland") showGroup = false;
+      groups[g].hidden = !showGroup;
+      groups[g].disabled = !showGroup;
+    }
+    var options = regionSelect.querySelectorAll("option");
+    for (var i = 0; i < options.length; i++) {
+      var value = options[i].value;
+      if (!value) continue;
+      var show = !allowed || allowed.indexOf(value) !== -1;
+      options[i].hidden = !show;
+      options[i].disabled = !show;
+    }
+    if (regionSelect.value && allowed && allowed.indexOf(regionSelect.value) === -1) {
+      regionSelect.value = "";
+    }
+    if ((nation === "wales" || nation === "scotland") && regionSelect.value) {
+      regionSelect.value = "";
+    }
+  }
+
   function syncRegionFilter() {
-    if (calendarKind !== "gb" || !regionSelect) return;
+    if (!regionSelect) return;
     var field = document.getElementById("calendar-region-field");
-    var show = englandRegionActive();
-    if (!show) regionSelect.value = "";
-    if (field) field.hidden = !show;
-    regionSelect.disabled = !show;
-    if (form) form.classList.toggle("has-region-filter", show);
+    if (calendarKind === "combined") {
+      var nation = nationSelect ? nationSelect.value : "";
+      var show = nation !== "wales" && nation !== "scotland";
+      if (!show) regionSelect.value = "";
+      if (field) field.hidden = !show;
+      regionSelect.disabled = !show;
+      if (form) form.classList.toggle("has-region-filter", show);
+      syncCombinedRegionOptions();
+      return;
+    }
+    if (calendarKind !== "gb") return;
+    var showEngland = englandRegionActive();
+    if (!showEngland) regionSelect.value = "";
+    if (field) field.hidden = !showEngland;
+    regionSelect.disabled = !showEngland;
+    if (form) form.classList.toggle("has-region-filter", showEngland);
   }
 
   function provinceMatch(meet, province) {
@@ -140,8 +194,10 @@
     var q = qInput.value.trim().toLowerCase();
     var nation = nationSelect ? nationSelect.value : "";
     var region = "";
-    if (regionSelect && (calendarKind !== "gb" || nation === "england")) {
-      region = regionSelect.value;
+    if (regionSelect && (calendarKind === "combined" || calendarKind !== "gb" || nation === "england")) {
+      if (!(calendarKind === "combined" && (nation === "wales" || nation === "scotland"))) {
+        region = regionSelect.value;
+      }
     }
     var province = provinceSelect ? provinceSelect.value : "";
     var level = levelSelect.value;
@@ -324,14 +380,40 @@
     apply();
   });
 
-  fetch(jsonUrl, { credentials: "same-origin" })
-    .then(function (response) {
+  function loadJson(url) {
+    return fetch(url, { credentials: "same-origin" }).then(function (response) {
       if (!response.ok) throw new Error("bad status");
       return response.json();
-    })
-    .then(function (data) {
+    });
+  }
+
+  var loads = [loadJson(jsonUrl)];
+  if (extraUrl) loads.push(loadJson(extraUrl));
+
+  Promise.all(loads)
+    .then(function (parts) {
+      var data = parts[0] || {};
       payload = data;
-      meets = (data && data.meets) || [];
+      meets = (data && data.meets) ? data.meets.slice() : [];
+      if (parts[1]) {
+        var extra = parts[1];
+        meets = meets.concat(extra.meets || []);
+        var sources = (data.sources || []).slice();
+        var seen = {};
+        for (var s = 0; s < sources.length; s++) seen[sources[s].name] = true;
+        var extraSources = extra.sources || [];
+        for (var e = 0; e < extraSources.length; e++) {
+          if (!seen[extraSources[e].name]) {
+            sources.push(extraSources[e]);
+            seen[extraSources[e].name] = true;
+          }
+        }
+        payload = {
+          updated: extra.updated || data.updated,
+          updated_label: extra.updated_label || data.updated_label,
+          sources: sources
+        };
+      }
       meets.sort(function (a, b) {
         if (a.start === b.start) return a.name.localeCompare(b.name);
         return a.start < b.start ? -1 : 1;

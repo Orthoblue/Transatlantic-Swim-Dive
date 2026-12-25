@@ -1,15 +1,15 @@
 ---
 layout: default
-title: GB meets calendar
+title: Meets calendar
 permalink: /calendar/
 body_class: calendar
-description: Searchable calendar of upcoming swimming and diving meets in England, Wales and Scotland, compiled from governing-body calendars.
+description: Searchable calendar of upcoming swimming and diving meets in Great Britain, Ireland and the USA, compiled from governing-body calendars.
 ---
 {% include calendar-tabs.html %}
 <header class="page-head">
   <p class="eyebrow">Competitions</p>
-  <h1>GB meets calendar</h1>
-  <p class="lede">Upcoming licensed meets and national championships across England, Wales and Scotland. Search by meet, venue or promoter, then filter by home nation, Swim England / Swim Wales level, course and month. Choose England to filter further by region.</p>
+  <h1>Meets calendar</h1>
+  <p class="lede">Upcoming licensed meets and championships across Great Britain, Ireland and the USA. Search by meet, venue or promoter, then filter by country, region or province, level, course and month. Choose England, Ireland or USA to narrow the region list.</p>
 </header>
 
 <section class="calendar-summary" aria-label="Calendar summary">
@@ -18,29 +18,44 @@ description: Searchable calendar of upcoming swimming and diving meets in Englan
   <p class="calendar-summary-sources" id="calendar-sources"></p>
 </section>
 
-<form class="filters filters-calendar filters-calendar-gb" id="calendar-filters" action="{{ '/calendar/' | relative_url }}" method="get" role="search" data-calendar="gb" data-json="{{ '/calendar/meets.json' | relative_url }}">
+<form class="filters filters-calendar filters-calendar-gb" id="calendar-filters" action="{{ '/calendar/' | relative_url }}" method="get" role="search" data-calendar="combined" data-json="{{ '/calendar/meets.json' | relative_url }}" data-extra="{{ '/calendar/extra-meets.json' | relative_url }}">
   <label class="filter-field filter-search">Search
     <input id="calendar-q" type="search" name="q" placeholder="Meet, venue, or club" autocomplete="off">
   </label>
-  <label class="filter-field">Home nation
+  <label class="filter-field">Country / Nation
     <select id="calendar-nation" name="nation">
       <option value="">All</option>
       <option value="england">England</option>
       <option value="wales">Wales</option>
       <option value="scotland">Scotland</option>
+      <option value="ireland">Ireland</option>
+      <option value="usa">USA</option>
     </select>
   </label>
-  <label class="filter-field" id="calendar-region-field" hidden>Region
+  <label class="filter-field" id="calendar-region-field">Region / Province
     <select id="calendar-region" name="region">
       <option value="">All</option>
-      <option value="east">East</option>
-      <option value="east-midlands">East Midlands</option>
-      <option value="london">London</option>
-      <option value="north-east">North East</option>
-      <option value="north-west">North West</option>
-      <option value="south-east">South East</option>
-      <option value="south-west">South West</option>
-      <option value="west-midlands">West Midlands</option>
+      <optgroup label="England">
+        <option value="east">East</option>
+        <option value="east-midlands">East Midlands</option>
+        <option value="london">London</option>
+        <option value="north-east">North East</option>
+        <option value="north-west">North West</option>
+        <option value="south-east">South East</option>
+        <option value="south-west">South West</option>
+        <option value="west-midlands">West Midlands</option>
+      </optgroup>
+      <optgroup label="Ireland">
+        <option value="ulster">Ulster</option>
+        <option value="leinster">Leinster</option>
+        <option value="munster">Munster</option>
+        <option value="connacht">Connacht</option>
+        <option value="national">Ireland National</option>
+      </optgroup>
+      <optgroup label="USA">
+        <option value="ncaa-sec">NCAA / SEC</option>
+        <option value="usa-national">USA National</option>
+      </optgroup>
     </select>
   </label>
   <label class="filter-field">Level
@@ -51,6 +66,9 @@ description: Searchable calendar of upcoming swimming and diving meets in Englan
       <option value="level-3">Level 3</option>
       <option value="level-4">Level 4</option>
       <option value="national">National</option>
+      <option value="provincial">Provincial</option>
+      <option value="ncaa">NCAA</option>
+      <option value="conference">Conference</option>
     </select>
   </label>
   <label class="filter-field">Course
@@ -58,6 +76,7 @@ description: Searchable calendar of upcoming swimming and diving meets in Englan
       <option value="">All</option>
       <option value="scm">25m SCM</option>
       <option value="lcm">50m LCM</option>
+      <option value="scy">25 yd SCY</option>
       <option value="other">Diving / Open Water / Other</option>
     </select>
   </label>
@@ -67,7 +86,7 @@ description: Searchable calendar of upcoming swimming and diving meets in Englan
     </select>
   </label>
 </form>
-<p class="calendar-level-note">Swim England and Swim Wales license meets from Level 1 (highest, long-course national qualifying) down to Level 4 (entry-level club).</p>
+<p class="calendar-level-note">Swim England and Swim Wales license meets from Level 1 (highest, long-course national qualifying) down to Level 4 (entry-level club). Ireland uses its own level scale, plus Provincial for regional and provincial meets. NCAA and Conference cover college championships in the USA.</p>
 
 <div class="filter-bar">
   <p class="filter-status" id="calendar-status" aria-live="polite"></p>
