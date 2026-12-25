@@ -104,6 +104,26 @@
     } catch (error) {}
   }
 
+  var clubHomes = {};
+  var clubIncludes = {
+    "UK": ["UK", "England", "Scotland", "Wales", "Northern Ireland"],
+    "USA": ["USA"],
+    "Ireland": ["Ireland", "Northern Ireland"],
+    "Northern Ireland": ["Northern Ireland"],
+    "England": ["England"],
+    "Scotland": ["Scotland"],
+    "Wales": ["Wales"]
+  };
+  var clubConfigNode = document.getElementById("club-config");
+  if (clubConfigNode) {
+    try {
+      var clubConfig = JSON.parse(clubConfigNode.textContent);
+      if (clubConfig && clubConfig.homes) clubHomes = lowerKeyMap(clubConfig.homes);
+      if (clubConfig && clubConfig.includes) clubIncludes = clubConfig.includes;
+    } catch (error) {}
+  }
+  var inferredClubHomes = inferClubHomes(index, clubHomes);
+
   if (regionSelect) fillSelect(regionSelect, regionOptions(index));
   if (clubSelect) fillSelect(clubSelect, uniqueList(index, "clubs"));
   if (swimmerSelect) fillSelect(swimmerSelect, uniqueList(index, "swimmers"));
@@ -271,8 +291,90 @@
   }
 
   function optionValues(items, kind) {
-    if (kind === "clubs" || kind === "swimmers") return uniqueList(items, kind);
+    if (kind === "clubs") return clubsForRegion(uniqueList(items, kind), selected(regionSelect));
+    if (kind === "swimmers") return uniqueList(items, kind);
     return unique(items, kind);
+  }
+
+  function clubsForRegion(clubs, region) {
+    var wanted = canonicalRegion(region);
+    if (!wanted) return clubs;
+    var allowed = includesFor(wanted);
+    var out = [];
+    for (var i = 0; i < clubs.length; i++) {
+      var home = homeForClub(clubs[i]);
+      if (home && valueIn(allowed, home)) out.push(clubs[i]);
+    }
+    return out;
+  }
+
+  function includesFor(region) {
+    var key;
+    for (key in clubIncludes) {
+      if (!Object.prototype.hasOwnProperty.call(clubIncludes, key)) continue;
+      if (same(key, region) && clubIncludes[key] && clubIncludes[key].length) return clubIncludes[key];
+    }
+    return [region];
+  }
+
+  function homeForClub(club) {
+    var key = String(club || "").trim().toLowerCase();
+    if (!key) return "";
+    if (clubHomes[key]) return canonicalRegion(clubHomes[key]);
+    if (inferredClubHomes[key]) return inferredClubHomes[key];
+    return "";
+  }
+
+  function inferClubHomes(items, mapped) {
+    var seen = {};
+    var i;
+    var j;
+    for (i = 0; i < items.length; i++) {
+      var regions = officialRegionList(items[i]);
+      if (regions.length !== 1) continue;
+      var clubs = items[i].clubs || [];
+      for (j = 0; j < clubs.length; j++) {
+        var clubKey = String(clubs[j] || "").trim().toLowerCase();
+        if (!clubKey || mapped[clubKey]) continue;
+        if (!seen[clubKey]) seen[clubKey] = {};
+        seen[clubKey][regions[0]] = true;
+      }
+    }
+    var inferred = {};
+    for (var club in seen) {
+      if (!Object.prototype.hasOwnProperty.call(seen, club)) continue;
+      var labels = [];
+      for (var label in seen[club]) {
+        if (Object.prototype.hasOwnProperty.call(seen[club], label)) labels.push(label);
+      }
+      if (labels.length === 1) inferred[club] = labels[0];
+    }
+    return inferred;
+  }
+
+  function officialRegionList(item) {
+    var list = regionList(item);
+    var out = [];
+    var seen = {};
+    for (var i = 0; i < list.length; i++) {
+      var name = canonicalRegion(list[i]);
+      if (!name || !isOfficialRegion(name) || seen[name.toLowerCase()]) continue;
+      seen[name.toLowerCase()] = true;
+      out.push(name);
+    }
+    return out;
+  }
+
+  function lowerKeyMap(source) {
+    var out = {};
+    if (!source) return out;
+    for (var key in source) {
+      if (!Object.prototype.hasOwnProperty.call(source, key)) continue;
+      var value = source[key];
+      if (!key || value == null || value === "") continue;
+      out[String(key).trim().toLowerCase()] = String(value).trim();
+    }
+    return out;
   }
 
   function valueIn(values, value) {
