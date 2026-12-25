@@ -25,7 +25,8 @@ body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;bac
 .wrap{max-width:1080px;margin:0 auto;padding:20px}
 .card{background:var(--card);padding:22px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:16px}
 h1{margin:0 0 6px;font-size:1.6rem}
-.sub{color:var(--muted);margin:0 0 14px}
+.sub{color:var(--muted);margin:0 0 10px}
+.disclaimer{color:var(--muted);font-size:12px;line-height:1.45;margin:0 0 14px}
 .stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
 .stat{background:var(--head);border-radius:8px;padding:10px 14px;min-width:110px}
 .stat b{display:block;font-size:1.2rem;color:var(--acc)}
@@ -53,6 +54,7 @@ footer{text-align:center;color:#999;font-size:12px;padding:12px}
 <div class="card">
 <h1>Swimming Results</h1>
 <p class="sub">Search athletes, view their races, personal bests and event rankings. Reaction times and splits are shown when the source file included them. Last updated: 23 December 2026 (includes the Swim England National Winter Championships, Irish National Winter Championships, Scottish National Short Course Open, Swim Wales Winter Championships and other December 2026 meets).</p>
+<p class="disclaimer">Disclaimer: Articles, results, and rankings on Transatlantic Swim Dive are compiled from publicly available meet files, governing body releases, and third-party timing data. While we aim for accuracy, we accept no responsibility for errors or omissions in the underlying source data; official results published by the meet host or governing body remain authoritative.</p>
 <div class="stats" id="stats"></div>
 <div class="tabs">
 <button class="on" id="tab-search" onclick="tab('search')">Athlete Search</button>
