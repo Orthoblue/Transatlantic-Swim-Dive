@@ -223,7 +223,7 @@
     var ctSec = row.ct ? parseTimeSec(row.ct) : null;
     var targetSec = qtSec != null ? qtSec : ctSec;
     if (targetSec == null) return null;
-    var targetLabel = qtSec != null ? (row.qt_label || "QT") : (row.ct_label || "CT");
+    var targetLabel = qtSec != null ? shortTargetLabel(row.qt_label, "QT") : shortTargetLabel(row.ct_label, "CT");
     var diff = Math.round((pbUsed - targetSec) * 100) / 100;
     var res = { converted: converted, pbUsed: pbUsed, diff: diff, target: targetSec, targetLabel: targetLabel, hit: diff <= 0 };
     if (diff <= 0) {
@@ -232,7 +232,7 @@
       res.detail = "(−" + fmtGap(diff) + ")";
     } else if (qtSec != null && ctSec != null && pbUsed <= ctSec) {
       res.cls = "cuts-pb-cons";
-      res.label = "Under " + (row.ct_label || "CT");
+      res.label = /provisional/i.test(row.ct_label || "") ? "Provisional" : "Consideration";
       res.detail = "(+" + fmtGap(diff) + " to " + targetLabel + ")";
       res.hit = false;
       res.consideration = true;
@@ -244,11 +244,22 @@
     return res;
   }
 
-  function pbBadgeHtml(ev) {
-    if (!ev) return "<td>—</td>";
+  // Short, scannable names for the standard a PB is measured against.
+  function shortTargetLabel(label, fallback) {
+    var l = String(label || "");
+    if (/provisional/i.test(l)) return "Provisional";
+    if (/consideration|cqt|^ct$/i.test(l)) return "CT";
+    if (/auto/i.test(l)) return "Auto";
+    if (/qualifying|qt/i.test(l)) return "QT";
+    return l || fallback;
+  }
+
+  function pbBadgeHtml(ev, extraCls) {
+    var clsAttr = extraCls ? ' class="' + extraCls + '"' : "";
+    if (!ev) return "<td" + clsAttr + ">—</td>";
     var conv = ev.converted ? ' <span class="cuts-pb-conv" title="PB converted to ' + esc(ev.rowCourse || "") + '">conv.</span>' : "";
     var title = ev.converted ? ' title="Your PB converts to ' + esc(fmtSec(ev.pbUsed)) + " " + esc(ev.rowCourse || "") + '"' : "";
-    return '<td><span class="cuts-pb-pill ' + ev.cls + '"' + title + ">" + esc(ev.label) + (ev.detail ? " <strong>" + esc(ev.detail) + "</strong>" : "") + conv + "</span></td>";
+    return "<td" + clsAttr + '><span class="cuts-pb-pill ' + ev.cls + '"' + title + ">" + esc(ev.label) + (ev.detail ? " <strong>" + esc(ev.detail) + "</strong>" : "") + conv + "</span></td>";
   }
 
   function hidePbSummary() {
@@ -449,10 +460,12 @@
           var hasCt = mRows.some(function (r) { return r.ct != null; });
 
           out.push('<div class="cuts-table-wrap"><table class="cuts-table"><thead><tr>');
-          out.push('<th scope="col">Event</th><th scope="col">Category</th><th scope="col">Age</th><th scope="col">Course</th>');
+          out.push('<th scope="col">Event</th>');
+          if (pbActive) out.push('<th scope="col" class="cuts-pb-col-m">vs Your PB</th>');
+          out.push('<th scope="col">Category</th><th scope="col">Age</th><th scope="col">Course</th>');
           if (hasQt) out.push('<th scope="col" class="num">Qualifying</th>');
           if (hasCt) out.push('<th scope="col" class="num">Consideration</th>');
-          if (pbActive) out.push('<th scope="col">vs Your PB</th>');
+          if (pbActive) out.push('<th scope="col" class="cuts-pb-col-d">vs Your PB</th>');
           out.push("</tr></thead><tbody>");
 
           displayRows.forEach(function (r) {
@@ -475,12 +488,13 @@
             var rowCls = pbEval ? ' class="row-' + pbEval.cls + '"' : "";
             out.push("<tr" + rowCls + ">");
             out.push('<td class="cuts-ev">' + esc(r.event) + "</td>");
+            if (pbActive) out.push(pbBadgeHtml(pbEval, "cuts-pb-col-m"));
             out.push("<td>" + esc(GENDER_LABELS[r.gender] || r.gender) + "</td>");
             out.push("<td>" + esc(r.age) + "</td>");
             out.push('<td><span class="cuts-course-tag">' + esc(r.course) + "</span></td>");
             if (hasQt) out.push('<td class="num cuts-time">' + (r.qt ? esc(r.qt) : '<span class="cuts-dash">—</span>') + "</td>");
             if (hasCt) out.push('<td class="num cuts-time">' + (r.ct ? esc(r.ct) : '<span class="cuts-dash">—</span>') + "</td>");
-            if (pbActive) out.push(pbBadgeHtml(pbEval));
+            if (pbActive) out.push(pbBadgeHtml(pbEval, "cuts-pb-col-d"));
             out.push("</tr>");
           });
 

@@ -4269,3 +4269,30 @@ body.has-club-snow .header-inner {
   text-align: center;
   line-height: 1.2;
 }
+
+/* NB-89 polish: PB status column sits beside Event on narrow screens */
+.cuts-table .cuts-pb-col-m {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .cuts-table .cuts-pb-col-m {
+    display: table-cell;
+  }
+
+  .cuts-table .cuts-pb-col-d {
+    display: none;
+  }
+
+  .cuts-table th,
+  .cuts-table td {
+    padding-left: 0.45rem;
+    padding-right: 0.45rem;
+  }
+
+  .cuts-pb-col-m .cuts-pb-pill {
+    padding: 0.18rem 0.45rem;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+}
