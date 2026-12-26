@@ -7,7 +7,7 @@
   var indexUrl = form.getAttribute("data-index") || "/cuts/index.json";
   var baseUrl = form.getAttribute("data-base") || "/cuts/";
   var pillsWrap = document.getElementById("cuts-org-pills");
-  var searchEl = document.getElementById("cuts-search");
+  var countryEl = document.getElementById("cuts-country");
   var levelEl = document.getElementById("cuts-level");
   var meetEl = document.getElementById("cuts-meet");
   var genderEl = document.getElementById("cuts-gender");
@@ -30,6 +30,40 @@
   var MEETS_BY_ID = {};
   var CACHE = {}; // meetId -> rows[]
   var activeOrg = "all";
+  // Country dropdown -> governing bodies. UK (All) = Aquatics GB + the Home Nations.
+  var COUNTRY_ORGS = {
+    uk: ["Aquatics GB", "Swim England", "Swim Wales", "Scottish Swimming"],
+    england: ["Swim England"],
+    scotland: ["Scottish Swimming"],
+    wales: ["Swim Wales"],
+    gb: ["Aquatics GB"],
+    ireland: ["Swim Ireland"],
+    usa: ["NCAA"]
+  };
+  var ORG_COUNTRY = {
+    "all": "all",
+    "Swim England": "england",
+    "Aquatics GB": "gb",
+    "Swim Wales": "wales",
+    "Scottish Swimming": "scotland",
+    "Swim Ireland": "ireland",
+    "NCAA": "usa"
+  };
+
+  function countryMatches(m, country) {
+    if (!country || country === "all") return true;
+    var orgs = COUNTRY_ORGS[country];
+    return !orgs || orgs.indexOf(m.org) !== -1;
+  }
+
+  function setActiveOrg(org) {
+    activeOrg = org;
+    Array.prototype.forEach.call(pillsWrap.querySelectorAll("button[data-org]"), function (b) {
+      var on = b.getAttribute("data-org") === org;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+  }
   var expandedMeets = {};
   var INITIAL_ROW_CAP = 80;
   var AUTO_LOAD_LIMIT = 4;
@@ -91,17 +125,14 @@
 
   function getScopedMeets() {
     if (!MANIFEST) return [];
-    var q = searchEl.value.trim().toLowerCase();
+    var country = countryEl ? countryEl.value : "all";
     var lvl = levelEl.value;
     var crs = courseEl.value;
     return MANIFEST.meets.filter(function (m) {
       if (activeOrg !== "all" && m.org !== activeOrg) return false;
+      if (!countryMatches(m, country)) return false;
       if (lvl !== "all" && m.level !== lvl) return false;
       if (crs !== "all" && m.courses.indexOf(crs) === -1) return false;
-      if (q) {
-        var hay = (m.name + " " + m.short_name + " " + m.org + " " + (m.region || "") + " " + m.level + " " + m.season).toLowerCase();
-        if (hay.indexOf(q) === -1) return false;
-      }
       return true;
     });
   }
@@ -330,7 +361,7 @@
       scopedMeets.length +
       " official competitions (" +
       totalRows.toLocaleString() +
-      " verified standards) — pick a competition or search by county/region";
+      " verified standards) — pick a country or competition to view its standards";
     metaEl.textContent = "Data loads on demand for fast browsing";
 
     var out = ['<div class="cuts-meet-grid">'];
@@ -565,7 +596,7 @@
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
-    searchEl.value = "";
+    if (countryEl) countryEl.value = "all";
     levelEl.value = "all";
     courseEl.value = "all";
     populateMeetOptions();
@@ -578,22 +609,27 @@
   pillsWrap.addEventListener("click", function (ev) {
     var btn = ev.target.closest("button[data-org]");
     if (!btn) return;
-    activeOrg = btn.getAttribute("data-org");
-    Array.prototype.forEach.call(pillsWrap.querySelectorAll("button[data-org]"), function (b) {
-      var on = b === btn;
-      b.classList.toggle("is-active", on);
-      b.setAttribute("aria-selected", on ? "true" : "false");
-    });
+    setActiveOrg(btn.getAttribute("data-org"));
+    if (countryEl) countryEl.value = ORG_COUNTRY[activeOrg] || "all";
     populateMeetOptions();
     populateAgeOptions();
     render();
   });
 
-  searchEl.addEventListener("input", function () {
-    populateMeetOptions();
-    populateAgeOptions();
-    render();
-  });
+  if (countryEl) {
+    countryEl.addEventListener("change", function () {
+      var c = countryEl.value;
+      // Keep the organisation pills in step: a single-nation country selects its pill, UK (All) / All select All.
+      var org = "all";
+      for (var key in ORG_COUNTRY) {
+        if (ORG_COUNTRY[key] === c && key !== "all") org = key;
+      }
+      setActiveOrg(org);
+      populateMeetOptions();
+      populateAgeOptions();
+      render();
+    });
+  }
 
   levelEl.addEventListener("change", function () {
     populateMeetOptions();
@@ -659,7 +695,7 @@
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
-    searchEl.value = "";
+    if (countryEl) countryEl.value = "all";
     levelEl.value = "all";
     meetEl.value = "all";
     genderEl.value = "all";

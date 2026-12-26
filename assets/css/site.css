@@ -4296,3 +4296,31 @@ body.has-club-snow .header-inner {
     white-space: nowrap;
   }
 }
+
+/* NB-89: Country dropdown replaces the competition search box */
+.cuts-field-country {
+  grid-column: span 2;
+}
+
+.cuts-field label {
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .cuts-filters-uk {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cuts-field-country,
+  .cuts-filters-uk .cuts-field-meet {
+    grid-column: auto;
+  }
+
+  .cuts-filters-uk > .cuts-field:nth-child(n) {
+    grid-column: auto;
+  }
+
+  .cuts-filters-uk .cuts-field label {
+    white-space: nowrap;
+  }
+}

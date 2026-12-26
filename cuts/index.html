@@ -26,9 +26,18 @@ description: Search 7,200+ official qualifying and consideration times across Sw
 <section class="cuts-panel" aria-labelledby="cuts-filter-heading">
   <h2 id="cuts-filter-heading" class="sr-only">Filter qualifying times</h2>
   <form class="cuts-filters cuts-filters-uk" id="cuts-filters" data-index="{{ '/cuts/index.json' | relative_url }}" data-base="{{ '/cuts/' | relative_url }}" novalidate>
-    <div class="cuts-field cuts-field-search">
-      <label for="cuts-search">Search competition / county</label>
-      <input id="cuts-search" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. Devon, Kent, East Midlands, Wales…">
+    <div class="cuts-field cuts-field-country">
+      <label for="cuts-country">Country</label>
+      <select id="cuts-country" name="country">
+        <option value="all">All countries</option>
+        <option value="uk">UK (All)</option>
+        <option value="england">England</option>
+        <option value="scotland">Scotland</option>
+        <option value="wales">Wales</option>
+        <option value="gb">Great Britain (Aquatics GB)</option>
+        <option value="ireland">Ireland</option>
+        <option value="usa">United States</option>
+      </select>
     </div>
 
     <div class="cuts-field">
@@ -102,7 +111,7 @@ description: Search 7,200+ official qualifying and consideration times across Sw
       </div>
     </div>
 
-    <p class="cuts-pb-hint" id="cuts-pb-hint">Enter your PB, then choose the <strong>Event</strong> to see which cuts you have hit. PBs from a different pool length are converted automatically. Choose a competition or search by county/region to load its official standards instantly. Need to convert your PB from another pool length? <a href="{{ '/converter/' | relative_url }}">Use the Swim Time Converter</a>.</p>
+    <p class="cuts-pb-hint" id="cuts-pb-hint">Enter your PB, then choose the <strong>Event</strong> to see which cuts you have hit. PBs from a different pool length are converted automatically. Choose a country or competition to load its official standards instantly. Need to convert your PB from another pool length? <a href="{{ '/converter/' | relative_url }}">Use the Swim Time Converter</a>.</p>
     <p class="cuts-error" id="cuts-error" role="alert"></p>
   </form>
 </section>
