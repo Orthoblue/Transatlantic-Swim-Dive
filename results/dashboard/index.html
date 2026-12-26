@@ -581,7 +581,7 @@ function stats(){
     return evs[b]-evs[a]||a.localeCompare(b);
   });
   var sel=document.getElementById("re");
-  sel.innerHTML=names.map(function(n){return "<option value=\""+esc(n)+"\">"+esc(n)+" ("+evs[n]+")</option>";}).join("");
+  sel.innerHTML=names.map(function(n){return "<option value=\""+esc(n)+"\">"+esc(n)+"</option>";}).join("");
   if(names.indexOf("100 Free")>=0) sel.value="100 Free";
 }
 function tab(id){
