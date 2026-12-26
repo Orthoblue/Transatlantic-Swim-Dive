@@ -1,35 +1,100 @@
 {%- assign here = page.url | default: "/" -%}
-{%- assign on_news = false -%}
+{%- comment -%}
+  Header navigation: News, Swimming, Diving, Links.
+  News, Swimming and Links are dropdowns opened by a button trigger.
+  The footer keeps the flat list in footer-links.html.
+{%- endcomment -%}
+{%- assign on_home = false -%}
 {%- if here == "/" or here == "/index.html" -%}
+  {%- assign on_home = true -%}
+{%- endif -%}
+{%- assign on_audio = false -%}
+{%- if here contains "/audio" -%}
+  {%- assign on_audio = true -%}
+{%- endif -%}
+{%- assign on_podcast = false -%}
+{%- if here contains "/podcast" -%}
+  {%- assign on_podcast = true -%}
+{%- endif -%}
+{%- assign on_news = false -%}
+{%- if on_home or on_audio or on_podcast -%}
   {%- assign on_news = true -%}
 {%- endif -%}
-{%- assign on_swimming = false -%}
+
+{%- assign on_swimming_news = false -%}
 {%- if here == "/swimming/" or here == "/swimming/index.html" -%}
-  {%- assign on_swimming = true -%}
+  {%- assign on_swimming_news = true -%}
 {%- endif -%}
 {%- if here contains "/articles" -%}
   {%- unless here contains "/diving/" -%}
-    {%- assign on_swimming = true -%}
+    {%- assign on_swimming_news = true -%}
   {%- endunless -%}
 {%- endif -%}
-{%- assign on_diving = false -%}
-{%- if here == "/diving/" or here == "/diving/index.html" or here contains "/diving/articles" -%}
-  {%- assign on_diving = true -%}
+{%- assign on_results = false -%}
+{%- if here contains "/results/" -%}
+  {%- assign on_results = true -%}
 {%- endif -%}
 {%- assign on_calendar = false -%}
 {%- if here == "/calendar/" or here == "/calendar/index.html" or here == "/ireland-calendar/" or here == "/ireland-calendar/index.html" or here == "/us-calendar/" or here == "/us-calendar/index.html" -%}
   {%- assign on_calendar = true -%}
 {%- endif -%}
+{%- assign on_cuts = false -%}
+{%- if here contains "/cuts/" -%}
+  {%- assign on_cuts = true -%}
+{%- endif -%}
+{%- assign on_converter = false -%}
+{%- if here contains "/converter" -%}
+  {%- assign on_converter = true -%}
+{%- endif -%}
+{%- assign on_swimming = false -%}
+{%- if on_swimming_news or on_results or on_calendar or on_cuts or on_converter -%}
+  {%- assign on_swimming = true -%}
+{%- endif -%}
+
+{%- assign on_diving = false -%}
+{%- if here == "/diving/" or here == "/diving/index.html" or here contains "/diving/articles" -%}
+  {%- assign on_diving = true -%}
+{%- endif -%}
+
+{%- assign on_links_page = false -%}
+{%- if here contains "/links" -%}
+  {%- assign on_links_page = true -%}
+{%- endif -%}
+{%- assign on_about = false -%}
+{%- if here contains "/about" -%}
+  {%- assign on_about = true -%}
+{%- endif -%}
+{%- assign on_links = false -%}
+{%- if on_links_page or on_about -%}
+  {%- assign on_links = true -%}
+{%- endif -%}
 <ul class="nav-list">
-  <li><a href="{{ '/' | relative_url }}"{% if on_news %} aria-current="page"{% endif %}>News</a></li>
-  <li><a href="{{ '/swimming/' | relative_url }}"{% if on_swimming %} aria-current="page"{% endif %}>Swimming</a></li>
-  <li><a href="{{ '/results/' | relative_url }}"{% if here == "/results/" or here == "/results/index.html" %} aria-current="page"{% endif %}>Swimming Results</a></li>
-  <li><a href="{{ '/calendar/' | relative_url }}"{% if on_calendar %} aria-current="page"{% endif %}>Calendar</a></li>
-  <li><a href="{{ '/diving/' | relative_url }}"{% if on_diving %} aria-current="page"{% endif %}>Diving</a></li>
-  <li><a href="{{ '/audio/' | relative_url }}"{% if here contains "/audio" %} aria-current="page"{% endif %}>Audio reports</a></li>
-  <li><a href="{{ '/podcast/' | relative_url }}"{% if here contains "/podcast" %} aria-current="page"{% endif %}>Podcast</a></li>
-  <li><a href="{{ '/converter/' | relative_url }}"{% if here == "/converter/" or here == "/converter/index.html" %} aria-current="page"{% endif %}>Converter</a></li>
-  <li><a href="{{ '/cuts/' | relative_url }}"{% if here == "/cuts/" or here == "/cuts/index.html" %} aria-current="page"{% endif %}>Cuts</a></li>
-  <li><a href="{{ '/links/' | relative_url }}"{% if here contains "/links" %} aria-current="page"{% endif %}>Links</a></li>
-  <li><a href="{{ '/about/' | relative_url }}"{% if here contains "/about" %} aria-current="page"{% endif %}>About</a></li>
+  <li class="nav-item has-dropdown">
+    <button type="button" class="nav-trigger{% if on_news %} is-current{% endif %}" aria-expanded="false" aria-haspopup="true" aria-controls="nav-menu-news">News<span class="nav-caret" aria-hidden="true"></span></button>
+    <ul class="nav-dropdown" id="nav-menu-news" aria-label="News">
+      <li><a href="{{ '/' | relative_url }}"{% if on_home %} aria-current="page"{% endif %}>Latest News</a></li>
+      <li><a href="{{ '/audio/' | relative_url }}"{% if on_audio %} aria-current="page"{% endif %}>Audio reports</a></li>
+      <li><a href="{{ '/podcast/' | relative_url }}"{% if on_podcast %} aria-current="page"{% endif %}>Podcast</a></li>
+    </ul>
+  </li>
+  <li class="nav-item has-dropdown">
+    <button type="button" class="nav-trigger{% if on_swimming %} is-current{% endif %}" aria-expanded="false" aria-haspopup="true" aria-controls="nav-menu-swimming">Swimming<span class="nav-caret" aria-hidden="true"></span></button>
+    <ul class="nav-dropdown" id="nav-menu-swimming" aria-label="Swimming">
+      <li><a href="{{ '/swimming/' | relative_url }}"{% if on_swimming_news %} aria-current="page"{% endif %}>Swimming News</a></li>
+      <li><a href="{{ '/results/' | relative_url }}"{% if on_results %} aria-current="page"{% endif %}>Swimming Results</a></li>
+      <li><a href="{{ '/calendar/' | relative_url }}"{% if on_calendar %} aria-current="page"{% endif %}>Calendar</a></li>
+      <li><a href="{{ '/cuts/' | relative_url }}"{% if on_cuts %} aria-current="page"{% endif %}>Cuts</a></li>
+      <li><a href="{{ '/converter/' | relative_url }}"{% if on_converter %} aria-current="page"{% endif %}>Converter</a></li>
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a href="{{ '/diving/' | relative_url }}"{% if on_diving %} aria-current="page"{% endif %}>Diving</a>
+  </li>
+  <li class="nav-item has-dropdown nav-item-end">
+    <button type="button" class="nav-trigger{% if on_links %} is-current{% endif %}" aria-expanded="false" aria-haspopup="true" aria-controls="nav-menu-links">Links<span class="nav-caret" aria-hidden="true"></span></button>
+    <ul class="nav-dropdown" id="nav-menu-links" aria-label="Links">
+      <li><a href="{{ '/links/' | relative_url }}"{% if on_links_page %} aria-current="page"{% endif %}>Useful Links</a></li>
+      <li><a href="{{ '/about/' | relative_url }}"{% if on_about %} aria-current="page"{% endif %}>About</a></li>
+    </ul>
+  </li>
 </ul>

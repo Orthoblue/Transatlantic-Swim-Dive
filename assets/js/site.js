@@ -730,3 +730,189 @@
   if (dismissed() || expired()) return;
   timer = window.setTimeout(open, 1200);
 })();
+
+
+// Header navigation dropdowns (News, Swimming, Links).
+(function () {
+  var nav = document.querySelector(".site-nav");
+  if (!nav) return;
+  var items = Array.prototype.slice.call(nav.querySelectorAll(".has-dropdown"));
+  if (!items.length) return;
+
+  document.documentElement.classList.add("nav-js");
+
+  var desktop = window.matchMedia("(min-width: 761px)");
+  var canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+  var closeTimers = [];
+
+  function triggerOf(item) {
+    return item.querySelector(".nav-trigger");
+  }
+
+  function isOpen(item) {
+    return item.classList.contains("is-open");
+  }
+
+  function setOpen(item, open) {
+    item.classList.toggle("is-open", open);
+    if (open) item.classList.remove("is-dismissed");
+    var trigger = triggerOf(item);
+    if (trigger) trigger.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function closeAll(except) {
+    items.forEach(function (item) {
+      if (item !== except && isOpen(item)) setOpen(item, false);
+    });
+  }
+
+  function clearTimer(item) {
+    if (item._navTimer) {
+      window.clearTimeout(item._navTimer);
+      item._navTimer = null;
+    }
+  }
+
+  items.forEach(function (item) {
+    var trigger = triggerOf(item);
+    if (!trigger) return;
+    var openedByHover = false;
+    var suppressFocusOpen = false;
+
+    trigger.addEventListener("click", function () {
+      clearTimer(item);
+      if (!desktop.matches) {
+        var willOpen = !isOpen(item);
+        closeAll(item);
+        setOpen(item, willOpen);
+        return;
+      }
+      if (isOpen(item) && openedByHover && !item.classList.contains("is-dismissed")) {
+        // The pointer already opened it by hovering; the click keeps it open.
+        openedByHover = false;
+        return;
+      }
+      if (isOpen(item) && !item.classList.contains("is-dismissed")) {
+        setOpen(item, false);
+        item.classList.add("is-dismissed");
+      } else {
+        closeAll(item);
+        item.classList.remove("is-dismissed");
+        setOpen(item, true);
+        openedByHover = false;
+      }
+    });
+
+    item.addEventListener("mouseenter", function () {
+      if (!desktop.matches || !canHover.matches) return;
+      clearTimer(item);
+      closeAll(item);
+      item.classList.remove("is-dismissed");
+      if (!isOpen(item)) {
+        setOpen(item, true);
+        openedByHover = true;
+      }
+    });
+
+    item.addEventListener("mouseleave", function () {
+      if (!desktop.matches || !canHover.matches) return;
+      clearTimer(item);
+      item._navTimer = window.setTimeout(function () {
+        item._navTimer = null;
+        if (item.contains(document.activeElement) && !openedByHover) return;
+        setOpen(item, false);
+        item.classList.remove("is-dismissed");
+        openedByHover = false;
+      }, 180);
+      closeTimers.push(item);
+    });
+
+
+    item.addEventListener("focusout", function (event) {
+      if (!desktop.matches) return;
+      var next = event.relatedTarget;
+      if (next && item.contains(next)) return;
+      setOpen(item, false);
+      item.classList.remove("is-dismissed");
+      openedByHover = false;
+    });
+
+    item.addEventListener("keydown", function (event) {
+      var key = event.key;
+      if (key === "Escape" || key === "Esc") {
+        if (!isOpen(item) && !item.matches(":hover") && !item.contains(document.activeElement)) return;
+        event.preventDefault();
+        clearTimer(item);
+        setOpen(item, false);
+        item.classList.add("is-dismissed");
+        openedByHover = false;
+        suppressFocusOpen = true;
+        trigger.focus();
+        suppressFocusOpen = false;
+        return;
+      }
+      if (key === "ArrowDown" || key === "ArrowUp") {
+        var links = Array.prototype.slice.call(item.querySelectorAll(".nav-dropdown a"));
+        if (!links.length) return;
+        event.preventDefault();
+        closeAll(item);
+        item.classList.remove("is-dismissed");
+        setOpen(item, true);
+        var index = links.indexOf(document.activeElement);
+        if (event.target === trigger || index === -1) {
+          (key === "ArrowDown" ? links[0] : links[links.length - 1]).focus();
+        } else if (key === "ArrowDown") {
+          links[(index + 1) % links.length].focus();
+        } else {
+          links[(index - 1 + links.length) % links.length].focus();
+        }
+      }
+    });
+
+    // Leaving the trigger with the keyboard clears a dismissal.
+    trigger.addEventListener("blur", function () {
+      window.setTimeout(function () {
+        if (!item.contains(document.activeElement)) item.classList.remove("is-dismissed");
+      }, 0);
+    });
+  });
+
+  document.addEventListener("click", function (event) {
+    if (nav.contains(event.target)) {
+      var insideItem = items.some(function (item) { return item.contains(event.target); });
+      if (insideItem) return;
+    }
+    closeAll(null);
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape" && event.key !== "Esc") return;
+    var open = items.filter(isOpen);
+    if (!open.length) return;
+    open.forEach(function (item) {
+      setOpen(item, false);
+      if (desktop.matches) item.classList.add("is-dismissed");
+    });
+  });
+
+  function onBreakpointChange() {
+    items.forEach(function (item) {
+      clearTimer(item);
+      setOpen(item, false);
+      item.classList.remove("is-dismissed");
+    });
+  }
+  if (desktop.addEventListener) desktop.addEventListener("change", onBreakpointChange);
+  else if (desktop.addListener) desktop.addListener(onBreakpointChange);
+
+  // Closing the mobile drawer resets any expanded groups.
+  var toggle = document.getElementById("nav-toggle");
+  if (toggle) {
+    toggle.addEventListener("change", function () {
+      if (!toggle.checked && !desktop.matches) {
+        items.forEach(function (item) { setOpen(item, false); });
+      }
+    });
+  }
+})();
+

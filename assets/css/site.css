@@ -3461,3 +3461,229 @@ body.has-club-snow .header-inner {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Header navigation dropdowns: News, Swimming, Diving, Links */
+.site-header {
+  z-index: 30;
+}
+
+.site-nav .nav-list > .nav-item {
+  position: relative;
+}
+
+.site-nav .nav-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.5rem;
+  padding: 0.3rem 0.8rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: inherit;
+  font-weight: 600;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+.site-nav .nav-trigger:hover,
+.site-nav .has-dropdown.is-open > .nav-trigger {
+  background: var(--green-soft);
+  color: var(--green-dark);
+}
+
+.site-nav .nav-trigger.is-current {
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+}
+
+.site-nav .nav-caret {
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-top: -0.2rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.18s ease, margin-top 0.18s ease;
+}
+
+.site-nav .nav-dropdown {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav .nav-dropdown a {
+  white-space: nowrap;
+}
+
+@media (min-width: 761px) {
+  .site-nav .nav-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 50;
+    min-width: 12.5rem;
+    margin-top: 0.35rem;
+    padding: 0.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 2px 0 rgba(18, 20, 26, 0.04), 0 18px 40px rgba(18, 20, 26, 0.14);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.3rem);
+    pointer-events: none;
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s linear 0.16s;
+  }
+
+  /* Invisible bridge so the pointer can travel from the trigger into the menu. */
+  .site-nav .nav-dropdown::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -0.6rem;
+    height: 0.6rem;
+  }
+
+  .site-nav .nav-item-end .nav-dropdown {
+    left: auto;
+    right: 0;
+  }
+
+  .site-nav .nav-dropdown a {
+    display: flex;
+    width: 100%;
+    border-radius: 10px;
+  }
+
+  .site-nav .has-dropdown.is-open > .nav-dropdown,
+  .site-nav .has-dropdown:focus-within > .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s;
+  }
+
+  .site-nav .has-dropdown.is-open > .nav-trigger .nav-caret,
+  .site-nav .has-dropdown:focus-within > .nav-trigger .nav-caret {
+    margin-top: 0.15rem;
+    transform: rotate(225deg);
+  }
+
+  /* Escape closes the menu even while focus stays on its trigger. */
+  .site-nav .has-dropdown.is-dismissed > .nav-dropdown {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.3rem);
+    pointer-events: none;
+  }
+
+  .site-nav .has-dropdown.is-dismissed > .nav-trigger .nav-caret {
+    margin-top: -0.2rem;
+    transform: rotate(45deg);
+  }
+}
+
+@media (min-width: 761px) and (hover: hover) {
+  .site-nav .has-dropdown:hover > .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s;
+  }
+
+  .site-nav .has-dropdown:hover > .nav-trigger .nav-caret {
+    margin-top: 0.15rem;
+    transform: rotate(225deg);
+  }
+
+  .site-nav .has-dropdown.is-dismissed:hover > .nav-dropdown {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 761px) {
+  .site-nav .nav-trigger {
+    padding-inline: 0.55rem;
+    font-size: 0.92rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-nav .nav-trigger {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    min-height: 2.75rem;
+    text-align: left;
+  }
+
+  .site-nav .nav-dropdown {
+    display: none;
+    margin: 0.1rem 0 0.35rem 0.9rem;
+    padding-left: 0.45rem;
+    border-left: 2px solid var(--line);
+  }
+
+  .site-nav .has-dropdown.is-open > .nav-dropdown {
+    display: block;
+  }
+
+  .site-nav .nav-dropdown a {
+    display: flex;
+    width: 100%;
+    white-space: normal;
+  }
+
+  .site-nav .has-dropdown.is-open > .nav-trigger .nav-caret {
+    margin-top: 0.15rem;
+    transform: rotate(225deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav .nav-dropdown,
+  .site-nav .nav-caret {
+    transition: none;
+  }
+}
+
+
+/* With JavaScript running, the script controls open state via .is-open,
+   so keyboard focus alone does not force a menu open (lets Escape close it). */
+@media (min-width: 761px) {
+  html.nav-js .site-nav .has-dropdown:focus-within:not(.is-open) > .nav-dropdown {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.3rem);
+    pointer-events: none;
+  }
+
+  html.nav-js .site-nav .has-dropdown:focus-within:not(.is-open) > .nav-trigger .nav-caret {
+    margin-top: -0.2rem;
+    transform: rotate(45deg);
+  }
+}
+
+@media (min-width: 761px) and (hover: hover) {
+  html.nav-js .site-nav .has-dropdown:focus-within:not(.is-open):not(.is-dismissed):hover > .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+  }
+}
+
