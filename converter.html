@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Swim Time Converter
+title: Swim Time & Points Converter
 permalink: /converter/
 description: Convert swimming times between short course yards (SCY), short course metres (SCM) and long course metres (LCM), with World Aquatics points for metres times.
 ---
@@ -80,6 +80,72 @@ description: Convert swimming times between short course yards (SCY), short cour
   </div>
 </section>
 
+<section class="points-calc" id="points-calculator" aria-labelledby="points-calc-title">
+  <div class="points-calc-head">
+    <p class="eyebrow">World Aquatics points</p>
+    <h2 id="points-calc-title">World Aquatics (FINA) Points Calculator</h2>
+    <p class="points-calc-lede">Turn a long course or short course metres time into World Aquatics points, or find the time you need for a points target. Uses the official formula P = 1000 × (base time ÷ time)³, truncated to a whole number.</p>
+    <p class="points-calc-version">Base times: <strong>World Aquatics Points – Base Times 2026</strong> (LCM 2026 valid 1 January – 31 December 2026; SCM 2026 valid 1 September 2026 – 31 August 2027). <a href="https://www.worldaquatics.com/swimming/points" target="_blank" rel="noopener noreferrer">Official source<span class="sr-only"> (opens in a new tab)</span></a></p>
+  </div>
+
+  <div class="points-calc-grid">
+    <form class="converter-form points-form" id="points-form" novalidate>
+      <fieldset class="conv-field conv-gender points-mode">
+        <legend>Calculate</legend>
+        <div class="conv-segment">
+          <label><input type="radio" name="points-mode" value="time" checked> <span>Time → Points</span></label>
+          <label><input type="radio" name="points-mode" value="points"> <span>Points → Time</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="conv-field conv-gender">
+        <legend>Gender</legend>
+        <div class="conv-segment">
+          <label><input type="radio" name="points-gender" value="men" checked> <span>Men</span></label>
+          <label><input type="radio" name="points-gender" value="women"> <span>Women</span></label>
+        </div>
+      </fieldset>
+
+      <div class="conv-field">
+        <label for="points-course">Course</label>
+        <select id="points-course" name="course">
+          <option value="LCM" selected>LCM (50 m)</option>
+          <option value="SCM">SCM (25 m)</option>
+        </select>
+      </div>
+
+      <div class="conv-field">
+        <label for="points-event">Event</label>
+        <select id="points-event" name="event"></select>
+      </div>
+
+      <div class="conv-field points-input-time" id="points-time-field">
+        <label for="points-time">Time</label>
+        <input id="points-time" name="time" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 50.40 or 1:48.50" aria-describedby="points-error">
+      </div>
+
+      <div class="conv-field points-input-points" id="points-points-field" hidden>
+        <label for="points-target">Target points</label>
+        <input id="points-target" name="points" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="e.g. 700" aria-describedby="points-error">
+      </div>
+
+      <p class="conv-error" id="points-error" role="alert"></p>
+    </form>
+
+    <div class="points-result is-idle" id="points-result" aria-live="polite">
+      <p class="points-result-label" id="points-result-label">World Aquatics points</p>
+      <p class="points-result-value" id="points-result-value">—</p>
+      <p class="points-result-detail" id="points-result-detail">Enter a time to see its points.</p>
+      <dl class="points-base">
+        <div><dt>Event</dt><dd id="points-base-event">100 m Freestyle · LCM · Men</dd></div>
+        <div><dt>Official base time</dt><dd id="points-base-time">—</dd></div>
+        <div><dt>Base-time table</dt><dd id="points-base-table">LCM 2026</dd></div>
+      </dl>
+    </div>
+  </div>
+  <p class="points-calc-note">World Aquatics does not publish base times for yards (SCY), so points are calculated for LCM and SCM only. Convert a yards time with the converter above first. Points are shown as calculated; published World Aquatics tables list performances from 100 to 1100 points.</p>
+</section>
+
 <section class="converter-method" aria-labelledby="converter-method-title">
   <h2 id="converter-method-title">How the conversion works</h2>
   <p>Converted times use the course-conversion formula that <a href="https://motion-help.sportsengine.com/en/articles/8538107-how-to-perform-course-conversion-factoring-of-times" target="_blank" rel="noopener noreferrer">SportsEngine Motion publishes for USA Swimming teams<span class="sr-only"> (opens in a new tab)</span></a>. Times are worked in hundredths of a second and rounded to the nearest hundredth.</p>
@@ -93,4 +159,7 @@ description: Convert swimming times between short course yards (SCY), short cour
   <p>For comparison, the NCAA Division I 2026-27 qualifying standards convert 25 m times to 25 yd by multiplying by 0.906 (1.153 for 400 m to 500 yd and 800 m to 1000 yd, 1.013 for 1500 m to 1650 yd), carrying five decimal places and dropping anything smaller than a hundredth. The NCAA does not convert long course times, and those factors differ from the ones used here.</p>
   <p class="converter-disclaimer"><strong>Please note:</strong> converted times and points are estimates for comparison and recruiting only. Official meet entries, qualifying times and records follow each meet host's and federation's own conversion rules.</p>
 </section>
-<script src="{{ '/assets/js/converter.js' | relative_url }}"><\/script>
+<script src="{{ '/assets/js/converter.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/points.js' | relative_url }}"></script>
+
+{% include email-signup.html compact=true %}

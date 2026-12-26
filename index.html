@@ -13,6 +13,16 @@ description: Swimming and diving news from Ireland, the UK and the United States
   <p class="hero-lede">A site for fans of swimming and diving on both sides of the Atlantic. Headlines from swimming and diving, newest first.</p>
 </section>
 
+<nav class="quick-tools" aria-label="Quick tools">
+  <p class="quick-tools-label">Quick tools</p>
+  <ul class="quick-tools-list">
+    <li><a class="quick-tool" href="{{ '/results/' | relative_url }}"><span class="quick-tool-name">Swimming Results</span><span class="quick-tool-desc">Search athletes, PBs &amp; rankings</span></a></li>
+    <li><a class="quick-tool" href="{{ '/cuts/' | relative_url }}"><span class="quick-tool-name">Qualifying Cuts</span><span class="quick-tool-desc">County, regional &amp; national standards</span></a></li>
+    <li><a class="quick-tool" href="{{ '/calendar/' | relative_url }}"><span class="quick-tool-name">Meets Calendar</span><span class="quick-tool-desc">Upcoming meets in GB, Ireland &amp; USA</span></a></li>
+    <li><a class="quick-tool" href="{{ '/converter/' | relative_url }}"><span class="quick-tool-name">Time &amp; Points Converter</span><span class="quick-tool-desc">SCY, SCM, LCM &amp; World Aquatics points</span></a></li>
+  </ul>
+</nav>
+
 <section class="latest headlines" aria-labelledby="news-heading">
   <div class="section-label">
     <h2 id="news-heading">Latest headlines</h2>
@@ -22,17 +32,28 @@ description: Swimming and diving news from Ireland, the UK and the United States
     </span>
   </div>
   {% if news_articles.size > 0 %}
-  <div class="headline-list">
+  <div class="region-filter" id="home-region-filter" role="group" aria-label="Filter headlines by region" hidden>
+    <button class="region-pill is-active" type="button" data-region="all" aria-pressed="true">All</button>
+    <button class="region-pill" type="button" data-region="uk" aria-pressed="false">UK</button>
+    <button class="region-pill" type="button" data-region="ireland" aria-pressed="false">Ireland</button>
+    <button class="region-pill" type="button" data-region="usa" aria-pressed="false">USA</button>
+  </div>
+  <div class="headline-list" id="home-headline-list">
     {% for article in news_articles %}
       {% assign sport = news_sports[forloop.index0] %}
       {% assign wr = false %}
       {% if news_wr[forloop.index0] == "1" %}{% assign wr = true %}{% endif %}
-      {% include headline-card.html article=article sport=sport world_record=wr %}
+      {% assign featured = false %}
+      {% if forloop.first %}{% assign featured = true %}{% endif %}
+      {% include headline-card.html article=article sport=sport world_record=wr featured=featured %}
     {% endfor %}
   </div>
+  <p class="empty region-filter-empty" id="home-region-empty" hidden>No headlines for this region yet. <button type="button" class="region-filter-reset" data-region-reset>Show all headlines</button></p>
   {% else %}
   <p class="empty">No headlines yet.</p>
   {% endif %}
 </section>
 
 {% include email-signup.html %}
+
+<script src="{{ '/assets/js/home.js' | relative_url }}"></script>

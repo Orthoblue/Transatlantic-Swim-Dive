@@ -1,0 +1,58 @@
+{%- comment -%}
+  Related articles: up to 4 recent stories (newest first) that share a region
+  with the current article, topped up with recent stories from the same sport.
+  Excludes the current article.
+{%- endcomment -%}
+{%- include select-news.html -%}
+{%- include article-fields.html item=page -%}
+{%- assign current_regions = field_regions -%}
+{%- assign current_url = page.url | split: "/" | join: "/" -%}
+{%- assign current_sport = "Swimming" -%}
+{%- assign page_top = page.path | split: "/" | first -%}
+{%- if page_top == "diving" -%}{%- assign current_sport = "Diving" -%}{%- endif -%}
+{%- assign related_urls = "" | split: "," | shift -%}
+{%- assign related_sports = "" | split: "," | shift -%}
+{%- for pass in (1..2) -%}
+  {%- for cand in news_articles -%}
+    {%- if related_urls.size >= 4 -%}{%- break -%}{%- endif -%}
+    {%- assign cand_url = cand.url | split: "/" | join: "/" -%}
+    {%- if cand_url == current_url -%}{%- continue -%}{%- endif -%}
+    {%- if related_urls contains cand_url -%}{%- continue -%}{%- endif -%}
+    {%- assign cand_sport = news_sports[forloop.index0] -%}
+    {%- assign take = false -%}
+    {%- if pass == 1 -%}
+      {%- include article-fields.html item=cand -%}
+      {%- for cr in current_regions -%}
+        {%- if field_regions contains cr -%}{%- assign take = true -%}{%- break -%}{%- endif -%}
+      {%- endfor -%}
+    {%- else -%}
+      {%- if cand_sport == current_sport -%}{%- assign take = true -%}{%- endif -%}
+    {%- endif -%}
+    {%- if take -%}
+      {%- assign related_urls = related_urls | push: cand_url -%}
+      {%- assign related_sports = related_sports | push: cand_sport -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- if related_urls.size > 0 -%}
+<section class="related-articles" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related articles</h2>
+  <ul class="related-list">
+    {%- for ru in related_urls -%}
+      {%- for cand in news_articles -%}
+        {%- assign cand_url = cand.url | split: "/" | join: "/" -%}
+        {%- if cand_url == ru -%}
+          {%- assign rsport = related_sports[forloop.parentloop.index0] -%}
+          {%- include article-fields.html item=cand -%}
+    <li class="related-item">
+      <p class="related-kicker"><span class="sport-label sport-{{ rsport | downcase | escape }}">{{ rsport | escape }}</span>{%- if field_region != "" %} <span class="related-region">{{ field_region | escape }}</span>{%- endif -%}</p>
+      <h3 class="related-title"><a href="{{ cand.url | relative_url }}">{% include article-title.html item=cand %}</a></h3>
+      {%- if cand.date -%}<p class="related-date"><time datetime="{{ cand.date | date: '%Y-%m-%d' }}">{{ cand.date | date: '%-d %B %Y' }}</time></p>{%- endif -%}
+    </li>
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  </ul>
+</section>
+{%- endif -%}

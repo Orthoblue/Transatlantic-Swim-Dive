@@ -17,6 +17,8 @@
   var pbEl = document.getElementById("cuts-pb");
   var pbCourseEl = document.getElementById("cuts-pb-course");
   var resetBtn = document.getElementById("cuts-reset");
+  var pbClearBtn = document.getElementById("cuts-pb-clear");
+  var pbSummaryEl = document.getElementById("cuts-pb-summary");
   var errorEl = document.getElementById("cuts-error");
   var countEl = document.getElementById("cuts-count");
   var metaEl = document.getElementById("cuts-meta");
@@ -53,6 +55,10 @@
 
   function parseTimeSec(raw) {
     if (!raw) return null;
+    if (window.TSDConverter && window.TSDConverter.parseTime) {
+      var parsed = window.TSDConverter.parseTime(String(raw));
+      return parsed.ok ? parsed.hundredths / 100 : null;
+    }
     var s = String(raw).trim();
     if (!s) return null;
     var m = s.match(/^(\d{1,2}):(\d{2}(?:\.\d{1,2})?)$/);
@@ -160,26 +166,101 @@
       });
   }
 
+  // Map a cuts event name to the converter's event id (same conversion formulas as /converter/).
+  var EVENT_IDS = {
+    "50 Free": "50free", "100 Free": "100free", "200 Free": "200free", "400 Free": "400free",
+    "500 Free": "400free", "800 Free": "800free", "1000 Free": "800free", "1500 Free": "1500free", "1650 Free": "1500free",
+    "50 Back": "50back", "100 Back": "100back", "200 Back": "200back",
+    "50 Breast": "50breast", "100 Breast": "100breast", "200 Breast": "200breast",
+    "50 Fly": "50fly", "100 Fly": "100fly", "200 Fly": "200fly",
+    "100 IM": "100im", "200 IM": "200im", "400 IM": "400im"
+  };
+
+  function fmtSec(sec) {
+    var h = Math.round(sec * 100);
+    if (window.TSDConverter && window.TSDConverter.formatTime) return window.TSDConverter.formatTime(h);
+    return sec.toFixed(2);
+  }
+
+  function fmtGap(diffSec) {
+    var abs = Math.round(Math.abs(diffSec) * 100) / 100;
+    if (abs >= 60) {
+      var mins = Math.floor(abs / 60);
+      var rem = (abs - mins * 60).toFixed(2);
+      if (parseFloat(rem) < 10) rem = "0" + rem;
+      return mins + ":" + rem;
+    }
+    return abs.toFixed(2) + "s";
+  }
+
+  // Convert the PB (seconds) from pbCourse into rowCourse. Returns seconds or null.
+  function convertPb(row, pbSec, pbCourse) {
+    if (row.course === pbCourse) return pbSec;
+    var conv = window.TSDConverter;
+    var id = EVENT_IDS[row.event];
+    if (!conv || !id) return null;
+    var ev = conv.getEvent(id);
+    if (!ev) return null;
+    if (ev.noLcm && (row.course === "LCM" || pbCourse === "LCM")) return null;
+    var h = conv.convertH(ev, pbCourse, row.course, Math.round(pbSec * 100));
+    if (!(h > 0)) return null;
+    return Math.round(h) / 100;
+  }
+
+  /*
+   * Compare the PB with one cut row.
+   * Target = qualifying time when the row has one, otherwise the consideration time.
+   * Returns { cls, label, detail, converted, pbUsed, diff, hit, target, targetLabel } or null.
+   */
   function evaluatePb(row, pbSec, pbCourse) {
     if (pbSec == null) return null;
-    if (row.course !== pbCourse) {
-      return { cls: "cuts-pb-mismatch", label: "Convert from " + pbCourse, detail: "" };
+    var converted = row.course !== pbCourse;
+    var pbUsed = convertPb(row, pbSec, pbCourse);
+    if (pbUsed == null) {
+      return { cls: "cuts-pb-mismatch", label: "No conversion", detail: "", converted: false, skip: true };
     }
     var qtSec = row.qt ? parseTimeSec(row.qt) : null;
     var ctSec = row.ct ? parseTimeSec(row.ct) : null;
-    if (qtSec != null && pbSec <= qtSec) {
-      return { cls: "cuts-pb-qual", label: "Under " + (row.qt_label || "QT"), detail: fmtDiff(pbSec - qtSec) };
+    var targetSec = qtSec != null ? qtSec : ctSec;
+    if (targetSec == null) return null;
+    var targetLabel = qtSec != null ? (row.qt_label || "QT") : (row.ct_label || "CT");
+    var diff = Math.round((pbUsed - targetSec) * 100) / 100;
+    var res = { converted: converted, pbUsed: pbUsed, diff: diff, target: targetSec, targetLabel: targetLabel, hit: diff <= 0 };
+    if (diff <= 0) {
+      res.cls = "cuts-pb-qual";
+      res.label = "Hit";
+      res.detail = "(−" + fmtGap(diff) + ")";
+    } else if (qtSec != null && ctSec != null && pbUsed <= ctSec) {
+      res.cls = "cuts-pb-cons";
+      res.label = "Under " + (row.ct_label || "CT");
+      res.detail = "(+" + fmtGap(diff) + " to " + targetLabel + ")";
+      res.hit = false;
+      res.consideration = true;
+    } else {
+      res.cls = "cuts-pb-chase";
+      res.label = "+" + fmtGap(diff) + " off";
+      res.detail = "";
     }
-    if (ctSec != null && pbSec <= ctSec) {
-      var detail = fmtDiff(pbSec - ctSec);
-      if (qtSec != null) detail += " · " + fmtDiff(pbSec - qtSec) + " to QT";
-      return { cls: "cuts-pb-cons", label: "Under " + (row.ct_label || "CT"), detail: detail };
-    }
-    var targetSec = ctSec != null ? ctSec : qtSec;
-    if (targetSec != null) {
-      return { cls: "cuts-pb-chase", label: "Chasing", detail: fmtDiff(pbSec - targetSec) };
-    }
-    return null;
+    return res;
+  }
+
+  function pbBadgeHtml(ev) {
+    if (!ev) return "<td>—</td>";
+    var conv = ev.converted ? ' <span class="cuts-pb-conv" title="PB converted to ' + esc(ev.rowCourse || "") + '">conv.</span>' : "";
+    var title = ev.converted ? ' title="Your PB converts to ' + esc(fmtSec(ev.pbUsed)) + " " + esc(ev.rowCourse || "") + '"' : "";
+    return '<td><span class="cuts-pb-pill ' + ev.cls + '"' + title + ">" + esc(ev.label) + (ev.detail ? " <strong>" + esc(ev.detail) + "</strong>" : "") + conv + "</span></td>";
+  }
+
+  function hidePbSummary() {
+    if (!pbSummaryEl) return;
+    pbSummaryEl.hidden = true;
+    pbSummaryEl.innerHTML = "";
+    pbSummaryEl.className = "cuts-pb-summary";
+  }
+
+  function describeRow(r, meetName) {
+    var bits = [meetName, GENDER_LABELS[r.gender] || r.gender, r.age, r.course];
+    return bits.filter(Boolean).join(" · ");
   }
 
   function renderMeetHeader(m) {
@@ -200,6 +281,36 @@
       '<p class="cuts-meet-source"><a href="' + esc(m.source_url) + '" target="_blank" rel="noopener noreferrer">' + esc(m.source_label) + ' <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>' +
       "</div>"
     );
+  }
+
+  function showPbPrompt(pbSec, pbCourse) {
+    if (!pbSummaryEl) return;
+    pbSummaryEl.hidden = false;
+    pbSummaryEl.className = "cuts-pb-summary is-prompt";
+    pbSummaryEl.innerHTML =
+      '<p class="cuts-pb-summary-main"><strong>Your PB: ' + esc(fmtSec(pbSec)) + " " + esc(pbCourse) + '.</strong> ' +
+      'Choose an <strong>Event</strong> in the filters above (for example 100 Free) to compare it with the matching cuts.</p>' +
+      '<button type="button" class="button cuts-pb-pick" data-pb-pick-event>Choose event</button>';
+  }
+
+  function showPbStats(st, pbSec, pbCourse, eventName) {
+    if (!pbSummaryEl) return;
+    pbSummaryEl.hidden = false;
+    if (st.total === 0) {
+      pbSummaryEl.className = "cuts-pb-summary is-prompt";
+      pbSummaryEl.innerHTML = '<p class="cuts-pb-summary-main">No comparable cuts for <strong>' + esc(eventName) + "</strong> with your PB of " + esc(fmtSec(pbSec)) + " " + esc(pbCourse) + ".</p>";
+      return;
+    }
+    pbSummaryEl.className = "cuts-pb-summary " + (st.hit > 0 ? "is-hit" : "is-miss");
+    var html = '<p class="cuts-pb-summary-main"><strong>Hit ' + st.hit + " of " + st.total + " matching cut" + (st.total === 1 ? "" : "s") + "</strong> · " +
+      esc(eventName) + " · PB " + esc(fmtSec(pbSec)) + " " + esc(pbCourse) + "</p>";
+    var bits = [];
+    if (st.consideration > 0) bits.push(st.consideration + " more inside a consideration time");
+    if (st.closest) bits.push("Closest miss: +" + fmtGap(st.closest.diff) + " (" + st.closest.text + ", " + st.closest.targetLabel + " " + fmtSec(st.closest.target) + ")");
+    else if (st.best) bits.push("Biggest margin: −" + fmtGap(st.best.diff) + " (" + st.best.text + ")");
+    if (st.converted > 0) bits.push(st.converted + " compared after converting your PB from " + pbCourse + " (marked conv.)");
+    if (bits.length) html += '<p class="cuts-pb-summary-sub">' + bits.map(esc).join(" · ") + "</p>";
+    pbSummaryEl.innerHTML = html;
   }
 
   function renderDirectoryCards(scopedMeets) {
@@ -244,7 +355,7 @@
     if (pbRaw) {
       pbSec = parseTimeSec(pbRaw);
       if (pbSec == null) {
-        errorEl.textContent = "Enter PB as mm:ss.hh or ss.hh (for example 54.20 or 2:08.45).";
+        errorEl.textContent = "Enter your PB as ss.hh or mm:ss.hh (for example 25.43, 1:02.45 or 15:42.10).";
       }
     }
     var pbCourse = pbCourseEl.value;
@@ -258,13 +369,17 @@
       countEl.textContent = "Showing 0 competitions";
       metaEl.textContent = "";
       resultsEl.innerHTML = '<div class="cuts-empty"><p>No competitions match the current filters.</p><p>Try clearing the search box or resetting filters.</p></div>';
+      hidePbSummary();
       return;
     }
 
     // If > AUTO_LOAD_LIMIT meets and user hasn't picked a single meet or specific event/PB, show fast Directory Cards!
-    var shouldDirectory = selectedMeet === "all" && scopedMeets.length > AUTO_LOAD_LIMIT && selectedEvent === "all" && !showPbCol;
+    var pbNeedsEvent = showPbCol && selectedEvent === "all";
+    var shouldDirectory = selectedMeet === "all" && scopedMeets.length > AUTO_LOAD_LIMIT && selectedEvent === "all";
     if (shouldDirectory) {
       renderDirectoryCards(scopedMeets);
+      if (pbNeedsEvent) showPbPrompt(pbSec, pbCourse);
+      else hidePbSummary();
       return;
     }
 
@@ -297,10 +412,13 @@
         countEl.textContent =
           "Showing " + totalMatchedRows.toLocaleString() + " official standard" + (totalMatchedRows === 1 ? "" : "s") +
           " across " + visibleMeets.length + " competition" + (visibleMeets.length === 1 ? "" : "s");
-        metaEl.textContent = showPbCol && selectedEvent === "all" ? "Tip: choose a specific Event for focused PB comparisons" : "";
+        metaEl.textContent = "";
+        var pbActive = showPbCol && selectedEvent !== "all";
+        var pbStats = { total: 0, hit: 0, consideration: 0, converted: 0, closest: null, best: null };
 
         if (visibleMeets.length === 0) {
           resultsEl.innerHTML = '<div class="cuts-empty"><p>No qualifying standards match the current filters.</p><p>Try broadening the age group, course, or event filter.</p></div>';
+          if (pbNeedsEvent) showPbPrompt(pbSec, pbCourse); else hidePbSummary();
           return;
         }
 
@@ -334,11 +452,26 @@
           out.push('<th scope="col">Event</th><th scope="col">Category</th><th scope="col">Age</th><th scope="col">Course</th>');
           if (hasQt) out.push('<th scope="col" class="num">Qualifying</th>');
           if (hasCt) out.push('<th scope="col" class="num">Consideration</th>');
-          if (showPbCol) out.push('<th scope="col">vs Your PB</th>');
+          if (pbActive) out.push('<th scope="col">vs Your PB</th>');
           out.push("</tr></thead><tbody>");
 
           displayRows.forEach(function (r) {
-            var pbEval = showPbCol ? evaluatePb(r, pbSec, pbCourse) : null;
+            var pbEval = pbActive ? evaluatePb(r, pbSec, pbCourse) : null;
+            if (pbEval) {
+              pbEval.rowCourse = r.course;
+              if (!pbEval.skip) {
+                pbStats.total++;
+                if (pbEval.converted) pbStats.converted++;
+                if (pbEval.hit) pbStats.hit++;
+                else if (pbEval.consideration) pbStats.consideration++;
+                if (!pbEval.hit && (!pbStats.closest || pbEval.diff < pbStats.closest.diff)) {
+                  pbStats.closest = { diff: pbEval.diff, text: describeRow(r, m.short_name), target: pbEval.target, targetLabel: pbEval.targetLabel };
+                }
+                if (pbEval.hit && (!pbStats.best || pbEval.diff < pbStats.best.diff)) {
+                  pbStats.best = { diff: pbEval.diff, text: describeRow(r, m.short_name) };
+                }
+              }
+            }
             var rowCls = pbEval ? ' class="row-' + pbEval.cls + '"' : "";
             out.push("<tr" + rowCls + ">");
             out.push('<td class="cuts-ev">' + esc(r.event) + "</td>");
@@ -347,11 +480,7 @@
             out.push('<td><span class="cuts-course-tag">' + esc(r.course) + "</span></td>");
             if (hasQt) out.push('<td class="num cuts-time">' + (r.qt ? esc(r.qt) : '<span class="cuts-dash">—</span>') + "</td>");
             if (hasCt) out.push('<td class="num cuts-time">' + (r.ct ? esc(r.ct) : '<span class="cuts-dash">—</span>') + "</td>");
-            if (showPbCol) {
-              out.push(pbEval
-                ? '<td><span class="cuts-pb-pill ' + pbEval.cls + '">' + esc(pbEval.label) + (pbEval.detail ? " <strong>" + esc(pbEval.detail) + "</strong>" : "") + "</span></td>"
-                : "<td>—</td>");
-            }
+            if (pbActive) out.push(pbBadgeHtml(pbEval));
             out.push("</tr>");
           });
 
@@ -363,6 +492,9 @@
         });
 
         resultsEl.innerHTML = out.join("");
+        if (pbNeedsEvent) showPbPrompt(pbSec, pbCourse);
+        else if (pbActive) showPbStats(pbStats, pbSec, pbCourse, selectedEvent);
+        else hidePbSummary();
       })
       .catch(function (err) {
         if (myToken !== renderToken) return;
@@ -425,7 +557,6 @@
     populateMeetOptions();
     meetEl.value = meetId;
     populateAgeOptions();
-    if (m.courses.length === 1) pbCourseEl.value = m.courses[0];
     render();
     form.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -458,13 +589,10 @@
 
   meetEl.addEventListener("change", function () {
     populateAgeOptions();
-    var m = MEETS_BY_ID[meetEl.value];
-    if (m && m.courses.length === 1) pbCourseEl.value = m.courses[0];
     render();
   });
 
   courseEl.addEventListener("change", function () {
-    if (courseEl.value !== "all") pbCourseEl.value = courseEl.value;
     populateMeetOptions();
     populateAgeOptions();
     render();
@@ -487,6 +615,27 @@
     var openBtn = ev.target.closest("button[data-open-meet]");
     if (openBtn) openMeetById(openBtn.getAttribute("data-open-meet"));
   });
+
+  if (pbClearBtn) {
+    pbClearBtn.addEventListener("click", function () {
+      pbEl.value = "";
+      pbCourseEl.value = "LCM";
+      hidePbSummary();
+      render();
+      pbEl.focus();
+    });
+  }
+
+  if (pbSummaryEl) {
+    pbSummaryEl.addEventListener("click", function (ev) {
+      if (ev.target.closest("[data-pb-pick-event]")) {
+        eventEl.focus();
+        if (typeof eventEl.showPicker === "function") {
+          try { eventEl.showPicker(); } catch (e) { /* focus is enough */ }
+        }
+      }
+    });
+  }
 
   resetBtn.addEventListener("click", function () {
     activeOrg = "all";

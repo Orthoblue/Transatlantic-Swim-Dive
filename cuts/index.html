@@ -82,13 +82,14 @@ description: Search 7,200+ official qualifying and consideration times across Sw
       </select>
     </div>
 
-    <div class="cuts-pb-bar">
+    <div class="cuts-pb-bar" role="group" aria-labelledby="cuts-pb-title">
+      <p class="cuts-pb-title" id="cuts-pb-title">Check my PB against cuts <span class="cuts-optional">(optional)</span></p>
       <div class="cuts-field cuts-pb-input">
-        <label for="cuts-pb">Compare your PB <span class="cuts-optional">(optional)</span></label>
-        <input id="cuts-pb" name="pb" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 54.20 or 2:08.45">
+        <label for="cuts-pb">Your PB time</label>
+        <input id="cuts-pb" name="pb" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 25.43, 1:02.45 or 15:42.10" aria-describedby="cuts-pb-hint">
       </div>
       <div class="cuts-field cuts-pb-course">
-        <label for="cuts-pb-course">PB pool length</label>
+        <label for="cuts-pb-course">PB swum in</label>
         <select id="cuts-pb-course" name="pb_course">
           <option value="LCM">50m LCM</option>
           <option value="SCM">25m SCM</option>
@@ -96,11 +97,12 @@ description: Search 7,200+ official qualifying and consideration times across Sw
         </select>
       </div>
       <div class="cuts-pb-actions">
+        <button class="button button-quiet cuts-pb-clear" id="cuts-pb-clear" type="button">Clear PB</button>
         <button class="button button-quiet cuts-reset" id="cuts-reset" type="button">Reset filters</button>
       </div>
     </div>
 
-    <p class="cuts-pb-hint" id="cuts-pb-hint">Choose a competition or search by county/region to load its official standards instantly. Need to convert your PB from another pool length? <a href="{{ '/converter/' | relative_url }}">Use the Swim Time Converter</a>.</p>
+    <p class="cuts-pb-hint" id="cuts-pb-hint">Enter your PB, then choose the <strong>Event</strong> to see which cuts you have hit. PBs from a different pool length are converted automatically. Choose a competition or search by county/region to load its official standards instantly. Need to convert your PB from another pool length? <a href="{{ '/converter/' | relative_url }}">Use the Swim Time Converter</a>.</p>
     <p class="cuts-error" id="cuts-error" role="alert"></p>
   </form>
 </section>
@@ -109,6 +111,8 @@ description: Search 7,200+ official qualifying and consideration times across Sw
   <p class="cuts-summary-count" id="cuts-count">Loading official qualifying standards directory…</p>
   <p class="cuts-summary-meta" id="cuts-meta"></p>
 </section>
+
+<section class="cuts-pb-summary" id="cuts-pb-summary" aria-live="polite" hidden></section>
 
 <section class="cuts-results" id="cuts-results" aria-live="polite"></section>
 
@@ -126,4 +130,7 @@ description: Search 7,200+ official qualifying and consideration times across Sw
   <p>Swimming in a different pool length than the standard you are targeting? <a href="{{ '/converter/' | relative_url }}">Convert between SCY, SCM and LCM on our Swim Time Converter</a>.</p>
 </section>
 
+<script src="{{ '/assets/js/converter.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/cuts.js' | relative_url }}"></script>
+
+{% include email-signup.html compact=true %}
