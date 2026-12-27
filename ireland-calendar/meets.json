@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-24",
-  "updated_label": "24 December 2026",
+  "updated": "2026-12-27",
+  "updated_label": "27 December 2026",
   "scope": "Ireland",
   "disclaimer": "Schedules are compiled from governing-body calendars. Swimmers, parents and coaches should confirm dates, entry deadlines and licensing with the official host.",
   "sources": [
@@ -25,13 +25,13 @@
       "name": "Leinster, Munster and Connacht regional calendars",
       "url": "https://swimireland.ie/competitions-events/calendar/",
       "ok": true,
-      "count": 38,
+      "count": 39,
       "detail": "Regional pathway, championship and invitational meets from official provincial calendars"
     }
   ],
   "counts": {
     "by_nation": {
-      "Ireland": 47,
+      "Ireland": 48,
       "Northern Ireland": 38
     },
     "by_source": {
@@ -40,13 +40,14 @@
       "Swim Ulster competition calendar": 38,
       "Leinster Swimming": 3,
       "Swim Ireland": 9,
-      "Swim Ireland season plan": 1
+      "Swim Ireland season plan": 1,
+      "Leinster Swimming consolidated schedule 2026-2027": 1
     },
     "by_province": {
       "Munster": 17,
       "Connacht": 17,
       "Ulster": 38,
-      "Leinster": 4,
+      "Leinster": 5,
       "National": 9
     }
   },
@@ -1009,10 +1010,10 @@
     },
     {
       "id": "munster-gerry-ryan-invitational-2027-01-15",
-      "name": "Gerry Ryan Invitational",
+      "name": "Gerry Ryan Memorial Gala 2027",
       "start": "2027-01-15",
       "end": "2027-01-17",
-      "venue": "University of Limerick",
+      "venue": "UL Sport Arena, Limerick",
       "promoter": "Swim Munster calendar",
       "nation": "Ireland",
       "region": "Munster",
@@ -1021,8 +1022,8 @@
       "level_keys": [
         "level-3"
       ],
-      "course": "25m SCM",
-      "course_key": "scm",
+      "course": "50m LCM",
+      "course_key": "lcm",
       "discipline": "swimming",
       "license": "",
       "url": "https://swimireland.ie/",
@@ -1032,11 +1033,35 @@
       "province_key": "munster"
     },
     {
+      "id": "leinster-leinster-minor-schools-2027-01-17",
+      "name": "Leinster Minor Schools",
+      "start": "2027-01-17",
+      "end": "2027-01-17",
+      "venue": "",
+      "promoter": "Leinster Swimming",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Level 3",
+      "level_keys": [
+        "level-3"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming consolidated schedule 2026-2027",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
+    },
+    {
       "id": "leinster-leinster-open-2027-01-22",
       "name": "Leinster Open",
       "start": "2027-01-22",
       "end": "2027-01-24",
-      "venue": "",
+      "venue": "National Aquatic Centre (NAC), Dublin",
       "promoter": "Swim Ireland season plan",
       "nation": "Ireland",
       "region": "Leinster",
@@ -1108,7 +1133,7 @@
       "name": "Connacht Future Challenger Series 3",
       "start": "2027-01-30",
       "end": "2027-02-01",
-      "venue": "Ballinasloe / Castlebar",
+      "venue": "Ballinasloe / Bluefin / Castlebar",
       "promoter": "Swim Connacht calendar",
       "nation": "Ireland",
       "region": "Connacht",
