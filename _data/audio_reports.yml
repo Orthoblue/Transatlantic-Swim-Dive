@@ -2,6 +2,23 @@
 # Files live in audio/<date>.mp3. Transcripts are the broadcast scripts with the
 # text-to-speech cues ([pause], <emphasis> and similar) removed.
 
+- date: "2026-12-28"
+  title: "Weekly report, 21–28 December: Hamilton's 50.40 Irish 100 fly record and five Israeli short-course records"
+  summary: "Matthew Hamilton's Irish senior record of 50.40 in the 100 butterfly stays in the spotlight after his six-medal Dublin haul, five senior Israeli short-course records fall at Wingate, Arizona sweeps Hawai'i, and UK racing resumes on 2–3 January at Kent Weald, Harrogate and Preston."
+  file: "/audio/2026-12-28.mp3"
+  duration: "1:25"
+  duration_seconds: 85
+  presenter: "Rory Callaghan"
+  transcript:
+    - "This is Rory Callaghan with your Transatlantic Swim Dive weekly report."
+    - "Matthew Hamilton's Irish record is still making waves! Auburn and Lisburn City's Matthew Hamilton set an Irish senior record of fifty point four zero in the hundred butterfly, cutting thirteen hundredths from Shane Ryan's mark. Six medals included Lisburn City relay golds and fifty free silver in twenty-one thirty-five."
+    - "Auburn is idle until Texas A and M on January eighth, while B. Ferguson of Pleasanton Seahawks committed for fall twenty twenty-eight."
+    - "Five senior Israeli records fell at Wingate, led by Ofek Adir, sixteen twenty-six eighty-two in the women's fifteen hundred free; Tomer Shuster, fifty point five nine in the men's hundred back; and Yoav Romano, seven forty-one eighteen in the men's eight hundred free. Maccabi Haifa added two relay records. Daria Golovaty won three titles, and Maxim Tsiprov won his first national title."
+    - "Arizona swept Hawai'i. Class of twenty twenty-two athletes stay eligible this school year once the Protect College Sports Act is signed. Matt Richards heads to Florida, and Armand Landmann is expected at Louisville."
+    - "Aidan Heslop and Rhiannan Iffland are High Divers of the Year. Swim England delayed its safeguarding review. James Guy and Courtney announced their first child."
+    - "UK racing resumes January second and third: the Kent Weald Last Chance County Qualifier in Gillingham, Harrogate's Janus Open Meet, and Preston's Super Sprint Meet in Darwen."
+    - "I'm Rory Callaghan for Transatlantic Swim Dive. Stay locked in."
+
 - date: "2026-12-21"
   title: "Weekly report, 14–21 December: Hamilton's six-medal Dublin haul and a U.S. 4x50 free relay world record"
   summary: "Matthew Hamilton wins six medals and the 100 fly in an Irish Senior Record 50.40 at the Irish National Winter Championships in Dublin, Calvin Fry sets a 22.72 50 fly Irish record, Team USA wins the ISL All-Star Match with a men's 4x50 free relay world record of 1:21.14, and the U.S. Senate passes the Protect College Sports Act 71–27."
