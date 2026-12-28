@@ -19,7 +19,7 @@ Four days after the awards, she was in the Tar Heels' line-up at the Tennessee I
 
 ## A quiet month at home
 
-No Irish domestic diving results were found for late October through Nov. 27. No Irish meet appears on diveapp, the World Aquatics calendar or the Swim Ireland material that could be read, A separate search of Swim Ireland news, RTÉ and The42 by the site's Irish swimming desk, covering September to November, found nothing else beyond the awards. Swim Ireland's own diving and results pages block automated reading, so a meet posted only there could have been missed. Readers can flag one and it will be added.
+No Irish domestic diving results were found for late October through Nov. 27. No Irish meet appears on diveapp, the World Aquatics calendar or the Swim Ireland material that could be read. A separate search of Swim Ireland news, RTÉ and The42, covering September to November, found nothing else beyond the awards. Swim Ireland's own diving and results pages block automated reading, so a meet posted only there could have been missed. Readers can flag one and it will be added.
 
 In previous seasons the Irish Open Diving Championships have been held at the National Aquatic Centre in Dublin in November; the 2024 edition was listed for Nov. 15. Swim Ireland's 2026–27 calendar was not readable, so a 2026 date could not be confirmed.
 

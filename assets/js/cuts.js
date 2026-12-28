@@ -140,7 +140,7 @@
   function populateMeetOptions() {
     var prev = meetEl.value;
     var scoped = getScopedMeets();
-    var html = '<option value="all">All matching competitions (' + scoped.length + ')</option>';
+    var html = '<option value="all">All competitions (' + scoped.length + ')</option>';
     scoped.forEach(function (m) {
       html += '<option value="' + esc(m.id) + '">' + esc(m.short_name) + " · " + esc(m.level) + "</option>";
     });

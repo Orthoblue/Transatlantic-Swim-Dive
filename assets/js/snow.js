@@ -72,7 +72,16 @@
   }
 
   function flakeCount() {
-    return isMobile() ? randInt(10, 14) : randInt(18, 24);
+    return isMobile() ? randInt(6, 8) : randInt(10, 14);
+  }
+
+  function flakeLeft() {
+    if (isMobile()) {
+      return Math.random() < 0.5 ? rand(-1, 6) : rand(93, 99);
+    }
+    var gutter = Math.max(4, ((window.innerWidth - Math.min(window.innerWidth, 70 * 16)) / 2) / window.innerWidth * 100);
+    var band = Math.min(10, Math.max(4, gutter - 1));
+    return Math.random() < 0.5 ? rand(-1, band) : rand(100 - band, 99);
   }
 
   function setToggleState() {
@@ -97,8 +106,8 @@
     var mobile = isMobile();
     var count = Math.min(flakeCount(), logoFiles.length);
     var picked = shuffle(logoFiles).slice(0, count);
-    var sizeMin = mobile ? 18 : 24;
-    var sizeMax = mobile ? 32 : 44;
+    var sizeMin = mobile ? 14 : 18;
+    var sizeMax = mobile ? 22 : 30;
 
     for (var i = 0; i < picked.length; i++) {
       var flake = document.createElement("img");
@@ -115,8 +124,8 @@
       flake.height = Math.round(size);
       flake.style.width = size.toFixed(1) + "px";
       flake.style.height = "auto";
-      flake.style.left = rand(-2, 96).toFixed(2) + "%";
-      flake.style.opacity = rand(0.22, 0.34).toFixed(2);
+      flake.style.left = flakeLeft().toFixed(2) + "%";
+      flake.style.opacity = rand(0.10, 0.16).toFixed(2);
       flake.style.animationDuration = duration.toFixed(2) + "s";
       flake.style.animationDelay = (-rand(0, duration)).toFixed(2) + "s";
       flake.style.setProperty("--snow-sway", sway.toFixed(1) + "px");

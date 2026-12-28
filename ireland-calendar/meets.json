@@ -25,30 +25,30 @@
       "name": "Leinster, Munster and Connacht regional calendars",
       "url": "https://swimireland.ie/competitions-events/calendar/",
       "ok": true,
-      "count": 39,
-      "detail": "Regional pathway, championship and invitational meets from official provincial calendars"
+      "count": 72,
+      "detail": "Regional pathway, championship, invitational and club meets from official provincial calendars"
     }
   ],
   "counts": {
     "by_nation": {
-      "Ireland": 48,
+      "Ireland": 82,
       "Northern Ireland": 38
     },
     "by_source": {
       "Swim Munster calendar": 17,
-      "Swim Connacht calendar": 17,
+      "Swim Connacht calendar": 21,
       "Swim Ulster competition calendar": 38,
-      "Leinster Swimming": 3,
+      "Leinster Swimming": 33,
       "Swim Ireland": 9,
-      "Swim Ireland season plan": 1,
-      "Leinster Swimming consolidated schedule 2026-2027": 1
+      "Leinster Swimming consolidated schedule 2026-2027": 1,
+      "Swim Ireland season plan": 1
     },
     "by_province": {
       "Munster": 17,
-      "Connacht": 17,
+      "Connacht": 21,
       "Ulster": 38,
-      "Leinster": 5,
-      "National": 9
+      "Leinster": 34,
+      "National": 10
     }
   },
   "meets": [
@@ -1033,6 +1033,30 @@
       "province_key": "munster"
     },
     {
+      "id": "leinster-st-fiaccs-sc-2027-01-16",
+      "name": "St Fiacc's SC",
+      "start": "2027-01-16",
+      "end": "2027-01-16",
+      "venue": "Athy",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Level 2",
+      "level_keys": [
+        "level-2"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
+    },
+    {
       "id": "leinster-leinster-minor-schools-2027-01-17",
       "name": "Leinster Minor Schools",
       "start": "2027-01-17",
@@ -1127,6 +1151,30 @@
       "category": "",
       "province": "Munster",
       "province_key": "munster"
+    },
+    {
+      "id": "leinster-asgard-saturday-series-3-2027-01-30",
+      "name": "Asgard SC Saturday Series # 3",
+      "start": "2027-01-30",
+      "end": "2027-01-30",
+      "venue": "Coral Leisure Arklow",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Level 1",
+      "level_keys": [
+        "level-1"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
     },
     {
       "id": "connacht-connacht-future-challenger-series-3-2027-01-30",
@@ -1228,6 +1276,126 @@
       "province_key": "connacht"
     },
     {
+      "id": "leinster-distance-2027-02-07",
+      "name": "Leinster Distance",
+      "start": "2027-02-07",
+      "end": "2027-02-07",
+      "venue": "National Aquatic Centre, Dublin",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Level 3",
+      "level_keys": [
+        "level-3"
+      ],
+      "course": "50m LCM",
+      "course_key": "lcm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
+    },
+    {
+      "id": "leinster-trojan-splash-gala-2-2027-02-07",
+      "name": "Trojan Splash Gala 2",
+      "start": "2027-02-07",
+      "end": "2027-02-07",
+      "venue": "Blackrock College",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Level 1",
+      "level_keys": [
+        "level-1"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
+    },
+    {
+      "id": "leinster-laois-marlins-sc-2027-02-13",
+      "name": "Laois Marlins SC",
+      "start": "2027-02-13",
+      "end": "2027-02-13",
+      "venue": "Portlaoise Leisure Centre",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Level 1",
+      "level_keys": [
+        "level-1"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
+    },
+    {
+      "id": "leinster-coolmine-sc-2027-02-14",
+      "name": "Coolmine SC",
+      "start": "2027-02-14",
+      "end": "2027-02-14",
+      "venue": "Coolmine Sports",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Level 1",
+      "level_keys": [
+        "level-1"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
+    },
+    {
+      "id": "leinster-nac-sc-2027-02-14",
+      "name": "NAC SC",
+      "start": "2027-02-14",
+      "end": "2027-02-14",
+      "venue": "National Aquatic Centre, Dublin",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Level 3",
+      "level_keys": [
+        "level-3"
+      ],
+      "course": "50m LCM",
+      "course_key": "lcm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
+    },
+    {
       "id": "ulster-swim-belfast-gala-2027-02-14",
       "name": "Swim Belfast Gala",
       "start": "2027-02-14",
@@ -1326,6 +1494,31 @@
       "province_key": "munster"
     },
     {
+      "id": "leinster-future-challengers-meet-3a-2027-02-27",
+      "name": "Leinster Future Challengers Meet 3A",
+      "start": "2027-02-27",
+      "end": "2027-02-28",
+      "venue": "",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Future Challenger",
+      "level_keys": [
+        "level-2",
+        "future-challenger"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
+    },
+    {
       "id": "ulster-aspiring-champions-meet-2-aurora-2027-03-06",
       "name": "Aspiring Champions Meet 2 - Aurora",
       "start": "2027-03-06",
@@ -1349,6 +1542,31 @@
       "category": "",
       "province": "Ulster",
       "province_key": "ulster"
+    },
+    {
+      "id": "leinster-aspiring-champions-2027-03-06",
+      "name": "Leinster Aspiring Champions",
+      "start": "2027-03-06",
+      "end": "2027-03-07",
+      "venue": "National Aquatic Centre, Dublin",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Aspiring Champions",
+      "level_keys": [
+        "level-3",
+        "aspiring-champions"
+      ],
+      "course": "50m LCM",
+      "course_key": "lcm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
     },
     {
       "id": "connacht-connacht-open-2027-03-07",
@@ -1425,6 +1643,80 @@
       "province_key": "connacht"
     },
     {
+      "id": "leinster-curragh-2027-03-13",
+      "name": "Curragh",
+      "start": "2027-03-13",
+      "end": "2027-03-13",
+      "venue": "K-Leisure",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Level 2",
+      "level_keys": [
+        "level-2"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
+    },
+    {
+      "id": "leinster-future-challengers-meet-3b-2027-03-13",
+      "name": "Leinster Future Challengers Meet 3B",
+      "start": "2027-03-13",
+      "end": "2027-03-14",
+      "venue": "",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Future Challenger",
+      "level_keys": [
+        "level-2",
+        "future-challenger"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
+    },
+    {
+      "id": "ireland-senior-secondary-schools-interpro-2027-03-14",
+      "name": "Irish Senior/Secondary Schools InterPro",
+      "start": "2027-03-14",
+      "end": "2027-03-14",
+      "venue": "National Aquatic Centre, Dublin",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "National",
+      "region_key": "national",
+      "level": "Championships",
+      "level_keys": [
+        "national",
+        "championships"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "National",
+      "province_key": "national"
+    },
+    {
       "id": "ulster-roe-valley-junior-sprints-2027-03-14",
       "name": "Roe Valley Junior Sprints",
       "start": "2027-03-14",
@@ -1447,6 +1739,54 @@
       "category": "",
       "province": "Ulster",
       "province_key": "ulster"
+    },
+    {
+      "id": "leinster-asgard-sc-2027-03-20",
+      "name": "Asgard SC",
+      "start": "2027-03-20",
+      "end": "2027-03-21",
+      "venue": "Coral Leisure Arklow",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Level 3",
+      "level_keys": [
+        "level-3"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
+    },
+    {
+      "id": "connacht-club-invitational-athlone-2027-03-20",
+      "name": "Club Invitational (Athlone)",
+      "start": "2027-03-20",
+      "end": "2027-03-20",
+      "venue": "Athlone",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Connacht",
+      "region_key": "connacht",
+      "level": "Level 3",
+      "level_keys": [
+        "level-3"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://swimconnacht.com/connacht-calendar-2026-2027/",
+      "source": "Swim Connacht calendar",
+      "category": "",
+      "province": "Connacht",
+      "province_key": "connacht"
     },
     {
       "id": "ulster-future-challengers-meet-4-lisnasharragh-2027-03-20",
@@ -1498,6 +1838,54 @@
       "province_key": "munster"
     },
     {
+      "id": "connacht-club-invitational-claremorris-2027-03-21",
+      "name": "Club Invitational (Claremorris)",
+      "start": "2027-03-21",
+      "end": "2027-03-21",
+      "venue": "Claremorris",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Connacht",
+      "region_key": "connacht",
+      "level": "Level 3",
+      "level_keys": [
+        "level-3"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://swimconnacht.com/connacht-calendar-2026-2027/",
+      "source": "Swim Connacht calendar",
+      "category": "",
+      "province": "Connacht",
+      "province_key": "connacht"
+    },
+    {
+      "id": "leinster-kilkenny-easter-gala-2027-03-27",
+      "name": "Kilkenny SC Easter Gala",
+      "start": "2027-03-27",
+      "end": "2027-03-27",
+      "venue": "Watershed Kilkenny",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Level 1",
+      "level_keys": [
+        "level-1"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
+    },
+    {
       "id": "ireland-irish-open-championships-2027-03-31",
       "name": "Irish Open Championships",
       "start": "2027-03-31",
@@ -1521,6 +1909,150 @@
       "category": "",
       "province": "National",
       "province_key": "national"
+    },
+    {
+      "id": "connacht-club-invitational-2027-04-03",
+      "name": "Club Invitational",
+      "start": "2027-04-03",
+      "end": "2027-04-04",
+      "venue": "",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Connacht",
+      "region_key": "connacht",
+      "level": "Level 2",
+      "level_keys": [
+        "level-2"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://swimconnacht.com/connacht-calendar-2026-2027/",
+      "source": "Swim Connacht calendar",
+      "category": "",
+      "province": "Connacht",
+      "province_key": "connacht"
+    },
+    {
+      "id": "leinster-glenalbyn-distance-2027-04-04",
+      "name": "Glenalbyn SC (Distance)",
+      "start": "2027-04-04",
+      "end": "2027-04-04",
+      "venue": "Tallaght",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Level 3",
+      "level_keys": [
+        "level-3"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
+    },
+    {
+      "id": "leinster-slaney-sharks-2027-04-04",
+      "name": "Slaney Sharks",
+      "start": "2027-04-04",
+      "end": "2027-04-04",
+      "venue": "Enniscorthy",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Level 1",
+      "level_keys": [
+        "level-1"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
+    },
+    {
+      "id": "leinster-asgard-saturday-series-4-2027-04-10",
+      "name": "Asgard SC Saturday Series # 4",
+      "start": "2027-04-10",
+      "end": "2027-04-10",
+      "venue": "Coral Leisure Arklow",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Level 1",
+      "level_keys": [
+        "level-1"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
+    },
+    {
+      "id": "connacht-club-invitational-2027-04-10",
+      "name": "Club Invitational",
+      "start": "2027-04-10",
+      "end": "2027-04-11",
+      "venue": "",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Connacht",
+      "region_key": "connacht",
+      "level": "Level 2",
+      "level_keys": [
+        "level-2"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://swimconnacht.com/connacht-calendar-2026-2027/",
+      "source": "Swim Connacht calendar",
+      "category": "",
+      "province": "Connacht",
+      "province_key": "connacht"
+    },
+    {
+      "id": "leinster-new-ross-evening-distance-2027-04-10",
+      "name": "New Ross SC (Evening Distance)",
+      "start": "2027-04-10",
+      "end": "2027-04-10",
+      "venue": "Apex New Ross",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Level 3",
+      "level_keys": [
+        "level-3"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
     },
     {
       "id": "ulster-south-lake-open-gala-2027-2027-04-10",
@@ -1570,6 +2102,30 @@
       "category": "",
       "province": "Munster",
       "province_key": "munster"
+    },
+    {
+      "id": "leinster-new-ross-sc-2027-04-11",
+      "name": "New Ross SC",
+      "start": "2027-04-11",
+      "end": "2027-04-11",
+      "venue": "Apex New Ross",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Level 3",
+      "level_keys": [
+        "level-3"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
     },
     {
       "id": "munster-swim-munster-open-splash-2027-04-17",
@@ -1645,6 +2201,30 @@
       "province_key": "ulster"
     },
     {
+      "id": "leinster-esb-age-groups-2027-04-25",
+      "name": "ESB SC Age Groups",
+      "start": "2027-04-25",
+      "end": "2027-04-25",
+      "venue": "SportsCo",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Level 3",
+      "level_keys": [
+        "level-3"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
+    },
+    {
       "id": "ireland-irish-schools-interprovincial-championships-2027-04-25",
       "name": "Irish Schools Interprovincial Championships",
       "start": "2027-04-25",
@@ -1693,6 +2273,31 @@
       "category": "",
       "province": "Ulster",
       "province_key": "ulster"
+    },
+    {
+      "id": "leinster-future-challengers-meet-4-2027-05-02",
+      "name": "Leinster Future Challengers Meet 4",
+      "start": "2027-05-02",
+      "end": "2027-05-02",
+      "venue": "National Aquatic Centre, Dublin",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Future Challenger",
+      "level_keys": [
+        "level-2",
+        "future-challenger"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
     },
     {
       "id": "connacht-connacht-regional-youth-and-senior-long-course-championships-2027-05-07",
@@ -1793,6 +2398,54 @@
       "province_key": "ulster"
     },
     {
+      "id": "leinster-curragh-sc-2027-05-15",
+      "name": "Curragh SC",
+      "start": "2027-05-15",
+      "end": "2027-05-15",
+      "venue": "Naas",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Level 1",
+      "level_keys": [
+        "level-1"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
+    },
+    {
+      "id": "leinster-glenalbyn-sc-2027-05-16",
+      "name": "Glenalbyn SC",
+      "start": "2027-05-16",
+      "end": "2027-05-16",
+      "venue": "Tallaght",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Level 1",
+      "level_keys": [
+        "level-1"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
+    },
+    {
       "id": "connacht-connacht-regional-age-group-long-course-championships-2027-05-21",
       "name": "Connacht Regional Age Group Long Course Championships",
       "start": "2027-05-21",
@@ -1843,6 +2496,30 @@
       "province_key": "ulster"
     },
     {
+      "id": "leinster-coolmine-anniversary-gala-2027-05-23",
+      "name": "Coolmine Anniversary Gala",
+      "start": "2027-05-23",
+      "end": "2027-05-23",
+      "venue": "National Aquatic Centre, Dublin",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Level 3",
+      "level_keys": [
+        "level-3"
+      ],
+      "course": "50m LCM",
+      "course_key": "lcm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
+    },
+    {
       "id": "ulster-banbridge-open-lc-meet-2027-2027-05-29",
       "name": "Banbridge Open LC Meet 2027",
       "start": "2027-05-29",
@@ -1865,6 +2542,30 @@
       "category": "",
       "province": "Ulster",
       "province_key": "ulster"
+    },
+    {
+      "id": "leinster-nac-sc-2027-05-30",
+      "name": "NAC SC",
+      "start": "2027-05-30",
+      "end": "2027-05-30",
+      "venue": "National Aquatic Centre, Dublin",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Level 3",
+      "level_keys": [
+        "level-3"
+      ],
+      "course": "50m LCM",
+      "course_key": "lcm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
     },
     {
       "id": "ulster-ian-wright-memorial-gala-2027-2027-06-04",
@@ -1941,6 +2642,54 @@
       "province_key": "national"
     },
     {
+      "id": "leinster-trojan-splash-gala-3-2027-06-06",
+      "name": "Trojan Splash Gala 3",
+      "start": "2027-06-06",
+      "end": "2027-06-06",
+      "venue": "Blackrock College",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Level 1",
+      "level_keys": [
+        "level-1"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
+    },
+    {
+      "id": "leinster-wexford-last-chance-2027-06-06",
+      "name": "Wexford SC Last Chance",
+      "start": "2027-06-06",
+      "end": "2027-06-06",
+      "venue": "Wexford",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Level 3",
+      "level_keys": [
+        "level-3"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
+    },
+    {
       "id": "ulster-aquasprint-finals-2027-06-12",
       "name": "Aquasprint Finals",
       "start": "2027-06-12",
@@ -1989,6 +2738,30 @@
       "province_key": "ulster"
     },
     {
+      "id": "leinster-tallaght-marion-lane-2027-06-13",
+      "name": "Tallaght SC Marion Lane Memorial Gala",
+      "start": "2027-06-13",
+      "end": "2027-06-13",
+      "venue": "Tallaght Pool",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Level 1",
+      "level_keys": [
+        "level-1"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
+    },
+    {
       "id": "connacht-connacht-regional-swim-festival-2027-06-19",
       "name": "Connacht Regional Swim Festival",
       "start": "2027-06-19",
@@ -2011,6 +2784,30 @@
       "category": "",
       "province": "Connacht",
       "province_key": "connacht"
+    },
+    {
+      "id": "leinster-aer-lingus-sc-2027-06-20",
+      "name": "Aer Lingus SC",
+      "start": "2027-06-20",
+      "end": "2027-06-20",
+      "venue": "Sportslink Santry",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Level 1",
+      "level_keys": [
+        "level-1"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
     },
     {
       "id": "munster-munster-swim-festival-2027-06-20",
@@ -2059,6 +2856,30 @@
       "category": "",
       "province": "Ulster",
       "province_key": "ulster"
+    },
+    {
+      "id": "leinster-swim-festival-2027-06-27",
+      "name": "Leinster Swim Festival",
+      "start": "2027-06-27",
+      "end": "2027-06-27",
+      "venue": "National Aquatic Centre, Dublin",
+      "promoter": "",
+      "nation": "Ireland",
+      "region": "Leinster",
+      "region_key": "leinster",
+      "level": "Level 2",
+      "level_keys": [
+        "level-2"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://docs.swimclubmanager.co.uk/download-document/99BDCAD0-F400-47BE-8CA7-93AABB32EC86",
+      "source": "Leinster Swimming",
+      "category": "",
+      "province": "Leinster",
+      "province_key": "leinster"
     },
     {
       "id": "ulster-swim-ulster-swim-festival-2027-2027-06-27",

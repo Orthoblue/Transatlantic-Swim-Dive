@@ -1,22 +1,22 @@
 {%- comment -%}
   Temporary home-page promo for the podcast. Included from _layouts/default.html on the
   home page only, and only when _data/podcast.yml has podcast_promo: true.
-  Hidden by default; assets/js/site.js shows it a moment after load, unless the visitor
-  closed it before or the UK date is after podcast_promo_until (23:59 UK time that day).
+  Hidden by default; assets/js/site.js shows it unless the visitor closed it before or
+  the UK date is after podcast_promo_until (23:59 UK time that day).
   To switch it off early, set podcast_promo: false in _data/podcast.yml.
 {%- endcomment -%}
 {%- assign promo = site.data.podcast -%}
 {%- assign promo_show = promo.show -%}
-<div class="podcast-promo" id="podcast-promo" hidden
+<aside class="podcast-promo" id="podcast-promo" hidden
      data-until="{{ promo.podcast_promo_until | default: '2026-12-31' | date: '%Y-%m-%d' }}"
-     data-storage-key="tsd-podcast-promo-dismissed">
-  <div class="podcast-promo-backdrop" data-promo-dismiss></div>
-  <div class="podcast-promo-card" role="dialog" aria-modal="true" aria-labelledby="podcast-promo-title" aria-describedby="podcast-promo-text" tabindex="-1">
+     data-storage-key="tsd-podcast-promo-dismissed"
+     aria-labelledby="podcast-promo-title">
+  <div class="podcast-promo-card">
     <button type="button" class="podcast-promo-close" data-promo-dismiss aria-label="Close podcast announcement">
       <span aria-hidden="true">&times;</span>
     </button>
     {%- if promo_show.cover %}
-    <img class="podcast-promo-cover" src="{{ promo_show.cover | relative_url }}" width="96" height="96" alt="" decoding="async">
+    <img class="podcast-promo-cover" src="{{ promo_show.cover | relative_url }}" width="72" height="72" alt="" decoding="async">
     {%- endif %}
     <div class="podcast-promo-body">
       <p class="eyebrow podcast-promo-kicker">New podcast</p>
@@ -32,4 +32,4 @@
       </div>
     </div>
   </div>
-</div>
+</aside>

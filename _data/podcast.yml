@@ -44,7 +44,7 @@ recent:
     duration: "1:41"
     url: "https://podcasters.spotify.com/pod/show/sean-hamilton0/episodes/Greenbank-and-Mildred-set-British-records-at-the-Swim-England-National-Winter-Championships-e3uvmor"
 
-# Temporary podcast promo pop-up on the home page. Set podcast_promo to false to switch it off early.
+# Temporary podcast promo banner on the home page. Set podcast_promo to false to switch it off early.
 # It also stops showing by itself after podcast_promo_until, 23:59 UK time.
 podcast_promo: true
 podcast_promo_until: 2026-12-31
