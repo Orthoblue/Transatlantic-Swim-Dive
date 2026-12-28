@@ -29,6 +29,7 @@
 <title>{{ full_title | strip | escape }}</title>
 <meta name="description" content="{{ desc | strip | escape }}">
 <link rel="canonical" href="{{ canonical_url }}">
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
 <link rel="icon" href="{{ '/assets/img/favicon.png' | relative_url }}" type="image/png">
 <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
 <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }} RSS feed" href="{{ '/feed.xml' | absolute_url }}">

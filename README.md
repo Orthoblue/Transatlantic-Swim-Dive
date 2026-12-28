@@ -54,7 +54,7 @@ The story, then results tables, then a Sources list of URLs.
 | --- | --- |
 | News | `/` |
 | Swimming | `/swimming/` |
-| Articles (same list as Swimming) | `/articles/` |
+| Articles (redirects to Swimming) | `/articles/` |
 | Calendar (GB) | `/calendar/` |
 | Ireland calendar | `/ireland-calendar/` |
 | USA calendar | `/us-calendar/` |

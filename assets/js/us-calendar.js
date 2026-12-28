@@ -23,12 +23,27 @@
     });
   }
 
+  function parseIsoDate(value) {
+    var bits = String(value || "").split("-");
+    if (bits.length !== 3) return null;
+    return new Date(Number(bits[0]), Number(bits[1]) - 1, Number(bits[2]));
+  }
+
+  function fmtLongDate(value) {
+    var date = parseIsoDate(value);
+    if (!date) return value || "";
+    return date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  }
+
   function fmtDateRange(sd, ed) {
-    var a = sd.split("-").map(Number), b = ed.split("-").map(Number);
-    if (sd === ed) return MONTHS[a[1] - 1] + " " + a[2] + ", " + a[0];
-    if (a[0] === b[0] && a[1] === b[1]) return MONTHS[a[1] - 1] + " " + a[2] + "–" + b[2] + ", " + a[0];
-    if (a[0] === b[0]) return MONTHS[a[1] - 1] + " " + a[2] + " – " + MONTHS[b[1] - 1] + " " + b[2] + ", " + a[0];
-    return MONTHS[a[1] - 1] + " " + a[2] + ", " + a[0] + " – " + MONTHS[b[1] - 1] + " " + b[2] + ", " + b[0];
+    var startDate = parseIsoDate(sd);
+    var endDate = parseIsoDate(ed || sd);
+    if (!startDate) return sd || "";
+    if (sd === (ed || sd)) return fmtLongDate(sd);
+    if (startDate.getMonth() === endDate.getMonth() && startDate.getFullYear() === endDate.getFullYear()) {
+      return startDate.getDate() + "–" + fmtLongDate(ed);
+    }
+    return fmtLongDate(sd) + " – " + fmtLongDate(ed);
   }
 
   function levelBadgeClass(lvl) {
@@ -138,7 +153,7 @@
       allMeets = data.meets || [];
       var upd = data.updated_at ? data.updated_at.slice(0, 10) : "";
       document.getElementById("us-calendar-count").textContent = (data.total_meets || allMeets.length) + " verified meets";
-      document.getElementById("us-calendar-updated").textContent = upd ? "Last updated " + upd : "";
+      document.getElementById("us-calendar-updated").textContent = upd ? "Last updated " + fmtLongDate(upd) : "";
       document.getElementById("stats-row").innerHTML =
         '<span class="stat-pill"><strong>' + data.total_meets + "</strong> verified meets</span>" +
         '<span class="stat-pill"><strong>' + data.upcoming_meets + "</strong> upcoming</span>" +
