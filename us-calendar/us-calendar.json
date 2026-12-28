@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-24T21:51:38Z",
+  "updated_at": "2026-12-28T08:34:26Z",
   "calendar_scope": "United States Swimming & Diving (50 States + DC)",
-  "total_meets": 477,
-  "upcoming_meets": 441,
+  "total_meets": 478,
+  "upcoming_meets": 442,
   "completed_meets": 36,
   "states_covered": 51,
   "states_missing": [],
@@ -36,7 +36,7 @@
     "MT": 3,
     "NC": 10,
     "ND": 2,
-    "NE": 4,
+    "NE": 5,
     "NH": 4,
     "NJ": 10,
     "NM": 3,
@@ -64,7 +64,7 @@
     "Diving": 3,
     "High School": 58,
     "LSC / Club / Age-Group": 104,
-    "Masters / Open Water": 214,
+    "Masters / Open Water": 215,
     "NCAA / College": 34,
     "National / Pro": 17,
     "Sectionals / Futures / Zones": 47
@@ -3061,6 +3061,22 @@
       "status": "upcoming",
       "source": "U.S. Masters Swimming",
       "url": "https://www.usms.org/events/events/the-city-mile-a1jpo00000aqw292ab"
+    },
+    {
+      "id": "us-2027-02-28-ne-scsc-masters-march-madness-meet",
+      "name": "SCSC Masters March Madness Meet",
+      "start_date": "2027-02-28",
+      "end_date": "2027-02-28",
+      "state": "NE",
+      "state_name": "Nebraska",
+      "city": "Papillion",
+      "venue": "Papillion La Vista High School",
+      "level": "Masters / Open Water",
+      "lsc_or_org": "U.S. Masters Swimming",
+      "course": "SCY",
+      "status": "upcoming",
+      "source": "U.S. Masters Swimming",
+      "url": "https://www.usms.org/events/events/scsc-masters-march-madness-meet-a1jjb000004qeqzuae"
     },
     {
       "id": "us-2027-03-03-il-tyr-pro-swim-series-westmont",
