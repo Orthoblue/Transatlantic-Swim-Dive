@@ -15,10 +15,10 @@ The week between Christmas and New Year's Day, Dec. 25, 2026–Jan. 1, 2027, was
 
 ## High School: Cambridge Dive Meet
 
-The **Cambridge Dive Meet** (Georgia High School Association) took place in Cumming, Georgia, on **Dec. 29, 2026**, with two 6-dive 1m finals. Ages are not listed in the results, so divers are shown by surname and initial.
+The **Cambridge Dive Meet** (Georgia High School Association) took place in Cumming, Georgia, on **Dec. 29, 2026**, with two 6-dive 1m finals. Ages are not listed in the results, so divers are shown by initial and surname.
 
-- **High School Girls 1m:** Carlson, A. (Lambert) won with 251.35, ahead of Bonifay, E. (Lambert, 213.25) and Evans, D. (Johns Creek, 205.70).
-- **High School Boys 1m:** Anderson, J. (Kings Ridge Christian School) won with 221.30, ahead of Payne, W. (Forsyth Central, 217.85) and Pierce, D. (Alpharetta, 185.20).
+- **High School Girls 1m:** A. Carlson (Lambert) won with 251.35, ahead of E. Bonifay (Lambert, 213.25) and D. Evans (Johns Creek, 205.70).
+- **High School Boys 1m:** J. Anderson (Kings Ridge Christian School) won with 221.30, ahead of W. Payne (Forsyth Central, 217.85) and D. Pierce (Alpharetta, 185.20).
 
 ## Auburn Diving
 
