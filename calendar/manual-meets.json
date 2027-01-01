@@ -1,0 +1,115 @@
+{
+  "note": "Hand-added GB meets that the weekly refresh merges back in (not in licensed-meet listings).",
+  "meets": [
+    {
+      "id": "manual-cotswold-league-2027-round-1",
+      "name": "Cotswold League 2027 – Round 1",
+      "start": "2027-02-13",
+      "end": "2027-02-13",
+      "venue": "Various (see club galas)",
+      "promoter": "The Cotswold League",
+      "nation": "England",
+      "region": "South West",
+      "region_key": "south-west",
+      "level": "League",
+      "level_keys": [
+        "county-club-development"
+      ],
+      "course": "Other",
+      "course_key": "other",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://thecotswoldleague.co.uk/",
+      "source": "The Cotswold League",
+      "category": "League"
+    },
+    {
+      "id": "manual-cotswold-league-2027-round-2",
+      "name": "Cotswold League 2027 – Round 2",
+      "start": "2027-03-06",
+      "end": "2027-03-06",
+      "venue": "Various (see club galas)",
+      "promoter": "The Cotswold League",
+      "nation": "England",
+      "region": "South West",
+      "region_key": "south-west",
+      "level": "League",
+      "level_keys": [
+        "county-club-development"
+      ],
+      "course": "Other",
+      "course_key": "other",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://thecotswoldleague.co.uk/",
+      "source": "The Cotswold League",
+      "category": "League"
+    },
+    {
+      "id": "manual-cotswold-league-2027-round-3",
+      "name": "Cotswold League 2027 – Round 3",
+      "start": "2027-04-03",
+      "end": "2027-04-03",
+      "venue": "Various (see club galas)",
+      "promoter": "The Cotswold League",
+      "nation": "England",
+      "region": "South West",
+      "region_key": "south-west",
+      "level": "League",
+      "level_keys": [
+        "county-club-development"
+      ],
+      "course": "Other",
+      "course_key": "other",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://thecotswoldleague.co.uk/",
+      "source": "The Cotswold League",
+      "category": "League"
+    },
+    {
+      "id": "manual-cotswold-league-2027-round-4",
+      "name": "Cotswold League 2027 – Round 4",
+      "start": "2027-04-24",
+      "end": "2027-04-24",
+      "venue": "Various (see club galas)",
+      "promoter": "The Cotswold League",
+      "nation": "England",
+      "region": "South West",
+      "region_key": "south-west",
+      "level": "League",
+      "level_keys": [
+        "county-club-development"
+      ],
+      "course": "Other",
+      "course_key": "other",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://thecotswoldleague.co.uk/",
+      "source": "The Cotswold League",
+      "category": "League"
+    },
+    {
+      "id": "manual-cotswold-league-2027-finals",
+      "name": "Cotswold League 2027 – Finals",
+      "start": "2027-05-22",
+      "end": "2027-05-22",
+      "venue": "Various (see club galas)",
+      "promoter": "The Cotswold League",
+      "nation": "England",
+      "region": "South West",
+      "region_key": "south-west",
+      "level": "League",
+      "level_keys": [
+        "county-club-development"
+      ],
+      "course": "Other",
+      "course_key": "other",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://thecotswoldleague.co.uk/",
+      "source": "The Cotswold League",
+      "category": "League"
+    }
+  ]
+}

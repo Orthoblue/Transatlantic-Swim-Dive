@@ -770,52 +770,6 @@
       "category": "League"
     },
     {
-      "id": "scotland-westhill-january-meet-2027-01-09",
-      "name": "Westhill January Meet",
-      "start": "2027-01-09",
-      "end": "2027-01-10",
-      "venue": "Westhill Swimming Pool, Westhill",
-      "promoter": "Westhill District ASC",
-      "nation": "Scotland",
-      "region": "Scotland",
-      "region_key": "scotland",
-      "level": "Level 2",
-      "level_keys": [
-        "level-2",
-        "county-club-development"
-      ],
-      "course": "25m SCM",
-      "course_key": "scm",
-      "discipline": "swimming",
-      "license": "L2/ND/007/JAN27",
-      "url": "http://sasanorth.org.uk/meets/2027-meets/",
-      "source": "Scottish Swimming",
-      "category": "Club"
-    },
-    {
-      "id": "licensed-89727",
-      "name": "Wiltshire Swimming Age Groups & Championships 2027",
-      "start": "2027-01-09",
-      "end": "2027-01-10",
-      "venue": "Salisbury",
-      "promoter": "",
-      "nation": "England",
-      "region": "South West",
-      "region_key": "south-west",
-      "level": "Level 2",
-      "level_keys": [
-        "level-2",
-        "county-club-development"
-      ],
-      "course": "25m SCM",
-      "course_key": "scm",
-      "discipline": "swimming",
-      "license": "SW270104",
-      "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=89727",
-      "source": "England & Wales licensed meets",
-      "category": "County"
-    },
-    {
       "id": "licensed-90375",
       "name": "WINTER LEAGUE 2027 Round 1",
       "start": "2027-01-09",
@@ -883,6 +837,52 @@
       "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=90374",
       "source": "England & Wales licensed meets",
       "category": "League"
+    },
+    {
+      "id": "scotland-westhill-january-meet-2027-01-09",
+      "name": "Westhill January Meet",
+      "start": "2027-01-09",
+      "end": "2027-01-10",
+      "venue": "Westhill Swimming Pool, Westhill",
+      "promoter": "Westhill District ASC",
+      "nation": "Scotland",
+      "region": "Scotland",
+      "region_key": "scotland",
+      "level": "Level 2",
+      "level_keys": [
+        "level-2",
+        "county-club-development"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "L2/ND/007/JAN27",
+      "url": "http://sasanorth.org.uk/meets/2027-meets/",
+      "source": "Scottish Swimming",
+      "category": "Club"
+    },
+    {
+      "id": "licensed-89727",
+      "name": "Wiltshire Swimming Age Groups & Championships 2027",
+      "start": "2027-01-09",
+      "end": "2027-01-10",
+      "venue": "Salisbury",
+      "promoter": "",
+      "nation": "England",
+      "region": "South West",
+      "region_key": "south-west",
+      "level": "Level 2",
+      "level_keys": [
+        "level-2",
+        "county-club-development"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "SW270104",
+      "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=89727",
+      "source": "England & Wales licensed meets",
+      "category": "County"
     },
     {
       "id": "licensed-88929",
@@ -953,6 +953,28 @@
       "category": "Time Trial"
     },
     {
+      "id": "licensed-89426",
+      "name": "NUEL SC January Sprint Madness Open Meet 2027",
+      "start": "2027-01-10",
+      "end": "2027-01-10",
+      "venue": "Stratford, London",
+      "promoter": "",
+      "nation": "England",
+      "region": "London",
+      "region_key": "london",
+      "level": "Level 3",
+      "level_keys": [
+        "level-3"
+      ],
+      "course": "50m LCM",
+      "course_key": "lcm",
+      "discipline": "swimming",
+      "license": "LR270047",
+      "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=89426",
+      "source": "England & Wales licensed meets",
+      "category": "Open Meet"
+    },
+    {
       "id": "licensed-90331",
       "name": "Newcastle Staffs SC Last Chance County Qualifier",
       "start": "2027-01-10",
@@ -972,28 +994,6 @@
       "discipline": "swimming",
       "license": "WM270308",
       "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=90331",
-      "source": "England & Wales licensed meets",
-      "category": "Open Meet"
-    },
-    {
-      "id": "licensed-89426",
-      "name": "NUEL SC January Sprint Madness Open Meet 2027",
-      "start": "2027-01-10",
-      "end": "2027-01-10",
-      "venue": "Stratford, London",
-      "promoter": "",
-      "nation": "England",
-      "region": "London",
-      "region_key": "london",
-      "level": "Level 3",
-      "level_keys": [
-        "level-3"
-      ],
-      "course": "50m LCM",
-      "course_key": "lcm",
-      "discipline": "swimming",
-      "license": "LR270047",
-      "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=89426",
       "source": "England & Wales licensed meets",
       "category": "Open Meet"
     },
@@ -4154,29 +4154,6 @@
       "category": "County"
     },
     {
-      "id": "licensed-90460",
-      "name": "Tilehurst Swimming Club Novice Ribbon Gala 2027",
-      "start": "2027-02-07",
-      "end": "2027-02-07",
-      "venue": "Reading",
-      "promoter": "",
-      "nation": "England",
-      "region": "South East",
-      "region_key": "south-east",
-      "level": "Level 4",
-      "level_keys": [
-        "level-4",
-        "county-club-development"
-      ],
-      "course": "25m SCM",
-      "course_key": "scm",
-      "discipline": "swimming",
-      "license": "SE270395",
-      "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=90460",
-      "source": "England & Wales licensed meets",
-      "category": "Gala"
-    },
-    {
       "id": "licensed-90367",
       "name": "TRAFFORD METRO BSC 2026/27 POINTSCORE GALA 2",
       "start": "2027-02-07",
@@ -4196,6 +4173,29 @@
       "discipline": "swimming",
       "license": "NW270328",
       "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=90367",
+      "source": "England & Wales licensed meets",
+      "category": "Gala"
+    },
+    {
+      "id": "licensed-90460",
+      "name": "Tilehurst Swimming Club Novice Ribbon Gala 2027",
+      "start": "2027-02-07",
+      "end": "2027-02-07",
+      "venue": "Reading",
+      "promoter": "",
+      "nation": "England",
+      "region": "South East",
+      "region_key": "south-east",
+      "level": "Level 4",
+      "level_keys": [
+        "level-4",
+        "county-club-development"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "SE270395",
+      "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=90460",
       "source": "England & Wales licensed meets",
       "category": "Gala"
     },
@@ -4243,6 +4243,28 @@
       "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=89326",
       "source": "England & Wales licensed meets",
       "category": "County"
+    },
+    {
+      "id": "manual-cotswold-league-2027-round-1",
+      "name": "Cotswold League 2027 – Round 1",
+      "start": "2027-02-13",
+      "end": "2027-02-13",
+      "venue": "Various (see club galas)",
+      "promoter": "The Cotswold League",
+      "nation": "England",
+      "region": "South West",
+      "region_key": "south-west",
+      "level": "League",
+      "level_keys": [
+        "county-club-development"
+      ],
+      "course": "Other",
+      "course_key": "other",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://thecotswoldleague.co.uk/",
+      "source": "The Cotswold League",
+      "category": "League"
     },
     {
       "id": "licensed-88753",
@@ -4611,6 +4633,28 @@
       "category": "County"
     },
     {
+      "id": "licensed-90339",
+      "name": "SWIM CONWY PERFORMANCE SPRING MEET 2027",
+      "start": "2027-02-20",
+      "end": "2027-02-21",
+      "venue": "Llandudno",
+      "promoter": "",
+      "nation": "Wales",
+      "region": "Wales",
+      "region_key": "wales",
+      "level": "Level 3",
+      "level_keys": [
+        "level-3"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "WL270314",
+      "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=90339",
+      "source": "England & Wales licensed meets",
+      "category": "Open Meet"
+    },
+    {
       "id": "licensed-90279",
       "name": "Seagulls Spring Open 2027",
       "start": "2027-02-20",
@@ -4654,28 +4698,6 @@
       "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=90130",
       "source": "England & Wales licensed meets",
       "category": "County"
-    },
-    {
-      "id": "licensed-90339",
-      "name": "SWIM CONWY PERFORMANCE SPRING MEET 2027",
-      "start": "2027-02-20",
-      "end": "2027-02-21",
-      "venue": "Llandudno",
-      "promoter": "",
-      "nation": "Wales",
-      "region": "Wales",
-      "region_key": "wales",
-      "level": "Level 3",
-      "level_keys": [
-        "level-3"
-      ],
-      "course": "25m SCM",
-      "course_key": "scm",
-      "discipline": "swimming",
-      "license": "WL270314",
-      "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=90339",
-      "source": "England & Wales licensed meets",
-      "category": "Open Meet"
     },
     {
       "id": "licensed-89730",
@@ -5067,28 +5089,6 @@
       "category": "Open Meet"
     },
     {
-      "id": "licensed-90517",
-      "name": "Satellites Spring Open Meet 2027",
-      "start": "2027-02-27",
-      "end": "2027-02-28",
-      "venue": "Macclesfield",
-      "promoter": "",
-      "nation": "England",
-      "region": "North West",
-      "region_key": "north-west",
-      "level": "Level 3",
-      "level_keys": [
-        "level-3"
-      ],
-      "course": "25m SCM",
-      "course_key": "scm",
-      "discipline": "swimming",
-      "license": "NW270432",
-      "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=90517",
-      "source": "England & Wales licensed meets",
-      "category": "Open Meet"
-    },
-    {
       "id": "licensed-90120",
       "name": "SE Cambridgeshire County Development Championships",
       "start": "2027-02-27",
@@ -5133,6 +5133,28 @@
       "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=90134",
       "source": "England & Wales licensed meets",
       "category": "Gala"
+    },
+    {
+      "id": "licensed-90517",
+      "name": "Satellites Spring Open Meet 2027",
+      "start": "2027-02-27",
+      "end": "2027-02-28",
+      "venue": "Macclesfield",
+      "promoter": "",
+      "nation": "England",
+      "region": "North West",
+      "region_key": "north-west",
+      "level": "Level 3",
+      "level_keys": [
+        "level-3"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "NW270432",
+      "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=90517",
+      "source": "England & Wales licensed meets",
+      "category": "Open Meet"
     },
     {
       "id": "licensed-90249",
@@ -5429,6 +5451,28 @@
       "category": "Open Meet"
     },
     {
+      "id": "licensed-90124",
+      "name": "COSS Spring Short Course Qualifier 2027",
+      "start": "2027-03-06",
+      "end": "2027-03-07",
+      "venue": "Southampton",
+      "promoter": "",
+      "nation": "England",
+      "region": "South East",
+      "region_key": "south-east",
+      "level": "Level 3",
+      "level_keys": [
+        "level-3"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "SE270228",
+      "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=90124",
+      "source": "England & Wales licensed meets",
+      "category": "Open Meet"
+    },
+    {
       "id": "licensed-89555",
       "name": "City of Norwich SC March LC Open Meet 2027",
       "start": "2027-03-06",
@@ -5451,26 +5495,26 @@
       "category": "Open Meet"
     },
     {
-      "id": "licensed-90124",
-      "name": "COSS Spring Short Course Qualifier 2027",
+      "id": "manual-cotswold-league-2027-round-2",
+      "name": "Cotswold League 2027 – Round 2",
       "start": "2027-03-06",
-      "end": "2027-03-07",
-      "venue": "Southampton",
-      "promoter": "",
+      "end": "2027-03-06",
+      "venue": "Various (see club galas)",
+      "promoter": "The Cotswold League",
       "nation": "England",
-      "region": "South East",
-      "region_key": "south-east",
-      "level": "Level 3",
+      "region": "South West",
+      "region_key": "south-west",
+      "level": "League",
       "level_keys": [
-        "level-3"
+        "county-club-development"
       ],
-      "course": "25m SCM",
-      "course_key": "scm",
+      "course": "Other",
+      "course_key": "other",
       "discipline": "swimming",
-      "license": "SE270228",
-      "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=90124",
-      "source": "England & Wales licensed meets",
-      "category": "Open Meet"
+      "license": "",
+      "url": "https://thecotswoldleague.co.uk/",
+      "source": "The Cotswold League",
+      "category": "League"
     },
     {
       "id": "licensed-89017",
@@ -6664,28 +6708,6 @@
       "category": "Regional"
     },
     {
-      "id": "licensed-90530",
-      "name": "Norwich Swan Open Meet 2027",
-      "start": "2027-03-20",
-      "end": "2027-03-21",
-      "venue": "Norwich",
-      "promoter": "",
-      "nation": "England",
-      "region": "East",
-      "region_key": "east",
-      "level": "Level 3",
-      "level_keys": [
-        "level-3"
-      ],
-      "course": "25m SCM",
-      "course_key": "scm",
-      "discipline": "swimming",
-      "license": "ER270437",
-      "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=90530",
-      "source": "England & Wales licensed meets",
-      "category": "Open Meet"
-    },
-    {
       "id": "licensed-89950",
       "name": "NUEL SC National Qualifier Open Meet 2027",
       "start": "2027-03-20",
@@ -6704,6 +6726,28 @@
       "discipline": "swimming",
       "license": "LR270157",
       "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=89950",
+      "source": "England & Wales licensed meets",
+      "category": "Open Meet"
+    },
+    {
+      "id": "licensed-90530",
+      "name": "Norwich Swan Open Meet 2027",
+      "start": "2027-03-20",
+      "end": "2027-03-21",
+      "venue": "Norwich",
+      "promoter": "",
+      "nation": "England",
+      "region": "East",
+      "region_key": "east",
+      "level": "Level 3",
+      "level_keys": [
+        "level-3"
+      ],
+      "course": "25m SCM",
+      "course_key": "scm",
+      "discipline": "swimming",
+      "license": "ER270437",
+      "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=90530",
       "source": "England & Wales licensed meets",
       "category": "Open Meet"
     },
@@ -7223,6 +7267,28 @@
       "category": "Open Meet"
     },
     {
+      "id": "manual-cotswold-league-2027-round-3",
+      "name": "Cotswold League 2027 – Round 3",
+      "start": "2027-04-03",
+      "end": "2027-04-03",
+      "venue": "Various (see club galas)",
+      "promoter": "The Cotswold League",
+      "nation": "England",
+      "region": "South West",
+      "region_key": "south-west",
+      "level": "League",
+      "level_keys": [
+        "county-club-development"
+      ],
+      "course": "Other",
+      "course_key": "other",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://thecotswoldleague.co.uk/",
+      "source": "The Cotswold League",
+      "category": "League"
+    },
+    {
       "id": "licensed-90303",
       "name": "Crawley SC – Spring Level 1 Open Meet 2027",
       "start": "2027-04-03",
@@ -7446,28 +7512,6 @@
       "category": "National"
     },
     {
-      "id": "licensed-90072",
-      "name": "Sandwell Grand Prix Level One Open Meet",
-      "start": "2027-04-10",
-      "end": "2027-04-11",
-      "venue": "Smethwick",
-      "promoter": "",
-      "nation": "England",
-      "region": "West Midlands",
-      "region_key": "west-midlands",
-      "level": "Level 1",
-      "level_keys": [
-        "level-1"
-      ],
-      "course": "50m LCM",
-      "course_key": "lcm",
-      "discipline": "swimming",
-      "license": "WM270208",
-      "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=90072",
-      "source": "England & Wales licensed meets",
-      "category": "Open Meet"
-    },
-    {
       "id": "licensed-90507",
       "name": "SENW REGIONAL SUMMER CHAMPIONSHIPS",
       "start": "2027-04-10",
@@ -7489,6 +7533,28 @@
       "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=90507",
       "source": "England & Wales licensed meets",
       "category": "Regional"
+    },
+    {
+      "id": "licensed-90072",
+      "name": "Sandwell Grand Prix Level One Open Meet",
+      "start": "2027-04-10",
+      "end": "2027-04-11",
+      "venue": "Smethwick",
+      "promoter": "",
+      "nation": "England",
+      "region": "West Midlands",
+      "region_key": "west-midlands",
+      "level": "Level 1",
+      "level_keys": [
+        "level-1"
+      ],
+      "course": "50m LCM",
+      "course_key": "lcm",
+      "discipline": "swimming",
+      "license": "WM270208",
+      "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=90072",
+      "source": "England & Wales licensed meets",
+      "category": "Open Meet"
     },
     {
       "id": "licensed-90389",
@@ -7780,6 +7846,28 @@
       "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=90021",
       "source": "England & Wales licensed meets",
       "category": "Open Meet"
+    },
+    {
+      "id": "manual-cotswold-league-2027-round-4",
+      "name": "Cotswold League 2027 – Round 4",
+      "start": "2027-04-24",
+      "end": "2027-04-24",
+      "venue": "Various (see club galas)",
+      "promoter": "The Cotswold League",
+      "nation": "England",
+      "region": "South West",
+      "region_key": "south-west",
+      "level": "League",
+      "level_keys": [
+        "county-club-development"
+      ],
+      "course": "Other",
+      "course_key": "other",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://thecotswoldleague.co.uk/",
+      "source": "The Cotswold League",
+      "category": "League"
     },
     {
       "id": "licensed-89830",
@@ -8254,6 +8342,28 @@
       "url": "https://www.swimmingresults.org/licensed_meets/meet.php?meet=90263",
       "source": "England & Wales licensed meets",
       "category": "Open Meet"
+    },
+    {
+      "id": "manual-cotswold-league-2027-finals",
+      "name": "Cotswold League 2027 – Finals",
+      "start": "2027-05-22",
+      "end": "2027-05-22",
+      "venue": "Various (see club galas)",
+      "promoter": "The Cotswold League",
+      "nation": "England",
+      "region": "South West",
+      "region_key": "south-west",
+      "level": "League",
+      "level_keys": [
+        "county-club-development"
+      ],
+      "course": "Other",
+      "course_key": "other",
+      "discipline": "swimming",
+      "license": "",
+      "url": "https://thecotswoldleague.co.uk/",
+      "source": "The Cotswold League",
+      "category": "League"
     },
     {
       "id": "licensed-90424",

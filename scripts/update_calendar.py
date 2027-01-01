@@ -1501,6 +1501,15 @@ def build(args: argparse.Namespace) -> dict:
         log(f"Scottish Swimming failed: {exc}")
     statuses.append(scotland_status)
 
+    manual_path = ROOT / "calendar" / "manual-meets.json"
+    if manual_path.exists():
+        try:
+            manual = json.loads(manual_path.read_text(encoding="utf-8")).get("meets", [])
+            meets.extend(manual)
+            log(f"Merged {len(manual)} hand-added meets from {manual_path.name}")
+        except (OSError, ValueError) as exc:
+            log(f"Could not read {manual_path.name}: {exc}")
+
     meets = dedupe(meets)
     gb_payload, ireland_payload = split_calendars(meets, statuses)
     return {"gb": gb_payload, "ireland": ireland_payload}
